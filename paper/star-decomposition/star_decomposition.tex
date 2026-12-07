@@ -1,0 +1,281 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sset}{\mathcal{S}}
+\DeclareMathOperator{\out}{out}
+
+\title[Star decompositions of complete multipartite graphs]{An answer to a question of Lee on star decompositions\\ of complete multipartite graphs}
+\author{Noah Puckett}
+\thanks{Written with substantial assistance from Claude (Anthropic). Not peer reviewed. See the
+\emph{Status and provenance} section at the end.}
+\date{7 December 2026}
+
+\begin{document}
+\begin{abstract}
+For a graph $G$ let $\sigma(G)=\min_{uv\in E(G)}(d(u)+d(v))$. J.~Lee asked whether $\sigma(G)\ge k^2$ forces every
+complete multipartite graph $G$ to admit a decomposition into stars $K_{1,k}$ and $K_{1,k+1}$. We show that the answer
+is yes for every $k\ge 3$. The bound is sharp, by Lee's example $K_{k^2-k-1,\,k-2,\,1}$. The case $k=3$ is Lee's.
+For $k\ge 9$ the argument is analytic, apart from finite parameter checks for $9\le k\le 60$. For $4\le k\le 8$ it
+leaves $21{,}827$ explicitly enumerated graphs, each of which was decided exactly by computer and independently
+re-checked.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A \emph{$\{K_{1,k},K_{1,k+1}\}$-decomposition} of a graph $G$ is a partition of $E(G)$ into copies of the stars
+$K_{1,k}$ and $K_{1,k+1}$. In \cite{Lee} J.~Lee studied such decompositions of complete multipartite graphs in terms of
+the edge-degree parameter
+\[
+\sigma(G)=\min_{uv\in E(G)}\bigl(d(u)+d(v)\bigr).
+\]
+Lee proved the case $k=3$ \cite[Thm.~4.5]{Lee} and observed \cite[Prop.~4.6]{Lee} that
+$K_{k^2-k-1,\,k-2,\,1}$ has $\sigma=k^2-1$ and no decomposition. Question~(i) of \cite{Lee} asks whether
+$\sigma(G)\ge k^2$ suffices for all $k$.
+
+\begin{theorem}\label{thm:main}
+Let $k\ge 3$ and let $G$ be a complete multipartite graph with $\sigma(G)\ge k^2$. Then $G$ has a
+$\{K_{1,k},K_{1,k+1}\}$-decomposition. The bound $k^2$ is sharp.
+\end{theorem}
+
+The case $k=3$ is \cite[Thm.~4.5]{Lee}; below $k\ge 4$. The proof is a case analysis on the degree $d_1$ of a vertex in
+the largest part (\S\ref{sec:setup}). The ingredients are: a big-part lemma (\S\ref{sec:big}); an expansion
+inequality for complete multipartite graphs (\S\ref{sec:expansion}), which gives the dense case
+$d_1\ge 4k+4$ (\S\ref{sec:dense}); an orientation lemma using the list-avoiding orientation theorem of Bradshaw,
+Chen, Ma, Mohar and Wu \cite{BCMMW} for $d_1\le k-1$ (\S\ref{sec:caseA}); short arguments for
+$d_1\in\{k,k+1\}$ (\S\ref{sec:k}); and an explicit construction for $k+2\le d_1\le 4k+3$
+(\S\ref{sec:caseB}). The construction is analytic for $k\ge 13$, is confirmed by a finite parameter check for
+$9\le k\le 60$, and leaves finitely many graphs for $4\le k\le 8$, which are decided by computer
+(\S\ref{sec:small}).
+
+\section{Setup}\label{sec:setup}
+
+Write $G=K_{n_1,\dots,n_r}$ with $n_1\ge\dots\ge n_r$, $N=\sum n_i$ and $d_i=N-n_i$, so that
+$\sigma(G)=d_1+d_2$. Let $V_1$ be the largest part and $R=V\setminus V_1$, so $|R|=d_1$. Inside $G[R]$ a vertex of
+part $i$ has degree $D_i=d_1-n_i$.
+
+Let $F=k^2-k$ and $\Sset=\{ak+b(k+1):a,b\ge 0\}$. Since $\gcd(k,k+1)=1$, the Frobenius number is $F-1$, so
+$\Sset\supseteq[F,\infty)$. For $0\le x<F$ one has $x\in\Sset$ if and only if $(x\bmod k)\le\lfloor x/k\rfloor$;
+equivalently $\Sset\cap[0,F)$ is the union of the blocks $[jk,jk+j]$, $0\le j\le k-2$.
+
+\begin{lemma}[Orientation criterion {\cite[Lemma~3.1]{Lee}}]
+$G$ is decomposable if and only if $G$ has an orientation in which every out-degree lies in $\Sset$.
+\end{lemma}
+
+\begin{lemma}[Hakimi \cite{Hakimi}]
+An orientation of $G$ with prescribed out-degrees $t(v)$ exists if and only if $\sum_v t(v)=|E(G)|$ and
+$\sum_{v\in X}t(v)\ge e(G[X])$ for every $X\subseteq V(G)$.
+\end{lemma}
+
+\section{A big largest part}\label{sec:big}
+
+\begin{lemma}\label{lem:big}
+If $n_1\ge F$ then $G$ is decomposable.
+\end{lemma}
+
+\begin{proof}
+Order $V(G)\setminus V_1$ as $u_1,u_2,\dots$ and orient each $u_j$ towards its earlier neighbours and towards all of
+$V_1$; vertices of $V_1$ are sinks. Every $u_j$ has out-degree at least $n_1\ge F$, which lies in $\Sset$, and $0\in\Sset$.
+(This is Lee's extension argument with $H=G[V_1]$.)
+\end{proof}
+
+\section{Expansion of complete multipartite graphs}\label{sec:expansion}
+
+\begin{lemma}\label{lem:expansion}
+Let $H$ be complete multipartite with minimum degree $\delta$. For every $Y\subseteq V(H)$,
+\[
+e(Y,Y^c)\ \ge\ \tfrac{\delta}{2}\,\min(|Y|,|Y^c|).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $A=|Y|\le B=|Y^c|$, and for each part $P_i$ let $a_i=|Y\cap P_i|$, $b_i=|Y^c\cap P_i|$, $m=\max_i(a_i+b_i)$.
+Then $\delta=A+B-m$ and $e:=e(Y,Y^c)=AB-\sum_i a_ib_i$, so we must show $\sum_i a_ib_i\le A(B-A+m)/2$.
+
+\emph{(i) $A\le\delta/2+1$.} Then $e=\sum_{v\in Y}\bigl(d(v)-|N(v)\cap Y|\bigr)\ge A\delta-A(A-1)\ge A\delta/2$.
+
+\emph{(ii) $m\le 2A$.} Since $a_ib_i\le(a_i+b_i)^2/4\le m(a_i+b_i)/4$, we get $\sum a_ib_i\le m(A+B)/4$, and
+$A(B-A+m)/2-m(A+B)/4=(B-A)(2A-m)/4\ge 0$.
+
+\emph{(iii) $A>\delta/2$ and $m>2A$.} Then $m>\delta$, so the largest part $P_1$ has $|P_1|=m>|V(H)|/2$. Put
+$a=a_1$, $b=b_1$, so $a\le A<m/2<b$, and $A'=A-a$, $B'=B-b$. Then $\sum a_ib_i\le ab+A'B'$, and
+\[
+2\Bigl[\tfrac{A(B-A+m)}{2}-ab-A'B'\Bigr]=a(B'-A')+A'(2b-A'-B').
+\]
+If $B'\ge A'$ both terms are non-negative, since $2b>m>\delta\ge A'+B'$. Otherwise $a\le b$ gives
+$a(B'-A')+A'(2b-A'-B')\ge b(B'-A')+A'(2b-A'-B')=(b-A')(A'+B')\ge 0$, since $b>m/2>A\ge A'$.
+\end{proof}
+
+\section{The dense case}\label{sec:dense}
+
+\begin{lemma}\label{lem:dense}
+Let $H$ be complete multipartite with $\delta(H)\ge 4k+4$, and let $c\ge 0$ be an integer. Then $H$ has an
+orientation with $\out(v)+c\in\Sset$ for every $v$. In particular ($c=0$), if $d_1\ge 4k+4$ then $G$ is decomposable.
+\end{lemma}
+
+\begin{proof}
+Let $D_v=d_H(v)$ and $C_v=D_v/2+c\ge 2k$. Let $\ell_v$ be the largest multiple of $k$ that is at most $C_v$ and
+$h_v=\ell_v+k$. Then $\ell_v\ge k$, so $\ell_v,\ell_v+1,h_v,h_v+1\in\Sset$, and all four lie within $k+1$ of $C_v$.
+Translating back by $c$ gives targets within $k+1$ of $D_v/2$ and inside $[0,D_v]$.
+
+\emph{Exact sum.} For $H'\subseteq V(H)$ (the vertices using the $h$-option) the reachable totals form an integer
+interval of length $|V(H)|\ge 4k+1$, and moving one vertex into $H'$ shifts it by exactly $k$. Hence every integer in
+$[\sum_v\ell_v,\sum_v h_v]$, which contains $\sum_v C_v$, is reachable, and we can choose targets $t_v$ with
+$\sum_v t_v=|E(H)|$.
+
+\emph{Hakimi.} For $X\subseteq V(H)$,
+$\sum_{v\in X}t_v-e(X)=e(X,X^c)/2+\sum_{v\in X}(t_v-D_v/2)$. Because the deviations $t_v-D_v/2$ sum to $0$ and each has
+absolute value at most $k+1$, $\bigl|\sum_{X}(t_v-D_v/2)\bigr|\le(k+1)\min(|X|,|X^c|)$. By
+Lemma~\ref{lem:expansion}, $e(X,X^c)/2\ge(\delta/4)\min(|X|,|X^c|)\ge(k+1)\min(|X|,|X^c|)$.
+\end{proof}
+
+\section{Case A: \texorpdfstring{$d_1\le k-1$}{d1 <= k-1}}\label{sec:caseA}
+
+Vertices of $V_1$ have degree $<k$, so they must be sinks, and every $R$-vertex receives an offset of $n_1$.
+From $\sigma\ge k^2$ we get $n_1\ge k^2-2d_1+n_2\ge k^2-2k+2+n_2-1$. On $[k^2-2k,\infty)$ the only non-element of
+$\Sset$ is $F-1$. By Lemma~\ref{lem:big} we may assume $n_1\le F-1$, so we need an orientation of $G[R]$ with no
+out-degree equal to $q:=F-1-n_1\ge 0$. Moreover $\sigma\ge k^2$ gives $q\le 2d_1-n_2-k-1\le\delta(R)-2$, where
+$\delta(R)=d_1-n_2$; in particular $R$ has at least two parts. Lemma~\ref{lem:O} finishes the case.
+
+\begin{lemma}\label{lem:O}
+A complete multipartite graph $R$ with $\delta(R)\ge q+2$ has an orientation with no out-degree equal to $q$.
+\end{lemma}
+
+\begin{proof}
+Let $m_1$ be the size of the largest part of $R$.
+\begin{itemize}[leftmargin=*]
+\item $q=0$: $R$ is connected and $|E|\ge\delta|V|/2\ge|V|$. Take a spanning unicyclic subgraph, orient its cycle
+cyclically and its other edges towards the cycle, and orient the remaining edges arbitrarily. Every out-degree is
+at least $1$.
+\item $q\ge1$ and $m_1\ge q+1$: order the largest part first. Its vertices get out-degree $0$, and every other
+vertex gets out-degree at least $m_1>q$.
+\item $q\ge1$, $m_1\le q$, $\delta\ge 6$: by \cite{BCMMW}, if every vertex has a forbidden list $F(v)$ with
+$|F(v)|<\lfloor d(v)/3\rfloor$, an orientation avoiding all lists exists. Here $|F(v)|=1$.
+\item The remaining cases have $q\le 3$ and $|V(R)|=m_1+\delta\le 8$. They were checked exhaustively by computer
+(\texttt{lemmaO.py}: all complete multipartite graphs on at most $12$ vertices and all $q\le\delta-2$).\qedhere
+\end{itemize}
+\end{proof}
+
+\section{The case \texorpdfstring{$d_1\in\{k,k+1\}$}{d1 in \{k,k+1\}}}\label{sec:k}
+
+Here $d_1\in\Sset$, so each vertex of $V_1$ may be a full source (out-degree $d_1$) or a sink. With $s$ sources,
+every $R$-vertex receives offset $c=n_1-s$, for any $0\le c\le n_1$.
+
+\emph{$d_1=k$.} Then $n_1\ge k^2-2k+1$. Take $c=k^2-2k$; the only forbidden internal out-degree is $k-1$. $R$ has $k$
+vertices, and an orientation of $R$ with all out-degrees at most $k-2$ exists by the upper form of Hakimi's theorem,
+since $e(Y)\le|Y|(|Y|-1)/2\le(k-2)|Y|$.
+
+\emph{$d_1=k+1$.} If $n_1\ge k^2-2k$, take $c=k^2-2k$ as before; out-degree at most $k-2$ everywhere is possible on
+$k+1$ vertices when $k\ge4$. Otherwise $n_1=k^2-2k-1$ and $n_2=1$, so $R=K_{k+1}$. Take $c=n_1$; the forbidden
+out-degrees are $0$ and $k$, and a near-regular tournament on $k+1$ vertices avoids both.
+
+\section{Case B: \texorpdfstring{$k+2\le d_1\le 4k+3$}{k+2 <= d1 <= 4k+3}}\label{sec:caseB}
+
+\subsection{The construction}
+Choose $\alpha\in\Sset\cap[k,d_1)$ and an integer $\mu\in[0,n_1]$. Give $\mu$ vertices of $V_1$ the target $\alpha$ and
+the rest the target $0$. Put $\eta=\alpha\mu/d_1$ and, for $w\in R$,
+\[
+C_w=n_1-\eta+D_w/2,\qquad \ell_w=k\lfloor C_w/k\rfloor,\qquad h_w=\ell_w+k,
+\]
+and choose $T_w\in\{\ell_w,\ell_w+1,h_w,h_w+1\}$. The case $\mu=0$ is allowed.
+
+\emph{Targets lie in $\Sset$} as soon as $C_w\ge k$, since then $\ell_w=jk$ with $j\ge1$ and
+$jk,jk+1,(j+1)k,(j+1)k+1\in\Sset$. As $D_w\ge d_1-n_2$, it suffices that
+\begin{equation}\label{eq:inS}
+n_1-\eta+(d_1-n_2)/2\ \ge\ k.
+\end{equation}
+The deviations $T_w-C_w$ lie in $(-k,k+1]$.
+
+\emph{Exact sum.} As in Lemma~\ref{lem:dense}, the totals $\sum\ell+ks+j$ ($0\le s\le d_1$, $0\le j\le d_1$) cover
+$[\sum\ell,\sum h]$ because $d_1\ge k-1$, so the total $n_1d_1+e(R)-\alpha\mu$ is reached exactly.
+
+\emph{Hakimi.} For $X=X_1\cup X_R$ with $X_1\subseteq V_1$, $X_R\subseteq R$, $|X_R|=x$, the inequality is piecewise
+linear in the choice of $X_1$ (a vertex $v\in V_1$ contributes $t_v-x$), so the worst $X_1$ is either the
+$n_1-\mu$ zero-target vertices or all of $V_1$. Writing $T_w=n_1-\eta+D_w/2+\mathrm{dev}_w$ with
+$\sum\mathrm{dev}_w=0$ and $|\mathrm{dev}_w|\le k+1$, we need
+\begin{align*}
+&(\mu-\eta)x+e(X_R,R\setminus X_R)/2+\textstyle\sum_{X_R}\mathrm{dev}\ \ge 0,\\
+&\eta(d_1-x)+e(X_R,R\setminus X_R)/2+\textstyle\sum_{X_R}\mathrm{dev}\ \ge 0.
+\end{align*}
+Lemma~\ref{lem:expansion} applied to $G[R]$, whose minimum degree is $d_1-n_2$, gives
+$e(X_R,R\setminus X_R)/2\ge\frac{d_1-n_2}{4}\min(x,d_1-x)$, while
+$\sum_{X_R}\mathrm{dev}\ge-(k+1)\min(x,d_1-x)$. With
+\[
+\beta:=\max\bigl(0,\;k+1-(d_1-n_2)/4\bigr),
+\]
+both inequalities hold when $\eta\ge\beta$ and $\mu-\eta\ge\beta$.
+
+\begin{proposition}\label{prop:v3}
+Let $k+2\le d_1\le 4k+3$. If there are $\alpha\in\Sset\cap[k,d_1)$ and an integer $0\le\mu\le n_1$ with
+$\eta\ge\beta$, $\mu-\eta\ge\beta$ and \eqref{eq:inS} (with $\mu=0$ allowed only if $\beta=0$), then $G$ is
+decomposable.
+\end{proposition}
+
+\subsection{Large \texorpdfstring{$k$}{k}}
+A cruder form of the same construction (requiring $\eta\ge k+1$, $\mu-\eta\ge k+1$, $n_1-\eta\ge 2k$, $\mu\le n_1$)
+holds for $k\ge 13$ with $\alpha=k$ and $\mu=\lceil(k+1)\max(d_1/k,\,d_1/(d_1-k))\rceil$ for every
+$n_1\ge k^2-2d_1+1$; by concavity in $j=d_1-k$ it suffices to check $j=2,k,3k-1$. Analytically, for $k\ge 13$ and
+$d_1\ge 2k$: $\mu=\lceil(k+1)d_1/k\rceil\le 4k+8\le k^2-8k-5\le n_1$, $\eta\le k+2$ and $n_1-\eta\ge 2k$. A direct
+computer check (\texttt{caseB.py}) of these conditions for every $(d_1,n_1)$ with $k+2\le d_1\le 4k+3$ and
+$4\le k\le 60$ finds no failure for $k\ge 12$.
+
+\subsection{\texorpdfstring{$9\le k\le 12$}{9 <= k <= 12}}
+A computer check (\texttt{caseB3.py}) shows that for every $9\le k\le 12$ and every admissible
+$(d_1,n_1,n_2)$ with $k+2\le d_1\le 4k+3$, the conditions of Proposition~\ref{prop:v3} hold.
+
+\section{Small \texorpdfstring{$k$}{k}: \texorpdfstring{$4\le k\le 8$}{4 <= k <= 8}}\label{sec:small}
+
+For $k=4,\dots,8$ the conditions of Proposition~\ref{prop:v3} fail for $285,320,262,93,11$ quadruples
+$(k,d_1,n_1,n_2)$ respectively, with $1\le n_2\le\min(n_1,d_1,n_1+2d_1-k^2)$. (An earlier count without the cap
+$n_2\le d_1$ gave $296,321,262,93,11$; the extra tuples do not correspond to graphs. This correction is due to
+J.~Lee, 3 December 2026.) For each failing quadruple, every graph $(n_1,n_2,R)$ allowed by $\sigma\ge k^2$ was
+enumerated: $21{,}827$ graphs in total.
+
+\begin{enumerate}[leftmargin=*]
+\item A recursive constructive procedure (\texttt{rec.py}) settles all but $21$ of them; those $21$ were decided
+decomposable by exact CP-SAT (\texttt{finish\_cpsat.py}).
+\item Independently, \texttt{cpsat\_all\_v3.py} decided all $21{,}827$ graphs by CP-SAT without using
+\texttt{rec.py}: $21{,}821$ were feasible directly, and the $6$ that timed out ($k=6$; $600$\,s, one thread) were
+decided feasible by \texttt{retry\_unknown.py} ($8$ threads and within-part degree-order symmetry breaking).
+\end{enumerate}
+No non-decomposable graph was found. The cases $k=9,10,11$ need no enumeration. As further checks:
+\texttt{validate\_v3.py} built the explicit targets of Proposition~\ref{prop:v3} for $2{,}256$ random instances and
+confirmed realizability by max-flow (no failures); for $k=4$ all $28{,}140$ graphs remaining after
+Lemma~\ref{lem:big} and the balanced orientation were also decided globally; and a full $k=5$ census
+($1{,}676{,}469$ graphs) left $6$ unsettled by \texttt{rec.py}, all decomposable by CP-SAT.
+
+\section{Proof of Theorem~\ref{thm:main}}
+Let $k\ge4$ and $\sigma(G)\ge k^2$. If $n_1\ge F$, Lemma~\ref{lem:big} applies. Otherwise: $d_1\le k-1$ is
+\S\ref{sec:caseA}; $d_1\in\{k,k+1\}$ is \S\ref{sec:k}; $k+2\le d_1\le 4k+3$ is \S\ref{sec:caseB} for $k\ge 9$ and
+\S\ref{sec:small} for $4\le k\le 8$; and $d_1\ge 4k+4$ is Lemma~\ref{lem:dense}. Sharpness is
+\cite[Prop.~4.6]{Lee}. \qed
+
+\section*{Status and provenance}
+This work was carried out by the author with Claude (Anthropic) on 1 December 2026; Claude did
+a large share of the mathematics and all of the code. It has \textbf{not been peer reviewed}. The result was sent to
+J.~Lee on 2 December 2026; one counting correction from Lee (3 December) is incorporated above. The proof depends on
+computation in three places: the small exhaustive check in Lemma~\ref{lem:O}, the parameter checks for
+$9\le k\le 60$, and the $21{,}827$ graphs for $4\le k\le 8$, which were decided twice by independent methods. All
+scripts are in \texttt{projects/01-StarDecomposition/} of the accompanying repository.
+
+\begin{thebibliography}{9}
+\bibitem{BCMMW} P.~Bradshaw, Y.~Chen, H.~Ma, B.~Mohar and H.~Wu, \emph{List-avoiding orientations},
+Combinatorica (2024); arXiv:2209.09107.
+\bibitem{Hakimi} S.~L.~Hakimi, \emph{On the degrees of the vertices of a directed graph}, J. Franklin Inst.
+\textbf{279} (1965), 290--308.
+\bibitem{Lee} J.~Lee, \emph{Star decomposition of complete multipartite graphs}, arXiv:2611.24973 (2026).
+\end{thebibliography}
+
+\end{document}

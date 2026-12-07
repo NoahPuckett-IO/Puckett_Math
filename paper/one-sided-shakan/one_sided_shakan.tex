@@ -1,0 +1,221 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Dl}{\mathcal D}
+
+\title[A one-sided Shakan inequality]{On a one-sided Shakan inequality for $4\cdot A-A$:\\
+the sharp constant, partial results, and an exhaustive search}
+\author{Noah Puckett}
+\thanks{Written with substantial assistance from Claude (Anthropic). Not peer reviewed. This is a report of
+\emph{partial progress}; the main question remains open. See the \emph{Status and provenance} section.}
+\date{7 December 2026}
+
+\begin{document}
+\begin{abstract}
+For a finite set $A\subseteq\mathbb Z_{\ge0}$ with $0\in A$, Hegarty and Ognissanti ask (Remark~5.2 of
+arXiv:2611.41617) whether $4\cdot A-A=\{4a-b:a,b\in A\}$ always has at least $4|A|-C$ positive elements for an
+absolute constant $C$; they prove the bound with $C=O(s^{4/5})$, $s=\max A$, and a constant $C$ would settle their
+Conjecture~1.3. We do not settle the question. We record: the sharp value $C=8$ (attained only by multiples of
+$\{0,1,4,5\}$) is consistent with an exhaustive search of every $A$ with $\max A\le 38$; a family of proved identities
+and inequalities (a residue-class identity, a chain bound, an exact segment identity, cut inequalities, exact
+deficits of arithmetic progressions, and an exact reduction for sets that look the same in every residue class);
+and a new, sharp, numerically verified invariant $D(B)\le\mathrm{runs}(4\cdot B-B)+3$ ($|B|\ge5$), which is
+equivalent to the hardest case of the conjecture. We explain why the natural inductions fail.
+\end{abstract}
+\maketitle
+
+\section{The problem}
+For finite $A\subseteq\mathbb Z_{\ge0}$ with $0\in A$ let $P(A)=\#\{w\in 4\cdot A-A:w>0\}$ and $d(A)=4|A|-P(A)$.
+Hegarty and Ognissanti \cite[Thm.~5.1]{HO} prove $d(A)\le 60(s+1)^{4/5}-56$, $s=\max A$, and state
+\cite[Rem.~5.2]{HO} that $d(A)=O(1)$ remains open; if true, their analysis yields \cite[Conj.~1.3]{HO} (maximum
+$4$-sum-free subsets of $[-n,n]$ are within $O(1)$ elements of the extremal set). The two-sided analogue
+$|4\cdot A-A|\ge 5|A|-O(1)$ is due to Shakan (2016), building on Balog--Shakan \cite{BS}. Neither \cite{HO} nor our own search of
+the literature found a one-sided version.
+
+It is convenient to work with a threshold. For an integer $h\ge0$ put
+\[
+\Pi(A,h)=\#\{w\in 4\cdot A-A:\ w>-h\},\qquad D_h(A)=4|A|+|A\cap[0,h)|-\Pi(A,h),
+\]
+so $D_0=d$, and as $h\to\infty$ the inequality $D_h\le C$ becomes $|4\cdot A-A|\ge 5|A|-C$.
+
+\begin{conjecture}[sharp form]\label{conj}
+$D_h(A)\le 8$ for every finite $A\subseteq\mathbb Z_{\ge0}$ with $0\in A$ and every integer $h\ge0$.
+\end{conjecture}
+
+\noindent The $h$-family is what the residue recursion below naturally produces. Equality holds for
+$A=t\cdot\{0,1,4,5\}$: there $4\cdot A-A$ has exactly the $8$ positive elements $3,4,11,12,15,16,19,20$ (times $t$).
+Scale invariance $D_h(gA')=D_{\lceil h/g\rceil}(A')$ lets us assume $\gcd(A)=1$.
+
+\section{Computational evidence}
+\begin{itemize}[leftmargin=*]
+\item Over all $A\subseteq[0,25]$, $\max d(A)=8$, attained only by $t\cdot\{0,1,4,5\}$ (\texttt{brute.py}).
+\item Over all $A\subseteq[0,16]$ and $h\le12$, $\max D_h=8$ (\texttt{bruteh.py}). For $A\subseteq[0,18]$ the maximum of
+$D_h$ does not depend on $h$; by $|A|$ it is $4,6,7,8,7,6,5$ and then $4$--$6$ for $|A|\ge7$, so the constant is a
+boundary effect (\texttt{bysize.py}).
+\item \textbf{Exhaustive search.} Every $A$ with $\max A\le 38$ (about $2^{38}$ sets) was checked for
+$h\in\{0,1,2,3,4,5,6,8,10,12,16,\infty\}$ by a compiled bit-parallel enumerator validated against brute force
+(\texttt{deficit\_enum.py}). There is no counterexample, and $D\ge8$ occurs only for $|A|=4$. The run for
+$\max A=39$ is in progress.
+\item Simulated annealing over sets up to size $4000$ found no set with $|A|\ge5$ and $D\ge8$.
+\end{itemize}
+
+\section{Proved identities and inequalities}
+
+\subsection{Residue classes}
+Let $R$ be the set of residues mod $4$ met by $A$, $k=|R|$, and write $A_r=4B_r+r$, $\mu_r=\min B_r$,
+$m_r=\min A_r$.
+
+\begin{lemma}[residue identity]\label{lem:res}
+$\Pi(A,h)=\sum_{r\in R}\bigl|(A-B_r)\cap(\theta_r,\infty)\bigr|$ with $\theta_r=(r-h)/4$.
+\end{lemma}
+\begin{proof}
+The elements of $4\cdot A-A$ in class $-r\bmod 4$ are $4c-r$ with $c\in A-B_r$, and $4c-r>-h$ iff $c>\theta_r$.
+\end{proof}
+
+\begin{lemma}[own part]\label{lem:own}
+$(A_r-B_r)\cap(\theta_r,\infty)$ is in bijection with $\{w\in 4\cdot\hat B_r-\hat B_r:w>-h'_r\}$, where
+$\hat B_r=B_r-\mu_r$ and $h'_r=\lceil 3\mu_r+(3r+h)/4\rceil$. Hence it has $\Pi(\hat B_r,h'_r)$ elements, and
+$\hat B_r\cap[0,h'_r)\supseteq(B_r\cap[0,(h-r)/4))-\mu_r$.
+\end{lemma}
+
+\begin{lemma}[chain bound]\label{lem:chain}
+For finite $A,B$ and real $\theta$,
+\[
+|(A-B)\cap(\theta,\infty)|\ \ge\ |A|+|B|-1-\min_{a\in A,\,b\in B,\,a-b>\theta}\bigl(|A\cap[0,a)|+|B\cap(b,\infty)|\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Along any monotone path in the grid $(a_i-b_j)$ the values increase strictly, so the cells with value $\le\theta$
+form an initial segment of the path.
+\end{proof}
+\noindent Summing over classes gives $\Pi(A,h)\ge(k+1)|A|-k-\sum_r\mathrm{loss}_r$; for $k=4$ this proves
+$D_h\le8$ whenever $\sum_r\mathrm{loss}_r\le|A|+4-|A\cap[0,h)|$ (taking $b=\mu_r$,
+$\sum_r|B_r\cap[0,(h-r)/4)|=|A\cap[0,h)|$ exactly).
+
+\begin{lemma}[shift normalization]
+If $\min A=\mu$ then $\Pi(A,h)=\Pi(A-\mu,h+3\mu)$ and $|(A-\mu)\cap[0,h+3\mu)|\ge|A\cap[0,h)|$. So the claim for sets
+containing $0$ implies it for all $A\subseteq\mathbb Z_{\ge0}$.
+\end{lemma}
+
+\begin{lemma}[peeling]
+$\Pi(A,h)\ge N_r(A)+\Pi(A\setminus A_r,h)$, where $N_r(A)$ counts the elements of $4\cdot A-A$ coming from class $r$.
+So if $N_r\ge 4|A_r|+|A_r\cap[0,h)|$ for some $r$, then $D(A)\le D(A\setminus A_r)$.
+\end{lemma}
+
+\begin{lemma}[fully distributed sets]\label{lem:FD}
+If $X$ meets all four residue classes mod $4$, then $D_h(X)\le4+E'$ with
+$E'=\sum_j|X\cap(0,(m_j-h)/4]|$. (Tight: $\{0,3,17,18\}$ has $D=6$, $E'=2$.)
+\end{lemma}
+
+\subsection{Two regimes that close}
+\begin{proposition}[very dense sets]
+Let $h=0$, $k=4$, $\gcd(A)=1$. If $|A|+|B_r|\ge s+2$ for every $r$, then $d(A)\le8$.
+\end{proposition}
+\begin{proof}
+By Lev--Smeliansky, $|A-B_r|\ge\min(|A|+2|B_r|-2,\ s+|B_r|)$. The non-positive elements of $A-B_r$ lie in
+$[-M_r,0]$ ($M_r=\max B_r$), so over all classes there are at most $\sum_r(M_r+1)\le s+4$ of them. Hence
+$P\ge4s+|A|-(s+4)=3s+|A|-4\ge4|A|-8$, since $s\ge|A|-1$.
+\end{proof}
+
+\begin{proposition}[gap case]
+Suppose all four classes occur. If $A$ has an empty window $(\theta,\theta+s/4]$ with $\theta<3s/4$, then
+$d(A)\le d(A\cap[0,\theta])+4-|A|$, which is at most $d(A\cap[0,\theta])$ once $|A|\ge4$.
+\end{proposition}
+\noindent (This is the one-sided form of \cite[(5.4)]{HO}.)
+
+\subsection{Segments and cuts}
+\begin{lemma}[segment identity]
+For a prefix $L=A\cap[0,a]$ with $0\in L\subsetneq A$ and $V=A\setminus L$,
+\[
+D_h(A)=D_h(L)+\delta,\qquad \delta=4|V|+|V\cap[0,h)|-\#\{w\in4\cdot A-A:\ w>-h,\ w\notin4\cdot L-L\}.
+\]
+\end{lemma}
+
+At a gap $(a,a')$ of $A$ put $g=a'-a$, $n_g=|A\cap[0,4g)|$ and let $k_g$ be the number of residues mod $4$ met by
+$A\cap[0,4g)$.
+
+\begin{lemma}[T1]
+$\delta\le(4-k_g)(|V|-1)+4-n_g$. In particular removing the maximum works if $|A\cap[0,4(s-s'))|\ge4$ ($s'$ the second
+largest element), and so does any gap with $A\cap[0,4g)$ meeting all four residues.
+\end{lemma}
+\begin{proof}[Sketch]
+For each class $j$ let $Y_j=B_j\cap[0,g-1]$. Then $V-Y_j\subseteq[a+1,\infty)$, Cauchy--Davenport applies, and
+$\sum_j|Y_j|=n_g$. Also $4\cdot L-L\subseteq(-\infty,4a]$, and the elements $-v$ ($v\in V$, $v<h$) are new.
+\end{proof}
+
+\begin{lemma}[T2]
+Assume $D\le C$ for all smaller sets and every $h$, and put $t=a-3g$. If $t\le0$ then
+$\delta\le C-|L|-|V\cap[a',4g)|$; if $t>0$ then $\delta\le C-|L|+t$. For a large gap ($g>s/4$, $C=8$):
+$\delta\le 8-|A|$.
+\end{lemma}
+
+\begin{lemma}[arithmetic progressions]
+For $X=[0,m]$ with $m\ge3$, $4\cdot X-X=[-m,4m]$. Consequently the worst deficit of an arithmetic progression
+(over all $h$) is $4$ for length $1$ or $\ge4$ and $6$ for length $2$ or $3$.
+\end{lemma}
+
+\subsection{Uniform sets}
+\begin{proposition}[uniform reduction]
+If $A=4B+R$ with the same $B$ in every class $r\in R$, then every class contributes $(W+R)\cap(\theta_r,\infty)$
+with $W=4\cdot B-B$. Hence $P(A)=\sum_{r\in R}|(W+R)\cap(\theta_r,\infty)|\ge k\,P(B)$, with gain
+$|W+R|-|W|\ge\mathrm{runs}(W)$ when $R\supseteq\{0,1\}$.
+\end{proposition}
+
+\section{A new invariant: deficits are paid for by runs}
+Let $\mathrm{runs}_h(X)$ be the number of maximal runs of consecutive integers in $X\cap(-h,\infty)$.
+
+\begin{proposition}[verified, not proved]\label{prop:runs}
+For every $B\subseteq[0,18]$ and $h\in\{0,1,2,4,8,\infty\}$,
+\[
+D_h(B)-\mathrm{runs}_h(4\cdot B-B)\ \le\ 4,5,4,4\ \text{ for }|B|=1,2,3,4,\qquad\text{and}\ \le3\ \text{ for }|B|\ge5,
+\]
+with equality at arithmetic progressions.
+\end{proposition}
+
+The bound for $|B|\ge5$ is equivalent to
+$|(4\cdot B-(B\cup(B-1)))\cap(-h,\infty)|\ge4|B|+|B\cap[0,h)|-3$, which is \emph{exactly} Conjecture~\ref{conj}
+restricted to $A=4\cdot B\cup(4\cdot B+1)$, both residue classes equal. So Proposition~\ref{prop:runs} is a sharp
+reformulation of the hardest case, not a free lemma. For general $A=\bigcup_r(4B_r+r)$, class $r$ contributes
+$\bigcup_{r'}(4\cdot B_{r'}-B_r+r')$; when the $B_r$ coincide this is $W+(R-r)$ with $W=4\cdot B-B$, and the problem
+becomes $|W+T|\ge|W|+(|T|-1)\cdot\mathrm{runs}(W)$.
+
+\section{What fails, and what is missing}
+\begin{itemize}[leftmargin=*]
+\item \emph{Removing one element} fails: near-periodic sets such as $\{0,1,4,5,8,9,12,13\}$ have no element whose
+removal costs $4$.
+\item \emph{Class recursion} $D(A)\le\max_jD(\hat B_j)$ is false (excess up to $3$, even for periodic sets).
+\item \emph{Peeling} alone fails: arithmetic progressions, periodic sets and $4$-element sets are not peelable.
+\item \emph{Cut rules} (Lemmas T1, T2 and variants) with the induction hypothesis $f=\min(8,|X|+4)$ for non-APs leave
+$159$ sets in $[0,18]$ uncovered (for example $\{0,2,6,10,14,16\}$); a size-dependent hypothesis leaves $561$ in
+$[0,16]$. The cut inequalities are not the obstruction: the uncovered sets have true deficits $2,-1,-4$, and most of
+their cuts have $\delta$ between $-2$ and $-10$. The obstruction is the invariant, which charges each part $8$ (or
+$|X|+4$) when its true deficit is $2$--$6$.
+\item \emph{A segment lemma}---if $|A|\ge5$ then for every $h$ some proper prefix $L$ has $D_h(L)\ge D_h(A)$---would
+imply $C=8$. It holds for every $A\subseteq[0,16]$, $h\le8$, and on about $37{,}000$ random pairs, but is unproved.
+\end{itemize}
+Moreover, \cite{HO} apply their Theorem~5.1 to $A^*=(X\cap M)-u$, an \emph{arbitrary} subset of $[0,n/8]$, and also
+with positive thresholds (their Cor.~5.3); so no restricted version suffices for Conjecture~1.3, and the general
+lemma is needed. The most promising lead is an invariant combining $D$ with the run structure of $4\cdot A-A$ that
+survives the non-uniform recursion $\bigcup_{r'}(4\cdot B_{r'}-B_r+r')$.
+
+\section*{Status and provenance}
+Work by the author with Claude (Anthropic), 1--7 December 2026; Claude did a large share of the mathematics and all
+of the code. \textbf{Not peer reviewed.} The question of \cite[Rem.~5.2]{HO} remains \textbf{open}. Statements
+labelled \emph{verified} are computational and unproved. Scripts and logs are in
+\texttt{projects/03-OneSidedShakan/} of the accompanying repository.
+
+\begin{thebibliography}{9}
+\bibitem{BS} A.~Balog and G.~Shakan, \emph{On the sum of dilations of a set}, arXiv:1311.0422.
+\bibitem{HO} Hegarty and Ognissanti, arXiv:2611.41617 (30 November 2026).
+\end{thebibliography}
+\end{document}

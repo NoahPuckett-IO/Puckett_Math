@@ -1,0 +1,128 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Maximal traffic on a grid with obstruction]{A proof of Conjecture 7.4 of Gil, Liang, Odetola and Weiner\\
+on points of maximal traffic}
+\author{Noah Puckett}
+\thanks{Written with substantial assistance from Claude (Anthropic). Not peer reviewed. See the
+\emph{Status and provenance} section at the end.}
+\date{7 December 2026}
+
+\begin{document}
+\begin{abstract}
+Gil, Liang, Odetola and Weiner studied lattice paths on a grid with one obstruction on the antidiagonal
+$x+y=n$, and conjectured that for every $n\ge 496$ the traffic is maximized at $(1,1)$ and $(n-1,n-1)$, whatever the
+obstruction. We prove this. Their reduction leaves the inequality $R_n(a)<1$ for $1\le a<n/2$; we simplify $R_n(a)$
+to a single binomial expression, bound it by elementary Wallis-type estimates for $n\ge 1937$, and check
+$496\le n\le 1936$ by exact integer arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+We use the notation of \cite{GLOW}. For an obstruction $B$ on the antidiagonal $x+y=n$, $f_B$ denotes the traffic
+function on the grid, and $\rho(n)$ the quantity of \cite[\S7]{GLOW} whose value below $1$ means that the maximum of
+$f_B$ is attained at $(1,1)$ and $(n-1,n-1)$ for every $B$.
+
+\begin{theorem}[{\cite[Conjecture 7.4]{GLOW}}]\label{thm:main}
+For every $n\ge 496$ and every obstruction $B$ on the antidiagonal $x+y=n$, the maximum of $f_B$ is attained at
+$(1,1)$ and $(n-1,n-1)$. Equivalently, $\rho(n)<1$ for all $n\ge 496$.
+\end{theorem}
+
+\section{The reduction and a closed form}
+By \cite[Props.~7.1--7.2]{GLOW} and their main theorem (for $n\ge 9$ the maximum is attained in a fixed ten-point
+set), the claim reduces to $R_n(a)<1$ for all $1\le a<n/2$, where
+\[
+R_n(a)=\frac{G(n,a)}{D(n)},\qquad G(n,a)=\frac{n-2a+1}{n-a}\binom{n}{a}\binom{n-2}{a-1},\qquad
+D(n)=\frac1n\binom{2n-2}{n-1}.
+\]
+Since $\binom{n-2}{a-1}=\binom na\frac{a(n-a)}{n(n-1)}$,
+\begin{equation}\label{eq:star}
+R_n(a)=\frac{(n-2a+1)\,a\,\binom na^2}{(n-1)\binom{2n-2}{n-1}}.
+\end{equation}
+
+\section{Tools}
+\begin{lemma}[W]\label{lem:W}
+For $k\ge1$, $\dfrac{4^k}{\sqrt{\pi(k+\frac12)}}<\dbinom{2k}{k}<\dfrac{4^k}{\sqrt{\pi k}}$.
+\end{lemma}
+\begin{proof}
+$a_k=\binom{2k}k\sqrt k/4^k$ is increasing, since $a_{k+1}/a_k=(2k+1)/(2\sqrt{k(k+1)})>1$, and
+$b_k=\binom{2k}k\sqrt{k+\frac12}/4^k$ is decreasing, since $b_{k+1}/b_k=\sqrt{(2k+1)(2k+3)}/(2k+2)<1$. Both tend to
+$1/\sqrt\pi$ by Wallis' formula.
+\end{proof}
+
+\begin{lemma}[E]\label{lem:E}
+For $0\le y<1$, $\dfrac{1-y}{1+y}\le e^{-2y}$.
+\end{lemma}
+
+\begin{lemma}[C]\label{lem:C}
+Let $N=n+1$ and $c=\lfloor n/2\rfloor$. Then $\binom na=\binom nc\prod_{j=a+1}^{c}\frac{j}{N-j}$. Writing
+$j=N/2-x$, each factor equals $\frac{1-y}{1+y}$ with $y=2x/N$, so by Lemma~\ref{lem:E} it is at most $e^{-4x/N}$.
+\end{lemma}
+
+\section{The analytic range}
+\subsection*{Even $n=2m$}
+Put $a=m-t$ with $1\le t\le m-1$. The values of $x$ in Lemma~\ref{lem:C} are $\frac12,\frac32,\dots,t-\frac12$, with
+sum $t^2/2$, so $\binom na^2\le\binom{2m}m^2e^{-4t^2/N}$. By Lemma~\ref{lem:W},
+$\binom{2m}m^2/\binom{4m-2}{2m-1}<4\sqrt{2m-\frac12}/(\sqrt\pi\,m)$, and $(m-t)/(2m-1)<\frac12$. Hence, with $y=2t$,
+\[
+R_n(a)<(2t+1)\frac{2\sqrt{2m-\frac12}}{\sqrt\pi\,m}e^{-4t^2/N}<\frac4{\sqrt\pi}\cdot\frac{\sqrt N}{N-1}\cdot(y+1)e^{-y^2/N}.
+\]
+
+\subsection*{Odd $n=2m+1$}
+Put $a=m-u$ with $0\le u\le m-1$. The values of $x$ are $1,\dots,u$, with sum $u(u+1)/2$, so
+$\binom na^2\le\binom{2m+1}m^2e^{-4u(u+1)/N}$. Using $\binom{2m+1}m=\frac12\binom{2m+2}{m+1}$ and
+Lemma~\ref{lem:W}, $\binom{2m+1}m^2/\binom{4m}{2m}<4\sqrt{2m+\frac12}/(\sqrt\pi(m+1))$, and $(m-u)/(2m)\le\frac12$.
+With $y=2u+1$ we have $4u(u+1)=y^2-1$, so
+\[
+R_n(a)<\frac4{\sqrt\pi}\,N^{-1/2}e^{1/N}(y+1)e^{-y^2/N}.
+\]
+
+\subsection*{Maximizing in $y$}
+On $y\ge0$ the function $(y+1)e^{-y^2/N}$ is maximal at $y^*$ with $2y^*(y^*+1)=N$. There $y^{*2}=N/2-y^*$ and
+$y^*<\sqrt{N/2}$, so the maximum is at most
+$\bigl(\sqrt{N/2}+\frac12+\frac1{4\sqrt{2N}}\bigr)e^{-1/2}e^{1/\sqrt{2N}}$. Therefore
+\begin{align*}
+\text{even } n:&\quad R<F_e(N)=\frac{4e^{-1/2}}{\sqrt\pi}\cdot\frac{N/\sqrt2+\sqrt N/2+1/(4\sqrt2)}{N-1}\cdot e^{1/\sqrt{2N}},\\
+\text{odd } n:&\quad R<F_o(N)=\frac{4e^{-1/2}}{\sqrt\pi}\Bigl[\frac1{\sqrt2}+\frac1{2\sqrt N}+\frac1{4\sqrt2\,N}\Bigr]e^{1/\sqrt{2N}+1/N}.
+\end{align*}
+Each is a product of positive decreasing functions of $N$, hence decreasing, and both tend to
+$2\sqrt2\,e^{-1/2}/\sqrt\pi=0.96788\ldots$. Evaluation with $40$-digit arithmetic (\texttt{bound.py}, mpmath) gives
+$F_e(n+1),F_o(n+1)<1$ for every $n\ge1937$.
+
+\section{The finite range}
+For $496\le n\le1936$, exact big-integer evaluation of \eqref{eq:star} over all $1\le a<n/2$ gives $R_n(a)<1$
+throughout (\texttt{exact.py}). Together with the analytic range this proves $\rho(n)<1$ for all $n\ge496$, and
+hence Theorem~\ref{thm:main}. \qed
+
+\section{Consistency checks}
+\begin{itemize}
+\item Formula \eqref{eq:star} agrees with the comparison $f_B(1,0)>f_B(1,1)$ computed by direct path counting for all
+$n<40$ and all $a$.
+\item $n=495$ is still anomalous (at $a=240$), and the $38$ exceptions in $376\le n\le495$ coincide with the list in
+\cite{GLOW}.
+\item Brute-force maximization over all grid points (\texttt{fullgrid.py}): for $n=496$ and
+$B\in\{(238,258),(240,256),(242,254),(100,396)\}$ the argmax is $\{(1,1),(495,495)\}$; for $n=495$, $B=(240,255)$,
+it is $\{(1,0),(495,494)\}$.
+\item Asymptotically $\rho(n)\approx0.96788+0.69/\sqrt n$, which explains why the anomaly disappears near
+$n\approx500$.
+\end{itemize}
+
+\section*{Status and provenance}
+This proof was found by the author with Claude (Anthropic) at the end of November 2026, and Claude did a large
+share of the work. It has \textbf{not been peer reviewed}. It was sent to the authors of \cite{GLOW} on 2 December
+2026. A search of arXiv at the time found no follow-up to \cite{GLOW} (only v1, 1 September 2026). The finite range
+$496\le n\le1936$ rests on an exact computation; the scripts are in \texttt{projects/02-LatticeTraffic/} of the
+accompanying repository.
+
+\begin{thebibliography}{9}
+\bibitem{GLOW} J.~Gil, Z.~Liang, A.~Odetola and M.~Weiner, \emph{Points of maximal traffic on a grid with
+obstruction}, arXiv:2609.01562 (2026).
+\end{thebibliography}
+\end{document}

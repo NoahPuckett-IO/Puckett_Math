@@ -1,0 +1,27 @@
+name: Build PDFs
+
+on:
+  push:
+    paths: ["paper/**.tex", ".github/workflows/pdf.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: wtfjoke/setup-tectonic@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compile every paper
+        run: |
+          set -e
+          for tex in paper/*/*.tex; do
+            echo "::group::$tex"
+            (cd "$(dirname "$tex")" && tectonic -X compile "$(basename "$tex")")
+            echo "::endgroup::"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdfs
+          path: paper/*/*.pdf

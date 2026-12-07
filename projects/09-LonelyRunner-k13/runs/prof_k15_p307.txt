@@ -1,0 +1,2 @@
+jobs 226 make 1.3s
+c2 7 pre (1, 7, 10) nodes 478773994 rows 146948 sizes {15: 197983, 14: 364} gen 260.18 cas 45.77 surv 0
