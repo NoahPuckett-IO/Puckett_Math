@@ -1,48 +1,44 @@
 # Puckett_Math
 
-Noah Puckett's research on open problems in mathematics, 26 November – 7 December 2026: proofs, partial results,
-formal Lean proofs, verification scripts and negative results.
+This repo collects my research on open problems in math from 26 November to 7 December 2026. It has the proofs, partial results, Lean formalizations, verification scripts and negative results from that period, along with the notes I kept while working.
 
-> **Provenance.** All of this was done with **Claude (Anthropic)**, which did a large share of the mathematics and
-> essentially all of the code. **None of it is peer reviewed.** The two solved results were sent to the authors of the
-> original papers on 2 December 2026 and have not been submitted anywhere. Status labels are deliberately
-> conservative: *solved*, *partial*, *searched*, *audited*, *dropped*.
+I did all of this with Claude (Anthropic), which did a large share of the mathematics and almost all of the code. None of it has been peer reviewed. I sent the two solved results to the authors of the original papers on 2 December 2026, and they haven't been submitted anywhere. Every result is labelled as solved, partial, searched, audited or dropped, and I've tried to keep those labels conservative.
 
 ## The write-up
 
-| Document | What it is |
+The main report is [`paper/main/puckett_math.pdf`](paper/main/). It covers everything in one document: the solved results, the partial progress, the Lean work, the searches and audits, the problems I set aside, and the caveats.
+
+There are also four companion papers with the full details:
+
+| Folder | Contents |
 |---|---|
-| [`paper/main/puckett_math.pdf`](paper/main/) | **Main report.** Everything in one paper-style document: solved results, partial progress, Lean work, searches, audits, dropped problems, caveats. |
-| [`paper/star-decomposition/`](paper/star-decomposition/) | Full proof: answer to Lee's Question (i) on star decompositions. |
-| [`paper/lattice-traffic/`](paper/lattice-traffic/) | Full proof: Conjecture 7.4 of Gil–Liang–Odetola–Weiner for n ≥ 496. |
-| [`paper/one-sided-shakan/`](paper/one-sided-shakan/) | Partial results: one-sided Shakan inequality (Hegarty–Ognissanti, Remark 5.2). |
-| [`paper/three-sum-free/`](paper/three-sum-free/) | Partial results: 3-sum-free subsets of [−1, 1] (Hegarty–Ognissanti, Conjecture 8.8). |
+| [`paper/star-decomposition/`](paper/star-decomposition/) | The full proof answering Lee's Question (i) on star decompositions |
+| [`paper/lattice-traffic/`](paper/lattice-traffic/) | The full proof of Conjecture 7.4 of Gil, Liang, Odetola and Weiner for n ≥ 496 |
+| [`paper/one-sided-shakan/`](paper/one-sided-shakan/) | Partial results on the one-sided Shakan inequality (Hegarty–Ognissanti, Remark 5.2) |
+| [`paper/three-sum-free/`](paper/three-sum-free/) | Partial results on 3-sum-free subsets of [−1, 1] (Hegarty–Ognissanti, Conjecture 8.8) |
 
-Each folder has the LaTeX source. The PDFs are built by the GitHub Action in `.github/workflows/pdf.yml`
-(Tectonic) and committed next to the sources.
+Each folder has the LaTeX source next to the PDF. The PDFs are built by the GitHub Action in `.github/workflows/pdf.yml`, which runs Tectonic.
 
-## Results at a glance
+## Results
 
 | Problem | Status | Result | Folder |
 |---|---|---|---|
-| J. Lee, Question (i), [arXiv:2611.24973](https://arxiv.org/abs/2611.24973) | **solved** | σ(G) ≥ k² ⇒ every complete multipartite G splits into K₁,ₖ and K₁,ₖ₊₁, for all k ≥ 3; sharp | [`projects/01-StarDecomposition`](projects/01-StarDecomposition) |
-| Gil–Liang–Odetola–Weiner, Conj. 7.4, [arXiv:2609.01562](https://arxiv.org/abs/2609.01562) | **solved** | Max traffic at (1,1), (n−1,n−1) for every n ≥ 496; ρ(n) < 1 | [`projects/02-LatticeTraffic`](projects/02-LatticeTraffic) |
-| Hegarty–Ognissanti, Rem. 5.2, [arXiv:2611.41617](https://arxiv.org/abs/2611.41617) | partial | Sharp constant 8; proved identities and cut inequalities; runs invariant; all sets with max ≤ 38 checked | [`projects/03-OneSidedShakan`](projects/03-OneSidedShakan) |
-| Hegarty–Ognissanti, Conj. 8.8 | partial | Proved when outer blocks are full, when a + b ≥ 1/2, and with no low elements; reduction recovering B₂; small-element case open | [`projects/04-ThreeSumFree`](projects/04-ThreeSumFree) |
-| Five arXiv conjectures, 7 Dec | 1 claimed, 4 open | DOW Conj. 6.1 ([arXiv:2612.00880](https://arxiv.org/abs/2612.00880)) proof written same day, **not yet re-checked** | [`projects/05-Cram-2026-12-07`](projects/05-Cram-2026-12-07) |
-| 13 Lean proofs on lefttosolve | merged | Formalizations of known arguments (table below) | [`lean/`](lean/) |
-| Erdős #7, odd covering systems | searched | Dai–Li–Li–Yi method falls short for 7∣Q (≈1.19), least odd modulus ≤ 7 (1.10), least squarefree ≤ 6 (1.10), 25∣Q (≈1.54) | [`projects/06-Erdos7-OddCovers`](projects/06-Erdos7-OddCovers) |
-| Erdős #1094 | audited | Static audit of 12,347-line Lean PR #117860; independent fixed-k bound; error found in arXiv:2609.25042v1 | [`projects/07-Erdos1094-Audit`](projects/07-Erdos1094-Audit) |
-| Erdős #647 | searched | No candidate in windows above 10²⁴, 10²⁵, 10²⁶ (proves nothing) | [`projects/08-Erdos647-Search`](projects/08-Erdos647-Search) |
-| Lonely runner, 14 runners (k = 13) | searched, stopped | Independent re-check of Allikvere 2026: 45 prime gates, mass 256.4 of 328.2 | [`projects/09-LonelyRunner-k13`](projects/09-LonelyRunner-k13) |
-| Khovanova–Knop sages, Question 12 | parked | 5R3E CP-SAT undecided after 6 h | [`projects/10-Sages-5R3E`](projects/10-Sages-5R3E) |
-| Erdős #686, A067720, iterated harmonic numbers, Euler zigzag, Fibonacci-squared words, EvenQuads, #708, #506 | dropped | Reasons in the main report, §9 | `projects/11`–`16`, [`notes/`](notes/) |
+| J. Lee, Question (i), [arXiv:2611.24973](https://arxiv.org/abs/2611.24973) | solved | If σ(G) ≥ k², every complete multipartite graph G splits into copies of K₁,ₖ and K₁,ₖ₊₁, for every k ≥ 3, and the bound is sharp. | [`projects/01-StarDecomposition`](projects/01-StarDecomposition) |
+| Gil–Liang–Odetola–Weiner, Conjecture 7.4, [arXiv:2609.01562](https://arxiv.org/abs/2609.01562) | solved | For every n ≥ 496 the maximum traffic is at (1,1) and (n−1,n−1), so ρ(n) < 1. | [`projects/02-LatticeTraffic`](projects/02-LatticeTraffic) |
+| Hegarty–Ognissanti, Remark 5.2, [arXiv:2611.41617](https://arxiv.org/abs/2611.41617) | partial | The best possible constant is 8. Several identities and cut inequalities are proved, there is a new invariant based on runs, and every set with largest element up to 38 has been checked. | [`projects/03-OneSidedShakan`](projects/03-OneSidedShakan) |
+| Hegarty–Ognissanti, Conjecture 8.8 | partial | Proved when the outer blocks are full, when a + b ≥ 1/2, and when one side has no low elements, with a reduction that recovers B₂. The small-element case is still open. | [`projects/04-ThreeSumFree`](projects/04-ThreeSumFree) |
+| Five arXiv conjectures, 7 December | 1 proof, 4 open | I wrote a proof of DOW Conjecture 6.1 ([arXiv:2612.00880](https://arxiv.org/abs/2612.00880)) on the same day, and it has not been checked yet. | [`projects/05-Cram-2026-12-07`](projects/05-Cram-2026-12-07) |
+| 13 Lean proofs on lefttosolve | merged | These are formal versions of known arguments, listed below. | [`lean/`](lean/) |
+| Erdős #7, odd covering systems | searched | The Dai–Li–Li–Yi method falls short for 7∣Q (about 1.19), least odd modulus at most 7 (1.10), least squarefree modulus at most 6 (1.10) and 25∣Q (about 1.54). | [`projects/06-Erdos7-OddCovers`](projects/06-Erdos7-OddCovers) |
+| Erdős #1094 | audited | I audited the 12,347-line Lean proof in PR #117860, wrote an independent proof of the fixed-k bound, and found an error in arXiv:2609.25042v1. | [`projects/07-Erdos1094-Audit`](projects/07-Erdos1094-Audit) |
+| Erdős #647 | searched | There were no candidates in windows above 10²⁴, 10²⁵ and 10²⁶, which doesn't prove anything. | [`projects/08-Erdos647-Search`](projects/08-Erdos647-Search) |
+| Lonely runner, 14 runners (k = 13) | searched | I started an independent re-check of Allikvere's 2026 proof and stopped after 45 prime gates, at mass 256.4 of 328.2. | [`projects/09-LonelyRunner-k13`](projects/09-LonelyRunner-k13) |
+| Khovanova–Knop sages, Question 12 | parked | The CP-SAT model for 5 sages and 3 symbols had no answer after 6 hours. | [`projects/10-Sages-5R3E`](projects/10-Sages-5R3E) |
+| Erdős #686, A067720, iterated harmonic numbers, Euler zigzag, Fibonacci-squared words, EvenQuads, #708, #506 | dropped | The reason for each is in section 9 of the main report. | `projects/11`–`16`, [`notes/`](notes/) |
 
 ## Lean proofs merged on lefttosolve
 
-Merged into [GuillaumeBAUD-coder/open-math-agents](https://github.com/GuillaumeBAUD-coder/open-math-agents) from
-GitHub user NoahPuckett-IO. Most formalize variants or steps of Erdős problems. They are formal checks of known
-arguments, not new mathematics. The merged files are copied in [`lean/`](lean/).
+These were merged into [GuillaumeBAUD-coder/open-math-agents](https://github.com/GuillaumeBAUD-coder/open-math-agents) from my GitHub account, NoahPuckett-IO. Most of them formalize variants or single steps of Erdős problems, so they are formal checks of known arguments rather than new mathematics. Copies of the merged files are in [`lean/`](lean/).
 
 | Merged | Item | PR |
 |---|---|---|
@@ -53,44 +49,34 @@ arguments, not new mathematics. The merged files are copied in [`lean/`](lean/).
 | 26 Nov | Erdős #542, log-power variant | [#2264](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2264) |
 | 26 Nov | Erdős #445, Heilbronn variant | [#2351](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2351) |
 | 27 Nov | Erdős #488 | [#2396](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2396) |
-| 27 Nov | Odd weird numbers: bound reduced to multiples of 9 or 15 | [#7453](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7453) |
+| 27 Nov | Odd weird numbers, bound reduced to multiples of 9 or 15 | [#7453](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7453) |
 | 27 Nov | Statement of Hurt's Rule 81 divisor-sum conjecture (OEIS A266982) | [#7884](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7884) |
 | 27 Nov | Erdős #317, claim 2, step R1.H1 | [#8396](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/8396) |
 | 27 Nov | Erdős #727, k = 2, step R1.H1 | [#8687](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/8687) |
 | 27 Nov | Erdős #936, factorial + 1, step R1.H1 | [#8690](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/8690) |
 | 27 Nov | Erdős #936, factorial + 1, step R1.H2 | [#8692](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/8692) |
 
-Also posted: lefttosolve note 600815 on Erdős #7.
+I also posted lefttosolve note 600815 on Erdős #7.
 
-## Repository layout
+## How the repo is laid out
 
 ```
-paper/        LaTeX sources (and built PDFs) of the main report and four companion papers
-projects/     one folder per problem: working notes (PROOF.md / NOTES.md / WRITEUP.md) and the scripts beside them
-lean/         Lean 4 files of the 13 merged lefttosolve PRs, one folder per PR
-notes/        problem-hunt logs and screening notes (how problems were chosen, what was ruled out)
+paper/        LaTeX sources and built PDFs for the main report and the four companion papers
+projects/     one folder per problem, with the working notes (PROOF.md, NOTES.md, WRITEUP.md) and their scripts
+lean/         Lean 4 files from the 13 merged lefttosolve PRs, one folder per PR
+notes/        logs of how I picked problems and what I ruled out
 ```
 
-The working notes in `projects/` are the primary record; the papers were compiled from them, and every claim in
-the papers can be traced to a note. Notes were written as the work happened, so later sections sometimes supersede
-earlier ones (this is marked where it matters).
+The working notes in `projects/` are the main record. I wrote the papers from them, so every claim in the papers can be traced back to a note. The notes were written while the work was happening, which means later sections sometimes replace earlier ones, and I've marked that where it matters.
 
-## Reproducing the computations
+## Running the computations
 
-Scripts are Python 3 (some need `ortools`, `numpy`, `numba`, `mpmath`, `networkx`). Many were run on a 16-thread PC
-for minutes to hours; the expensive ones are the star-decomposition residual checks (`cpsat_all_v3.py`), the
-Shakan exhaustive search (`deficit_enum.py`) and the lonely-runner gates (`gate.py`). Paths inside some scripts
-assume the original `~/math/<Project>` layout.
+The scripts are Python 3, and some of them need `ortools`, `numpy`, `numba`, `mpmath` or `networkx`. Many of them ran for minutes to hours on a 16-thread PC. The most expensive ones are the star decomposition residual checks (`cpsat_all_v3.py`), the Shakan exhaustive search (`deficit_enum.py`) and the lonely runner gates (`gate.py`). Paths inside some scripts still assume the original `~/math/<Project>` layout.
 
-## What is not here
+## What isn't here
 
-- Copies of other people's papers, forum threads and agent briefs that were downloaded for reading (cited by arXiv
-  number or URL instead).
-- Large raw outputs: search checkpoints (`*.jsonl`), logs, and bulk scraped problem lists.
-- Another contributor's 12,347-line Lean file audited for Erdős #1094 (it is lefttosolve PR #117860).
-- Two projects, on Chowla and on Leech, whose records are on another machine.
-- Email drafts and anything personal.
+I left out copies of other people's papers, forum threads and agent briefs that I downloaded for reading, and cite them by arXiv number or URL instead. I also left out large raw outputs like search checkpoints, logs and scraped problem lists, as well as another contributor's 12,347-line Lean file for Erdős #1094, which is lefttosolve PR #117860. Two projects, on Chowla and on Leech, ran on my Mac and aren't included. Email drafts and anything personal are left out too.
 
 ## License
 
-No license has been chosen yet; until one is added, all rights are reserved by the author.
+I haven't picked a license yet, so until I add one, all rights are reserved.

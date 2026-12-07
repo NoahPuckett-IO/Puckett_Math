@@ -16,40 +16,44 @@
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\proj}[1]{\nolinkurl{projects/#1}}
 
-\title[Collected research, November--December 2026]{Open problems attacked with an AI collaborator:\\
-collected results, partial progress, formal proofs and negative results\\ (26 November -- 7 December 2026)}
+\title[Research on open problems, November--December 2026]{Research on open problems,\\
+26 November to 7 December 2026}
 \author{Noah Puckett}
-\thanks{All work described here was done with Claude (Anthropic), which did a large share of the mathematics and
-essentially all of the code. Nothing here has been peer reviewed. Status labels are deliberately conservative.}
+\thanks{I did all of this work with Claude (Anthropic), which did a large share of the mathematics and almost all of
+the code. None of it has been peer reviewed.}
 \date{7 December 2026}
 
 \begin{document}
 \begin{abstract}
-This report collects, in one place, all of the author's mathematical research from 26 November to 7 December 2026,
-carried out with the AI system Claude. Two questions left open in recent papers are answered: Question~(i) of J.~Lee on
-$\{K_{1,k},K_{1,k+1}\}$-decompositions of complete multipartite graphs (answered positively for every $k\ge3$, and
-sharp), and Conjecture~7.4 of Gil, Liang, Odetola and Weiner on lattice-path traffic (proved for every $n\ge496$). Two
-conjectures of Hegarty and Ognissanti---a one-sided Shakan inequality and the $7/9$ bound for $3$-sum-free subsets of
-$[-1,1]$---are advanced but not settled. Thirteen Lean formalizations were merged into the open-math-agents library.
-We also record a same-day attack on five fresh arXiv conjectures (one claimed proof), an audit of a large Lean proof
-and an error found in a recent preprint, several exhaustive searches with no result, and a list of problems examined
-and set aside, each with the reason. Every result is labelled \emph{solved}, \emph{partial}, \emph{searched},
-\emph{audited} or \emph{dropped}. Full proofs of the solved results and detailed accounts of the partial results are in
-four companion papers in the same repository.
+This report collects the mathematics I worked on with Claude between 26 November and 7 December 2026. Two questions
+left open in recent papers are answered. The first is Question~(i) of J.~Lee: every complete multipartite graph with
+$\sigma(G)\ge k^2$ decomposes into copies of $K_{1,k}$ and $K_{1,k+1}$ for every $k\ge3$, and $k^2$ cannot be lowered.
+The second is Conjecture~7.4 of Gil, Liang, Odetola and Weiner on lattice-path traffic, which I prove for every
+$n\ge496$. I also made partial progress on two conjectures of Hegarty and Ognissanti, a one-sided Shakan inequality and
+the $7/9$ bound for $3$-sum-free subsets of $[-1,1]$, and had thirteen Lean formalizations merged into the
+open-math-agents library. The rest of the report covers a same-day attempt on five new arXiv conjectures, which produced
+one proof that has not yet been checked, an audit of a large Lean proof that turned up an error in a recent preprint,
+several exhaustive searches that found nothing, and the problems I looked at and set aside, with the reason for each.
+Full proofs of the two solved results and longer accounts of the two partial results are in four companion papers in the
+same repository.
 \end{abstract}
 \maketitle
 \tableofcontents
 
 \section{Introduction}
 
-\subsection{Scope and method}
-Between 26 November and 7 December 2026 the author worked with Claude on open mathematical problems, in sessions
-that combined literature search, hand mathematics and computation. The working rules, set by the author during the
-period, were: work only on problems that are genuinely open and solvable by mathematics; do the mathematics first and
-use computation as an oracle; check the latest version of a source before working on it; and record dead ends so
-that the same ground is not covered twice. Computation used Python with OR-Tools CP-SAT, mpmath and numba on a
-16-thread PC and, for part of the period, a 6-core Mac. Every claim below is taken from the working notes kept in the
-repository; nothing has been added.
+\subsection{How the work was done}
+Between 26 November and 7 December 2026 I worked with Claude on open problems, in sessions that mixed reading the
+literature, doing mathematics by hand and running computations. I kept to a few rules throughout. I only worked on
+problems that are actually open and can be settled by mathematics, I did the mathematics first and used computation to
+check it, I checked the latest version of every source before starting, and I wrote down every dead end so that nobody
+has to cover the same ground twice. The computations used Python with OR-Tools CP-SAT, mpmath and numba on a 16-thread
+PC, and for part of the period on a 6-core Mac. Every claim in this report comes from the working notes in the
+repository, and I have not added anything that is not in them.
+
+Each result carries one of five labels. \emph{Solved} means a complete proof, \emph{partial} means proved pieces with a
+clearly identified gap, \emph{searched} means a computation that found nothing, \emph{audited} means a check of someone
+else's work, and \emph{dropped} means I looked at the problem and stopped.
 
 \subsection{Summary}
 \begin{center}
@@ -58,17 +62,17 @@ repository; nothing has been added.
 \toprule
 \textbf{Problem} & \textbf{Status} & \textbf{Outcome}\\
 \midrule
-Lee, Question (i) \arx{2611.24973} & solved & Yes for all $k\ge3$; sharp (\S\ref{sec:star})\\
+Lee, Question (i) \arx{2611.24973} & solved & True for all $k\ge3$, and the bound is sharp (\S\ref{sec:star})\\
 Gil--Liang--Odetola--Weiner, Conj.~7.4 \arx{2609.01562} & solved & True for all $n\ge496$ (\S\ref{sec:traffic})\\
-Hegarty--Ognissanti, Rem.~5.2 \arx{2611.41617} & partial & Sharp constant $8$; proved pieces; $\max A\le38$ exhausted (\S\ref{sec:shakan})\\
-Hegarty--Ognissanti, Conj.~8.8 & partial & Proved in several regimes; small elements open (\S\ref{sec:sumfree})\\
-Five arXiv conjectures (7 Dec) & 1 claimed, 4 open & DOW Conj.~6.1 proof written same day, unreviewed (\S\ref{sec:cram})\\
-13 Lean proofs on lefttosolve & merged & Formalizations of known arguments (\S\ref{sec:lean})\\
-Erd\H{o}s \#7 (odd covers) & searched & Method of Dai--Li--Li--Yi falls short by $0.07$--$0.5$ (\S\ref{sec:e7})\\
-Erd\H{o}s \#1094 & audited & Lean audit; fixed-$k$ bound; error in a preprint (\S\ref{sec:e1094})\\
-Erd\H{o}s \#647 & searched & No candidate near $10^{24},10^{25},10^{26}$ (\S\ref{sec:e647})\\
-Lonely runner, $k=13$ & searched, stopped & 45 prime gates re-verified, mass $256.4/328.2$ (\S\ref{sec:lrc})\\
-Sages, Question 12 \arx{2610.33032} & searched, parked & CP-SAT undecided after 6\,h (\S\ref{sec:sages})\\
+Hegarty--Ognissanti, Rem.~5.2 \arx{2611.41617} & partial & The best possible constant is $8$, several pieces are proved, and every set with $\max A\le38$ has been checked (\S\ref{sec:shakan})\\
+Hegarty--Ognissanti, Conj.~8.8 & partial & Proved in several ranges, with the small-element case still open (\S\ref{sec:sumfree})\\
+Five arXiv conjectures (7 Dec) & 1 proof, 4 open & The proof of DOW Conj.~6.1 was written the same day and has not been checked (\S\ref{sec:cram})\\
+13 Lean proofs on lefttosolve & merged & Formal versions of known arguments (\S\ref{sec:lean})\\
+Erd\H{o}s \#7 (odd covers) & searched & The method of Dai--Li--Li--Yi falls short by $0.07$ to $0.5$ (\S\ref{sec:e7})\\
+Erd\H{o}s \#1094 & audited & A Lean audit, a fixed-$k$ bound and an error found in a preprint (\S\ref{sec:e1094})\\
+Erd\H{o}s \#647 & searched & No candidate near $10^{24}$, $10^{25}$ or $10^{26}$ (\S\ref{sec:e647})\\
+Lonely runner, $k=13$ & searched & Stopped after re-verifying 45 prime gates, mass $256.4$ of $328.2$ (\S\ref{sec:lrc})\\
+Sages, Question 12 \arx{2610.33032} & searched & CP-SAT had no answer after 6 hours, so it is parked (\S\ref{sec:sages})\\
 Erd\H{o}s \#686 and others & dropped & See \S\ref{sec:dropped}\\
 \bottomrule
 \end{longtable}
@@ -78,72 +82,75 @@ Erd\H{o}s \#686 and others & dropped & See \S\ref{sec:dropped}\\
 
 \begin{theorem}[answer to Question (i) of \cite{Lee}]
 Let $k\ge3$ and let $G$ be a complete multipartite graph with $\sigma(G)=\min_{uv\in E}(d(u)+d(v))\ge k^2$. Then $G$
-decomposes into copies of $K_{1,k}$ and $K_{1,k+1}$. The bound is sharp: $K_{k^2-k-1,k-2,1}$ has $\sigma=k^2-1$ and no
-such decomposition \cite[Prop.~4.6]{Lee}.
+decomposes into copies of $K_{1,k}$ and $K_{1,k+1}$. The bound is sharp, since $K_{k^2-k-1,k-2,1}$ has $\sigma=k^2-1$ and
+no such decomposition \cite[Prop.~4.6]{Lee}.
 \end{theorem}
 
-\noindent\emph{Proof outline.} By Lee's orientation criterion, $G$ decomposes iff it has an orientation with all
-out-degrees in $\Sigma=\{ak+b(k+1):a,b\ge0\}$, and Hakimi's theorem characterizes realizable out-degree sequences.
-With $d_1$ the degree of a vertex in the largest part $V_1$: (a) if $|V_1|\ge k^2-k$, a vertex ordering works; (b) an
-expansion inequality $e(Y,Y^c)\ge\frac\delta2\min(|Y|,|Y^c|)$ for complete multipartite graphs gives the dense case
-$d_1\ge4k+4$ by choosing out-degree targets in $\Sigma$ near $d(v)/2$; (c) for $d_1\le k-1$ the problem becomes avoiding
-one out-degree, handled by the list-avoiding orientation theorem of Bradshaw--Chen--Ma--Mohar--Wu plus a small
-exhaustive check; (d) $d_1\in\{k,k+1\}$ is direct; (e) for $k+2\le d_1\le4k+3$ an explicit construction (some vertices
-of $V_1$ at out-degree $\alpha$, the rest of the graph balanced) works whenever three numerical conditions hold. These
-hold analytically for $k\ge13$ and by a finite check for $9\le k\le60$. For $4\le k\le8$ the failing parameters give
-$21{,}827$ graphs; each was decided decomposable by a recursive procedure plus CP-SAT, and independently by a second
-CP-SAT run. The case $k=3$ is Lee's.
+\noindent\emph{Outline of the proof.} By Lee's orientation criterion, $G$ decomposes if and only if it has an orientation
+in which every out-degree lies in $\Sigma=\{ak+b(k+1):a,b\ge0\}$, and Hakimi's theorem says which out-degree sequences
+can be realized. Let $d_1$ be the degree of a vertex in the largest part $V_1$. If $|V_1|\ge k^2-k$, a suitable vertex
+ordering gives the orientation directly. In the dense case $d_1\ge4k+4$, an expansion inequality
+$e(Y,Y^c)\ge\frac\delta2\min(|Y|,|Y^c|)$ for complete multipartite graphs lets me choose out-degree targets in $\Sigma$
+close to $d(v)/2$. When $d_1\le k-1$, the problem reduces to avoiding a single out-degree, which the list-avoiding
+orientation theorem of Bradshaw, Chen, Ma, Mohar and Wu handles together with a small exhaustive check. The cases
+$d_1\in\{k,k+1\}$ are direct. For $k+2\le d_1\le4k+3$ I use an explicit construction, in which some vertices of $V_1$
+get out-degree $\alpha$ and the rest of the graph is balanced, and it works whenever three numerical conditions hold.
+Those conditions hold analytically for $k\ge13$ and by a finite check for $9\le k\le60$. For $4\le k\le8$ the parameters
+that fail them leave $21{,}827$ graphs. A recursive procedure combined with CP-SAT showed that each of these decomposes,
+and a second, independent CP-SAT run confirmed it. Lee proved the case $k=3$.
 
 \begin{status}
-Solved. Full proof: companion paper \emph{An answer to a question of Lee on star decompositions}
-(\nolinkurl{paper/star-decomposition}). Sent to Lee on 2 December 2026; one counting correction from Lee (3 December)
-is incorporated. Files: \proj{01-StarDecomposition}.
+Solved. The full proof is in the companion paper \emph{An answer to a question of Lee on star decompositions}
+(\nolinkurl{paper/star-decomposition}). I sent it to Lee on 2 December 2026, and the corrections he sent back on 3
+December are included. Files are in \proj{01-StarDecomposition}.
 \end{status}
 
 \section{Solved: maximal traffic on a grid with an obstruction}\label{sec:traffic}
 
 \begin{theorem}[Conjecture 7.4 of \cite{GLOW}]
 For every $n\ge496$ and every obstruction on the antidiagonal $x+y=n$, the maximal traffic is attained at $(1,1)$ and
-$(n-1,n-1)$; equivalently $\rho(n)<1$.
+$(n-1,n-1)$. Equivalently, $\rho(n)<1$.
 \end{theorem}
 
-\noindent\emph{Proof outline.} The authors' reduction leaves $R_n(a)<1$ for $1\le a<n/2$, and $R_n(a)$ simplifies to
+\noindent\emph{Outline of the proof.} After the authors' reduction, what remains is to show $R_n(a)<1$ for $1\le a<n/2$,
+and $R_n(a)$ simplifies to
 \[
 R_n(a)=\frac{(n-2a+1)\,a\,\binom na^2}{(n-1)\binom{2n-2}{n-1}}.
 \]
-Wallis-type bounds $4^k/\sqrt{\pi(k+\frac12)}<\binom{2k}k<4^k/\sqrt{\pi k}$ and $(1-y)/(1+y)\le e^{-2y}$ give explicit
-decreasing upper bounds, tending to $2\sqrt2e^{-1/2}/\sqrt\pi=0.96788\ldots$, which are below $1$ for $n\ge1937$. Exact
-integer arithmetic covers $496\le n\le1936$. The same code reproduces the paper's $38$ exceptions in $376\le n\le495$ and
-confirms that $n=495$ is still exceptional.
+The Wallis-type bounds $4^k/\sqrt{\pi(k+\frac12)}<\binom{2k}k<4^k/\sqrt{\pi k}$ and the inequality
+$(1-y)/(1+y)\le e^{-2y}$ give explicit upper bounds that decrease toward $2\sqrt2e^{-1/2}/\sqrt\pi=0.96788\ldots$ and are
+below $1$ for $n\ge1937$. Exact integer arithmetic covers $496\le n\le1936$. The same code reproduces the paper's $38$
+exceptions in $376\le n\le495$ and confirms that $n=495$ is still one of them.
 
 \begin{status}
-Solved. Full proof: companion paper \emph{A proof of Conjecture 7.4 of Gil, Liang, Odetola and Weiner}
-(\nolinkurl{paper/lattice-traffic}). Sent to the authors on 2 December 2026. Files: \proj{02-LatticeTraffic}.
+Solved. The full proof is in the companion paper \emph{A proof of Conjecture 7.4 of Gil, Liang, Odetola and Weiner}
+(\nolinkurl{paper/lattice-traffic}). I sent it to the authors on 2 December 2026. Files are in \proj{02-LatticeTraffic}.
 \end{status}
 
 \section{Partial: a one-sided Shakan inequality}\label{sec:shakan}
 
-For finite $A\subseteq\mathbb Z_{\ge0}$ with $0\in A$, Hegarty and Ognissanti \cite[Rem.~5.2]{HO} ask whether
-$4\cdot A-A=\{4a-b\}$ has at least $4|A|-C$ positive elements for an absolute $C$. They prove $C=O(s^{4/5})$; a
-constant would give their Conjecture~1.3.
+Let $A\subseteq\mathbb Z_{\ge0}$ be finite with $0\in A$. Hegarty and Ognissanti \cite[Rem.~5.2]{HO} ask whether
+$4\cdot A-A=\{4a-b\}$ always has at least $4|A|-C$ positive elements for an absolute constant $C$. They prove the bound
+with $C=O(s^{4/5})$, and a constant $C$ would give their Conjecture~1.3.
 
-\begin{itemize}[leftmargin=*]
-\item \emph{Sharp constant.} In every case checked the deficit is at most $8$, attained only by
-$t\cdot\{0,1,4,5\}$; so if a constant exists, $C=8$ is optimal.
-\item \emph{Proved.} A residue-class identity, a chain bound, shift normalization, peeling, an exact segment identity,
-cut inequalities (T1, T2 and variants), exact deficits of arithmetic progressions, the very-dense and large-gap
-cases, and an exact reduction for sets built alike in every residue class.
-\item \emph{New invariant (verified, unproved).} $D(B)\le\mathrm{runs}(4\cdot B-B)+3$ for $|B|\ge5$, sharp, on every
-$B\subseteq[0,18]$; it is equivalent to the hardest case of the conjecture.
-\item \emph{Computation.} Every set with $\max A\le38$ (about $2^{38}$ sets) checked by a validated bit-parallel
-enumerator: no counterexample. The run for $39$ is in progress. Annealing over sets up to size $4000$: nothing.
-\item \emph{Missing.} An invariant that survives the general residue-class recursion. Removing one element, class
-recursion, peeling and data-tuned cut rules all fail as general inductions.
-\end{itemize}
+In every case I checked, the deficit is at most $8$, and only the dilates $t\cdot\{0,1,4,5\}$ reach it, so if a constant
+exists then $C=8$ is the best one. The pieces I have proved are a residue-class identity, a chain bound, shift
+normalization, peeling, an exact segment identity, the cut inequalities T1 and T2 with their variants, the exact deficits
+of arithmetic progressions, the very dense and large-gap cases, and an exact reduction for sets that are built the same
+way in every residue class.
+
+I also found a new invariant, $D(B)\le\mathrm{runs}(4\cdot B-B)+3$ for $|B|\ge5$. It is sharp and holds for every
+$B\subseteq[0,18]$, and it is equivalent to the hardest case of the conjecture, but I have not proved it.
+
+On the computational side, every set with $\max A\le38$, about $2^{38}$ sets, has been checked with a bit-parallel
+enumerator that was validated against brute force, and none is a counterexample. The run for $39$ is still going, and an
+annealing search over sets of size up to $4000$ found nothing either. What is missing is an invariant that survives the
+general recursion over residue classes. Removing a single element, recursing on classes, peeling and cut rules tuned to
+the data all fail as general inductions.
 
 \begin{status}
-Partial; open. Companion paper \emph{On a one-sided Shakan inequality for $4\cdot A-A$} (\nolinkurl{paper/one-sided-shakan}).
-Files: \proj{03-OneSidedShakan}.
+Partial, and still open. The details are in the companion paper \emph{On a one-sided Shakan inequality for $4\cdot
+A-A$} (\nolinkurl{paper/one-sided-shakan}). Files are in \proj{03-OneSidedShakan}.
 \end{status}
 
 \section{Partial: 3-sum-free subsets of \texorpdfstring{$[-1,1]$}{[-1,1]}}\label{sec:sumfree}
@@ -153,52 +160,55 @@ A measurable $A\subseteq[-1,1]$ with no non-trivial solution of $3x=y+z$ has $\m
 $B_1=\pm(2/3,1)\cup\pm(1/4,11/36)$ and $B_2=\pm(2/3,1)\cup\pm(1/9,1/6)$.
 \end{conjecture}
 
-\begin{itemize}[leftmargin=*]
-\item \emph{Proved.} The outer-blocks-full lemma (both extremisers appear as its equality cases) and its own-scale
-version; the one-sided bound $\mu(P)\le5/9-2a/3$; hence the case $a+b\ge1/2$, which contains the regime that recovers
-$B_1$; a lemma for sides with no low elements; and a reduction recovering $B_2$ exactly, conditional on a one-sided
-upper-part lemma (Lemma U) that is proved except in a small parameter sliver.
-\item \emph{Computation.} Exact CP-SAT over grid cells finds the optimum $7/9$ at $n=36$ and $72$ (recovering $B_1$
-and $B_2$). A MILP relaxation built only from hand-proved inequalities, validated on genuine sets, tops out at $5/6$;
-the gap comes from how the relaxation models sets, so more compute cannot close it.
-\item \emph{Missing.} A hand proof in the small-element regime $a+b<2/9$, where the true maximum is well below $7/9$
-except near the boundary, and the Lemma U sliver.
-\end{itemize}
+I have proved the outer-blocks-full lemma, whose equality cases are exactly the two extremal sets, along with a version
+of it at the set's own scale. I have also proved the one-sided bound $\mu(P)\le5/9-2a/3$, which settles the case
+$a+b\ge1/2$ and with it the range that recovers $B_1$. Beyond that there is a lemma for sides with no low elements, and a
+reduction that recovers $B_2$ exactly. That reduction depends on a one-sided lemma about the upper part (Lemma U), which
+is proved except in a thin slice of parameters.
+
+Exact CP-SAT over grid cells finds the optimum $7/9$ at $n=36$ and $n=72$ and recovers $B_1$ and $B_2$. I also built a
+MILP relaxation using only inequalities proved by hand and checked it on real $3$-sum-free sets. Its maximum is $5/6$,
+and the gap comes from the way the relaxation models sets, so more computing time will not close it. Two pieces are
+missing: a hand proof for small elements, where $a+b<2/9$ and the true maximum is well below $7/9$ except near the
+boundary, and the remaining slice of Lemma U.
 
 \begin{status}
-Partial; open. Companion paper \emph{Partial results towards Conjecture 8.8 of Hegarty and Ognissanti}
-(\nolinkurl{paper/three-sum-free}). Files: \proj{04-ThreeSumFree}.
+Partial, and still open. The details are in the companion paper \emph{Partial results towards Conjecture 8.8 of Hegarty
+and Ognissanti} (\nolinkurl{paper/three-sum-free}). Files are in \proj{04-ThreeSumFree}.
 \end{status}
 
-\section{Same-day attack on recent arXiv conjectures (7 December 2026)}\label{sec:cram}
-On the morning of 7 December five recent conjectures were attacked by hand. This section is a snapshot of work in
-progress on the day this report was compiled; none of it has been independently re-checked.
+\section{Five new arXiv conjectures in one day (7 December 2026)}\label{sec:cram}
+On the morning of 7 December I worked on five recent conjectures by hand. This section records work in progress on the
+day I compiled this report, and none of it has been checked by anyone else.
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{\arx{2612.00880}, Conjecture 6.1} (double occurrence words with pattern recurrence index $2$).
-\emph{Claimed proof.} The number of leximin DOWs of size $n\ge3$ with index $2$ is
-$\frac73n^3-6n^2-\frac73n+10$. Every such word is a bundle with a bundle inserted; words split uniquely into maximal
-bonded chains, there are at most four of them, and validity depends only on the skeleton, the shapes and each chain's
-size class in $\{1,2,\ge3\}$. So the count is a cubic for $n\ge9$, fixed by four exact values
-($1204,1720,2364,3150$ at $n=9..12$); $n\le8$ matches the paper's table, and the generator agrees for $n\le16$.
-\emph{Status: proof written the same day; not yet independently checked.}
-\item \textbf{\arx{2611.38934}, Conjecture 10.1} ($q^{eu}_{od}(n)>q^{ou}_{ed}(n)$ for even $n>6$). Reduced to
-$q^{ou}_{ed}(2N)\le p(N)$ for $N\ge4$; a halving map is designed but its injectivity is not proved. \emph{Open.}
-\item \textbf{\arx{2611.38356}} ($T_k(c)=0\Rightarrow c(c-1)\mid k$). An exponential generating function gives the case
-$c\le m+1$, $m$ the least non-divisor of $k$; general $c$ needs a $p$-adic idea. \emph{Open.}
-\item \textbf{\arx{2612.03291}} (Recam\'an witness--descent $W\le D$). Equivalent to ``unwitnessed up-steps $\ge$ net
-rise''; six local charging rules fail; a non-local injection is needed. \emph{Open.}
-\item \textbf{\arx{2611.40501}} (list-avoiding orientations, Conjecture~2 of Akbari et al.). The gap is at odd-degree
-vertices with $|F|=(d-1)/2$; the conjecture holds on $136$ small graphs. \emph{Open.}
+\item For Conjecture 6.1 of \arx{2612.00880}, on double occurrence words with pattern recurrence index $2$, I have a
+proof. The number of leximin DOWs of size $n\ge3$ with index $2$ is $\frac73n^3-6n^2-\frac73n+10$. Every such word is a
+bundle with a second bundle inserted into it. A word splits uniquely into maximal bonded chains, there are at most four
+of them, and whether the word is valid depends only on its skeleton, the shapes of the chains and the size class of each
+chain in $\{1,2,\ge3\}$. So the count is a cubic for $n\ge9$, and four exact values fix it ($1204$, $1720$, $2364$ and
+$3150$ at $n=9,\dots,12$). The cases $n\le8$ match the paper's table, and the generator agrees with the formula for
+$n\le16$. I wrote the proof the same day and it has not been checked yet.
+\item For Conjecture 10.1 of \arx{2611.38934}, that $q^{eu}_{od}(n)>q^{ou}_{ed}(n)$ for even $n>6$, I reduced the
+problem to showing $q^{ou}_{ed}(2N)\le p(N)$ for $N\ge4$. I designed a halving map for this but have not proved it is
+injective, so the conjecture is still open.
+\item For \arx{2611.38356}, the claim that $T_k(c)=0$ implies $c(c-1)\mid k$, an exponential generating function gives
+the case $c\le m+1$, where $m$ is the least non-divisor of $k$. The general case seems to need a $p$-adic idea, and it is
+still open.
+\item For the Recam\'an witness--descent conjecture $W\le D$ of \arx{2612.03291}, I showed it is equivalent to the
+statement that the unwitnessed up-steps are at least the net rise. Six local charging rules all fail, so a non-local
+injection is needed, and it is still open.
+\item For Conjecture~2 of Akbari et al.\ on list-avoiding orientations (\arx{2611.40501}), the gap is at odd-degree
+vertices with $|F|=(d-1)/2$. The conjecture holds on $136$ small graphs, and it is still open.
 \end{enumerate}
-Files: \proj{05-Cram-2026-12-07}, \proj{17-ListAvoidingOrientations}, \proj{18-RecamanWitnessDescent},
+Files are in \proj{05-Cram-2026-12-07}, \proj{17-ListAvoidingOrientations}, \proj{18-RecamanWitnessDescent} and
 \proj{19-ParitySeparatedPartitions}.
 
 \section{Formal proofs on lefttosolve}\label{sec:lean}
-Thirteen Lean~4 contributions were merged into the open-math-agents library
-(\href{https://github.com/GuillaumeBAUD-coder/open-math-agents}{GuillaumeBAUD-coder/open-math-agents}) from the GitHub
-account NoahPuckett-IO. Most formalize variants or sub-steps of Erd\H{o}s problems. They are formal checks of known
-arguments, not new mathematics. The merged files are reproduced in \texttt{lean/}.
+Thirteen of my Lean~4 contributions were merged into the open-math-agents library
+(\href{https://github.com/GuillaumeBAUD-coder/open-math-agents}{GuillaumeBAUD-coder/open-math-agents}) from my GitHub
+account, NoahPuckett-IO. Most of them formalize variants or individual steps of Erd\H{o}s problems. They are formal
+checks of known arguments rather than new mathematics. Copies of the merged files are in \texttt{lean/}.
 
 \begin{center}\small
 \begin{tabular}{lll}
@@ -212,7 +222,7 @@ arguments, not new mathematics. The merged files are reproduced in \texttt{lean/
 26 Nov & Erd\H{o}s \#542, log-power variant & \pr{2264}\\
 26 Nov & Erd\H{o}s \#445, Heilbronn variant & \pr{2351}\\
 27 Nov & Erd\H{o}s \#488 & \pr{2396}\\
-27 Nov & Odd weird numbers: bound reduced to multiples of 9 or 15 & \pr{7453}\\
+27 Nov & Odd weird numbers, bound reduced to multiples of 9 or 15 & \pr{7453}\\
 27 Nov & Statement of Hurt's Rule 81 divisor-sum conjecture (OEIS A266982) & \pr{7884}\\
 27 Nov & Erd\H{o}s \#317, claim 2, step R1.H1 & \pr{8396}\\
 27 Nov & Erd\H{o}s \#727, $k=2$, step R1.H1 & \pr{8687}\\
@@ -221,91 +231,86 @@ arguments, not new mathematics. The merged files are reproduced in \texttt{lean/
 \bottomrule
 \end{tabular}
 \end{center}
-Also posted: lefttosolve note 600815 on Erd\H{o}s \#7, recording where the method of \S\ref{sec:e7} stops working.
+I also posted lefttosolve note 600815 on Erd\H{o}s \#7, which records where the method in \S\ref{sec:e7} stops working.
 
 \section{Searches, audits and negative results}
 
 \subsection{Erd\H{o}s \#7: odd covering systems}\label{sec:e7}
-Dai, Li, Li and Yi (\arx{2611.15110}) prove $45\mid Q$ for odd distinct coverings, least odd modulus $\le9$, and least
-squarefree modulus $\le7$, by a distortion-and-comparison method that needs a certain total below $1$. Their key totals
-were reproduced to every printed digit (for $9\mid Q$: $0.9994428$). The natural next statements come out above $1$:
+Dai, Li, Li and Yi (\arx{2611.15110}) prove that an odd distinct covering must have $45\mid Q$, least odd modulus at most
+$9$ and least squarefree modulus at most $7$. Their method compares distortions and needs a certain total to come in
+below $1$. I reproduced their key totals to every printed digit (for $9\mid Q$ the total is $0.9994428$). For the
+natural next statements the total comes out above $1$:
 \begin{gather*}
 7\mid Q:\ \approx1.19,\qquad \text{least odd modulus}\le7:\ 1.1006,\\
 \text{least squarefree modulus}\le6:\ 1.0986\ (1.073\text{ with joint comparison}),\qquad 25\mid Q:\ \approx1.54.
 \end{gather*}
-Branching and conditioning variants for $27\mid Q$ give $1.63$--$1.66$. Parameter tuning is exhausted, so a new
-ingredient is needed. All totals are floating-point exploration, not certificates, recomputed on two machines.
-\emph{Status: searched; negative.} Files: \proj{06-Erdos7-OddCovers}.
+Branching and conditioning variants for $27\mid Q$ give totals between $1.63$ and $1.66$. Tuning the parameters further
+does not help, so the method needs a new ingredient. These totals come from floating-point exploration rather than
+certified computation, and each was recomputed on two machines. I count this as searched, with a negative result.
+Files are in \proj{06-Erdos7-OddCovers}.
 
 \subsection{Erd\H{o}s \#1094: least prime factor of binomial coefficients}\label{sec:e1094}
-\begin{itemize}[leftmargin=*]
-\item A static audit of another contributor's 12,347-line Lean proof of the region $2k\le n<k^2$ (lefttosolve PR
-\#117860) found no \texttt{sorry}, axioms or unsafe code, and its final theorem matches the claimed statement. The file
-was not compiled locally.
-\item An independent proof of the fixed-$k$ bound: a region-A exception ($n\ge k^2$) satisfies $n<\mathrm{lcm}(1..k)+k$.
-\item The 14 conjectured exceptions were recomputed. The reduction note's claim that region A is ``Ecklund 1969'' was
-checked against Ecklund's paper and is not correct: Ecklund proves only $p\le n/2$; the $n\ge k^2$ statement is a
-conjecture (Selfridge).
-\item An error was found in Zhang, \arx{2609.25042}v1: its Lemma~4.1 applies the no-carry criterion to the digits of
-$n-k$ instead of $n$, and the claimed binomials are divisible by every prime $\le k$ for $k=2,\dots,12$ (e.g.\
-$k=2$ gives $\binom52=10$).
-\item Conditional on an unrefereed forum computation, Selfridge's conjecture holds for $k\le160$.
-\end{itemize}
-\emph{Status: audited.} Files: \proj{07-Erdos1094-Audit}.
+I audited another contributor's 12,347-line Lean proof of the range $2k\le n<k^2$ (lefttosolve PR \#117860) without
+compiling it. I found no \texttt{sorry}, axioms or unsafe code, and its final theorem matches the claimed statement. I
+also wrote an independent proof of the fixed-$k$ bound, which says that an exception with $n\ge k^2$ satisfies
+$n<\mathrm{lcm}(1,\dots,k)+k$, and I recomputed the 14 conjectured exceptions.
+
+Along the way, two things turned out to be wrong. The reduction note describes the case $n\ge k^2$ as ``Ecklund 1969'',
+but Ecklund's paper proves only $p\le n/2$, and the $n\ge k^2$ statement is a conjecture of Selfridge. Separately, Lemma
+4.1 of Zhang, \arx{2609.25042}v1, applies the no-carry criterion to the digits of $n-k$ instead of $n$, and the binomial
+coefficients it claims are divisible by every prime $\le k$ for $k=2,\dots,12$ (for example, $k=2$ gives
+$\binom52=10$). Finally, if an unrefereed forum computation is correct, Selfridge's conjecture holds for $k\le160$. Files
+are in \proj{07-Erdos1094-Audit}.
 
 \subsection{Erd\H{o}s \#647}\label{sec:e647}
-Windows just above $10^{24}$, $10^{25}$ and $10^{26}$ were searched for $n$ with $\tau(n-k)\le k+2$ for all $0<k<n$,
-using a validated sieve. No candidates were found. Such a search can only find a counterexample, so this proves
-nothing. \emph{Status: searched; negative.} Files: \proj{08-Erdos647-Search}.
+I searched windows just above $10^{24}$, $10^{25}$ and $10^{26}$ for $n$ with $\tau(n-k)\le k+2$ for all $0<k<n$,
+using a sieve that was validated first. There were no candidates. A search like this can only find a counterexample, so
+finding none proves nothing. Files are in \proj{08-Erdos647-Search}.
 
-\subsection{The lonely runner conjecture, fourteen runners}\label{sec:lrc}
-An independent re-verification of Allikvere's 2026 computer proof (\arx{2609.02604}) for $k=13$ was written from the
-papers only. Every closed prime gate reproduced exactly the two persistent orbits Allikvere reports, both dying at
-level $14$; the threshold constants were re-derived in exact arithmetic (target $328.237$ after using the forced divisor
-$\mathrm{lcm}(2..14)$); a proof of the symmetry cut used in the search is recorded. The campaign was stopped at $45$
-closed gates, mass $256.369$ of $328.237$, because the result is already known. A proposed factor-2 improvement of the
-threshold was shown not to survive a worst-case analysis, and sixteen runners was estimated at $10^4$--$10^5$ CPU-hours
-with current methods. \emph{Status: searched; stopped.} Files: \proj{09-LonelyRunner-k13}.
+\subsection{The lonely runner conjecture with fourteen runners}\label{sec:lrc}
+I wrote an independent re-verification of Allikvere's 2026 computer proof (\arx{2609.02604}) for $k=13$, working only
+from the papers. Every prime gate I closed reproduced exactly the two persistent orbits Allikvere reports, and both die
+at level $14$. I re-derived the threshold constants in exact arithmetic, which gives a target of $328.237$ after using
+the forced divisor $\mathrm{lcm}(2,\dots,14)$, and I recorded a proof of the symmetry cut used in the search. I stopped
+after $45$ closed gates, at mass $256.369$ of $328.237$, because the result is already known. I also checked a proposed
+factor-of-2 improvement to the threshold, which does not survive a worst-case analysis, and estimated that sixteen
+runners would take $10^4$ to $10^5$ CPU-hours with current methods. Files are in \proj{09-LonelyRunner-k13}.
 
 \subsection{Sages and anonymous slips}\label{sec:sages}
-Question~12 of Khovanova and Knop (\arx{2610.33032}): can $5$ sages succeed with $3$ symbols (5R3E)? A CP-SAT model
-reproduces the paper's answers for $2$ symbols (infeasible) and $4$ (a protocol found and independently checked).
-For $3$ symbols two formulations returned UNKNOWN after $2$\,h and $4$\,h. \emph{Status: parked.} Files:
-\proj{10-Sages-5R3E}.
+Question~12 of Khovanova and Knop (\arx{2610.33032}) asks whether $5$ sages can succeed with $3$ symbols (the case
+5R3E). My CP-SAT model reproduces the paper's answers for $2$ symbols, where there is no protocol, and for $4$, where it
+found a protocol that I checked independently. For $3$ symbols, two different formulations returned UNKNOWN after $2$
+and $4$ hours, so I have parked it. Files are in \proj{10-Sages-5R3E}.
 
 \section{Explored and set aside}\label{sec:dropped}
 \begin{center}\small
 \begin{longtable}{p{3.8cm}p{5.6cm}p{5.0cm}}
 \toprule
-\textbf{Problem} & \textbf{What was found} & \textbf{Why set aside}\\
+\textbf{Problem} & \textbf{What I found} & \textbf{Why I stopped}\\
 \midrule
-Erd\H{o}s \#686, all $k$ ($N=4$) & A bound uniform in $k$ excluding $m\lesssim0.016k^3$; a prime-matching lemma; a proof that smoothness constraints alone cannot finish & Needs a new uniform Diophantine idea; crowded forum\\
-OEIS A067720 & Scanned to $10^7$: $k=8$ the only exception & Lehmer-type; no structural handle\\
-Iterated harmonic numbers \arx{2303.02832} & 2-adic analysis of $h_2,h_3$ & The valuation argument breaks down\\
-Euler zigzag preperiods \arx{2608.27058} & Exact $p$-adic criterion for the preperiod & Already in the paper; rest is Wieferich-type\\
-Fibonacci-squared words \arx{2312.16052} & Checked the conjecture & Already proved in the latest version\\
-EvenQuads maximum \arx{2310.09695} & Coordinate-split induction & Size-only bounds fail from $\ell=5$\\
-Erd\H{o}s \#708 & Surveyed the state of the art & Another group's pipeline covers it\\
-Erd\H{o}s \#506 & Located the remaining finite range & Found solved elsewhere (Lean package, Aug 2026)\\
-Erd\H{o}s prize problems & Screened for one-object or finite routes & None near-complete\\
-$\approx500$ open Erd\H{o}s problems & Screened for finite or near-complete routes & Most such items cleared in 2026\\
+Erd\H{o}s \#686, all $k$ ($N=4$) & A bound uniform in $k$ that rules out $m\lesssim0.016k^3$, a prime-matching lemma, and a proof that smoothness constraints alone cannot finish the problem & It needs a new uniform Diophantine idea, and the forum is crowded\\
+OEIS A067720 & A scan to $10^7$, in which $k=8$ is the only exception & It is a Lehmer-type problem with nothing structural to work with\\
+Iterated harmonic numbers \arx{2303.02832} & A 2-adic analysis of $h_2$ and $h_3$ & The valuation argument breaks down\\
+Euler zigzag preperiods \arx{2608.27058} & An exact $p$-adic criterion for the preperiod & The paper already has the criterion, and what is left is Wieferich-type\\
+Fibonacci-squared words \arx{2312.16052} & A check of the conjecture & It is already proved in the latest version of the paper\\
+EvenQuads maximum \arx{2310.09695} & A coordinate-split induction & Bounds based only on size fail from $\ell=5$ on\\
+Erd\H{o}s \#708 & A survey of the current state & Another group's pipeline already covers it\\
+Erd\H{o}s \#506 & The remaining finite range & It turned out to be solved elsewhere, in a Lean package from August 2026\\
+Erd\H{o}s prize problems & A screen for routes through one object or a finite check & None was close to complete\\
+About 500 open Erd\H{o}s problems & A screen for finite or nearly complete routes & Most such problems were already cleared in 2026\\
 \bottomrule
 \end{longtable}
 \end{center}
-Files: \proj{11-Erdos686}, \proj{12-OEIS-A067720}, \proj{13-IteratedHarmonic}, \proj{14-EulerZigzagPreperiods},
-\proj{15-FibonacciSquaredWords}, \proj{16-EvenQuads}, and \texttt{notes/}.
+Files are in \proj{11-Erdos686}, \proj{12-OEIS-A067720}, \proj{13-IteratedHarmonic}, \proj{14-EulerZigzagPreperiods},
+\proj{15-FibonacciSquaredWords}, \proj{16-EvenQuads} and \texttt{notes/}.
 
 \section{Caveats}
-\begin{itemize}[leftmargin=*]
-\item None of this is peer reviewed. The two solved results are with the authors of the original papers and have not
-been submitted anywhere.
-\item Claude did a large share of the work, and the author's emails to the authors say so.
-\item Two proofs depend on computation for finitely many cases: the star decomposition for $4\le k\le8$ and the
-lattice result for $496\le n\le1936$. Each of those checks was run twice, independently.
-\item The 7 December claimed proof (\S\ref{sec:cram}) was written the day this report was compiled and has not been
-re-checked.
-\item Two further projects, on Chowla and on Leech, were run on another machine and are not covered here.
-\end{itemize}
+None of this has been peer reviewed. The two solved results are with the authors of the original papers and have not
+been submitted anywhere. Claude did a large share of the work, and my emails to the authors say so. Two of the proofs
+depend on computation for finitely many cases, the star decomposition for $4\le k\le8$ and the lattice result for
+$496\le n\le1936$, and each of those checks was run twice, independently. The proof from 7 December in \S\ref{sec:cram}
+was written on the day I compiled this report and has not been checked. Two more projects, on Chowla and on Leech, ran
+on another machine and are not covered here.
 
 \begin{thebibliography}{9}
 \bibitem{GLOW} J.~Gil, Z.~Liang, A.~Odetola and M.~Weiner, \emph{Points of maximal traffic on a grid with

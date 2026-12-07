@@ -17,8 +17,8 @@
 \title[A one-sided Shakan inequality]{On a one-sided Shakan inequality for $4\cdot A-A$:\\
 the sharp constant, partial results, and an exhaustive search}
 \author{Noah Puckett}
-\thanks{Written with substantial assistance from Claude (Anthropic). Not peer reviewed. This is a report of
-\emph{partial progress}; the main question remains open. See the \emph{Status and provenance} section.}
+\thanks{I wrote this with a lot of help from Claude (Anthropic), and it has not been peer reviewed. It reports partial
+progress, and the main question is still open. The section \emph{Status and provenance} at the end has the details.}
 \date{7 December 2026}
 
 \begin{document}
@@ -26,12 +26,13 @@ the sharp constant, partial results, and an exhaustive search}
 For a finite set $A\subseteq\mathbb Z_{\ge0}$ with $0\in A$, Hegarty and Ognissanti ask (Remark~5.2 of
 arXiv:2611.41617) whether $4\cdot A-A=\{4a-b:a,b\in A\}$ always has at least $4|A|-C$ positive elements for an
 absolute constant $C$; they prove the bound with $C=O(s^{4/5})$, $s=\max A$, and a constant $C$ would settle their
-Conjecture~1.3. We do not settle the question. We record: the sharp value $C=8$ (attained only by multiples of
-$\{0,1,4,5\}$) is consistent with an exhaustive search of every $A$ with $\max A\le 38$; a family of proved identities
-and inequalities (a residue-class identity, a chain bound, an exact segment identity, cut inequalities, exact
-deficits of arithmetic progressions, and an exact reduction for sets that look the same in every residue class);
-and a new, sharp, numerically verified invariant $D(B)\le\mathrm{runs}(4\cdot B-B)+3$ ($|B|\ge5$), which is
-equivalent to the hardest case of the conjecture. We explain why the natural inductions fail.
+Conjecture~1.3. We do not settle the question, but we make progress on it in three ways. First, an exhaustive search
+of every $A$ with $\max A\le 38$ is consistent with the sharp value $C=8$, which only the multiples of $\{0,1,4,5\}$
+attain. Second, we prove a family of identities and inequalities, among them a residue-class identity, a chain bound,
+an exact segment identity, cut inequalities, the exact deficits of arithmetic progressions, and an exact reduction for
+sets that look the same in every residue class. Third, we find a new invariant, $D(B)\le\mathrm{runs}(4\cdot B-B)+3$
+for $|B|\ge5$, which is sharp, holds in every case we computed, and is equivalent to the hardest case of the
+conjecture. We also explain why the natural inductions fail.
 \end{abstract}
 \maketitle
 
@@ -58,17 +59,17 @@ $A=t\cdot\{0,1,4,5\}$: there $4\cdot A-A$ has exactly the $8$ positive elements 
 Scale invariance $D_h(gA')=D_{\lceil h/g\rceil}(A')$ lets us assume $\gcd(A)=1$.
 
 \section{Computational evidence}
-\begin{itemize}[leftmargin=*]
-\item Over all $A\subseteq[0,25]$, $\max d(A)=8$, attained only by $t\cdot\{0,1,4,5\}$ (\texttt{brute.py}).
-\item Over all $A\subseteq[0,16]$ and $h\le12$, $\max D_h=8$ (\texttt{bruteh.py}). For $A\subseteq[0,18]$ the maximum of
-$D_h$ does not depend on $h$; by $|A|$ it is $4,6,7,8,7,6,5$ and then $4$--$6$ for $|A|\ge7$, so the constant is a
-boundary effect (\texttt{bysize.py}).
-\item \textbf{Exhaustive search.} Every $A$ with $\max A\le 38$ (about $2^{38}$ sets) was checked for
-$h\in\{0,1,2,3,4,5,6,8,10,12,16,\infty\}$ by a compiled bit-parallel enumerator validated against brute force
-(\texttt{deficit\_enum.py}). There is no counterexample, and $D\ge8$ occurs only for $|A|=4$. The run for
-$\max A=39$ is in progress.
-\item Simulated annealing over sets up to size $4000$ found no set with $|A|\ge5$ and $D\ge8$.
-\end{itemize}
+Over all $A\subseteq[0,25]$ the largest value of $d(A)$ is $8$, and only $t\cdot\{0,1,4,5\}$ attains it
+(\texttt{brute.py}). Over all $A\subseteq[0,16]$ and $h\le12$ the largest value of $D_h$ is also $8$
+(\texttt{bruteh.py}). For $A\subseteq[0,18]$ the maximum of $D_h$ does not depend on $h$. Sorted by $|A|$ it is
+$4,6,7,8,7,6,5$, and then between $4$ and $6$ for $|A|\ge7$, so the constant comes from small sets
+(\texttt{bysize.py}).
+
+The main computation is an exhaustive search. Every $A$ with $\max A\le 38$, about $2^{38}$ sets, was checked for
+$h\in\{0,1,2,3,4,5,6,8,10,12,16,\infty\}$ by a compiled bit-parallel enumerator that we validated against brute force
+(\texttt{deficit\_enum.py}). There is no counterexample, and $D\ge8$ occurs only when $|A|=4$. The run for
+$\max A=39$ is still going. Separately, simulated annealing over sets of size up to $4000$ found no set with
+$|A|\ge5$ and $D\ge8$.
 
 \section{Proved identities and inequalities}
 
@@ -184,36 +185,39 @@ with equality at arithmetic progressions.
 \end{proposition}
 
 The bound for $|B|\ge5$ is equivalent to
-$|(4\cdot B-(B\cup(B-1)))\cap(-h,\infty)|\ge4|B|+|B\cap[0,h)|-3$, which is \emph{exactly} Conjecture~\ref{conj}
-restricted to $A=4\cdot B\cup(4\cdot B+1)$, both residue classes equal. So Proposition~\ref{prop:runs} is a sharp
-reformulation of the hardest case, not a free lemma. For general $A=\bigcup_r(4B_r+r)$, class $r$ contributes
+$|(4\cdot B-(B\cup(B-1)))\cap(-h,\infty)|\ge4|B|+|B\cap[0,h)|-3$, which is exactly Conjecture~\ref{conj}
+restricted to $A=4\cdot B\cup(4\cdot B+1)$, where both residue classes are equal. So Proposition~\ref{prop:runs} is a
+sharp reformulation of the hardest case rather than an extra lemma we can use for free. For general $A=\bigcup_r(4B_r+r)$, class $r$ contributes
 $\bigcup_{r'}(4\cdot B_{r'}-B_r+r')$; when the $B_r$ coincide this is $W+(R-r)$ with $W=4\cdot B-B$, and the problem
 becomes $|W+T|\ge|W|+(|T|-1)\cdot\mathrm{runs}(W)$.
 
 \section{What fails, and what is missing}
-\begin{itemize}[leftmargin=*]
-\item \emph{Removing one element} fails: near-periodic sets such as $\{0,1,4,5,8,9,12,13\}$ have no element whose
-removal costs $4$.
-\item \emph{Class recursion} $D(A)\le\max_jD(\hat B_j)$ is false (excess up to $3$, even for periodic sets).
-\item \emph{Peeling} alone fails: arithmetic progressions, periodic sets and $4$-element sets are not peelable.
-\item \emph{Cut rules} (Lemmas T1, T2 and variants) with the induction hypothesis $f=\min(8,|X|+4)$ for non-APs leave
-$159$ sets in $[0,18]$ uncovered (for example $\{0,2,6,10,14,16\}$); a size-dependent hypothesis leaves $561$ in
-$[0,16]$. The cut inequalities are not the obstruction: the uncovered sets have true deficits $2,-1,-4$, and most of
-their cuts have $\delta$ between $-2$ and $-10$. The obstruction is the invariant, which charges each part $8$ (or
-$|X|+4$) when its true deficit is $2$--$6$.
-\item \emph{A segment lemma}---if $|A|\ge5$ then for every $h$ some proper prefix $L$ has $D_h(L)\ge D_h(A)$---would
-imply $C=8$. It holds for every $A\subseteq[0,16]$, $h\le8$, and on about $37{,}000$ random pairs, but is unproved.
-\end{itemize}
-Moreover, \cite{HO} apply their Theorem~5.1 to $A^*=(X\cap M)-u$, an \emph{arbitrary} subset of $[0,n/8]$, and also
-with positive thresholds (their Cor.~5.3); so no restricted version suffices for Conjecture~1.3, and the general
-lemma is needed. The most promising lead is an invariant combining $D$ with the run structure of $4\cdot A-A$ that
-survives the non-uniform recursion $\bigcup_{r'}(4\cdot B_{r'}-B_r+r')$.
+Induction by removing one element fails, because near-periodic sets such as $\{0,1,4,5,8,9,12,13\}$ have no element
+whose removal costs $4$. The class recursion $D(A)\le\max_jD(\hat B_j)$ is false, with an excess of up to $3$ even for
+periodic sets. Peeling alone also fails, since arithmetic progressions, periodic sets and $4$-element sets cannot be
+peeled.
+
+The cut rules, meaning Lemmas T1 and T2 and their variants, leave $159$ sets in $[0,18]$ uncovered when the induction
+hypothesis is $f=\min(8,|X|+4)$ for sets that are not arithmetic progressions. One example is $\{0,2,6,10,14,16\}$. A
+hypothesis that depends on size leaves $561$ sets in $[0,16]$. The cut inequalities themselves are not the problem.
+The uncovered sets have true deficits $2$, $-1$ and $-4$, and most of their cuts have $\delta$ between $-2$ and $-10$.
+The problem is the induction hypothesis, which charges each part $8$, or $|X|+4$, when its true deficit is between $2$
+and $6$.
+
+A segment lemma would imply $C=8$. It says that if $|A|\ge5$, then for every $h$ some proper prefix $L$ has
+$D_h(L)\ge D_h(A)$. It holds for every $A\subseteq[0,16]$ with $h\le8$ and on about $37{,}000$ random pairs, but we
+have not proved it.
+
+A restricted version of the inequality would not be enough for Conjecture~1.3. Hegarty and Ognissanti \cite{HO} apply
+their Theorem~5.1 to $A^*=(X\cap M)-u$, which can be any subset of $[0,n/8]$, and they also use it with positive
+thresholds (their Cor.~5.3), so the general lemma is needed. The most promising lead is an invariant that combines $D$
+with the run structure of $4\cdot A-A$ and survives the non-uniform recursion $\bigcup_{r'}(4\cdot B_{r'}-B_r+r')$.
 
 \section*{Status and provenance}
-Work by the author with Claude (Anthropic), 1--7 December 2026; Claude did a large share of the mathematics and all
-of the code. \textbf{Not peer reviewed.} The question of \cite[Rem.~5.2]{HO} remains \textbf{open}. Statements
-labelled \emph{verified} are computational and unproved. Scripts and logs are in
-\nolinkurl{projects/03-OneSidedShakan/} of the accompanying repository.
+I did this work with Claude (Anthropic) between 1 and 7 December 2026, and Claude did a large share of the
+mathematics and all of the code. It has not been peer reviewed, and the question in \cite[Rem.~5.2]{HO} is still open.
+Statements labelled \emph{verified} come from computation and are not proved. The scripts and logs are in
+\nolinkurl{projects/03-OneSidedShakan/} of this repository.
 
 \begin{thebibliography}{9}
 \bibitem{BS} A.~Balog and G.~Shakan, \emph{On the sum of dilations of a set}, arXiv:1311.0422.

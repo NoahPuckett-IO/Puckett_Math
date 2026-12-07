@@ -12,17 +12,17 @@
 \title[Maximal traffic on a grid with obstruction]{A proof of Conjecture 7.4 of Gil, Liang, Odetola and Weiner\\
 on points of maximal traffic}
 \author{Noah Puckett}
-\thanks{Written with substantial assistance from Claude (Anthropic). Not peer reviewed. See the
-\emph{Status and provenance} section at the end.}
+\thanks{I wrote this with a lot of help from Claude (Anthropic), and it has not been peer reviewed. The section
+\emph{Status and provenance} at the end has the details.}
 \date{7 December 2026}
 
 \begin{document}
 \begin{abstract}
 Gil, Liang, Odetola and Weiner studied lattice paths on a grid with one obstruction on the antidiagonal
 $x+y=n$, and conjectured that for every $n\ge 496$ the traffic is maximized at $(1,1)$ and $(n-1,n-1)$, whatever the
-obstruction. We prove this. Their reduction leaves the inequality $R_n(a)<1$ for $1\le a<n/2$; we simplify $R_n(a)$
-to a single binomial expression, bound it by elementary Wallis-type estimates for $n\ge 1937$, and check
-$496\le n\le 1936$ by exact integer arithmetic.
+obstruction. We prove this. Their reduction leaves the inequality $R_n(a)<1$ for $1\le a<n/2$. We simplify $R_n(a)$
+to a single binomial expression and bound it with elementary Wallis-type estimates for $n\ge 1937$, and we check the
+range $496\le n\le 1936$ by exact integer arithmetic.
 \end{abstract}
 \maketitle
 
@@ -103,24 +103,21 @@ throughout (\texttt{exact.py}). Together with the analytic range this proves $\r
 hence Theorem~\ref{thm:main}. \qed
 
 \section{Consistency checks}
-\begin{itemize}
-\item Formula \eqref{eq:star} agrees with the comparison $f_B(1,0)>f_B(1,1)$ computed by direct path counting for all
-$n<40$ and all $a$.
-\item $n=495$ is still anomalous (at $a=240$), and the $38$ exceptions in $376\le n\le495$ coincide with the list in
-\cite{GLOW}.
-\item Brute-force maximization over all grid points (\texttt{fullgrid.py}): for $n=496$ and
-$B\in\{(238,258),(240,256),(242,254),(100,396)\}$ the argmax is $\{(1,1),(495,495)\}$; for $n=495$, $B=(240,255)$,
-it is $\{(1,0),(495,494)\}$.
-\item Asymptotically $\rho(n)\approx0.96788+0.69/\sqrt n$, which explains why the anomaly disappears near
-$n\approx500$.
-\end{itemize}
+We ran several checks against independent computations. Formula \eqref{eq:star} agrees with the comparison
+$f_B(1,0)>f_B(1,1)$ computed by direct path counting for all $n<40$ and all $a$. The case $n=495$ is still anomalous,
+at $a=240$, and the $38$ exceptions in $376\le n\le495$ are exactly the ones listed in \cite{GLOW}.
+
+We also maximized $f_B$ by brute force over all grid points (\texttt{fullgrid.py}). For $n=496$ and
+$B\in\{(238,258),(240,256),(242,254),(100,396)\}$ the maximum is attained exactly at $\{(1,1),(495,495)\}$, while for
+$n=495$ and $B=(240,255)$ it is attained at $\{(1,0),(495,494)\}$. Asymptotically
+$\rho(n)\approx0.96788+0.69/\sqrt n$, which explains why the anomaly disappears near $n\approx500$.
 
 \section*{Status and provenance}
-This proof was found by the author with Claude (Anthropic) at the end of November 2026, and Claude did a large
-share of the work. It has \textbf{not been peer reviewed}. It was sent to the authors of \cite{GLOW} on 2 December
-2026. A search of arXiv at the time found no follow-up to \cite{GLOW} (only v1, 1 September 2026). The finite range
-$496\le n\le1936$ rests on an exact computation; the scripts are in \nolinkurl{projects/02-LatticeTraffic/} of the
-accompanying repository.
+I found this proof with Claude (Anthropic) at the end of November 2026, and Claude did a large share of the work. It
+has not been peer reviewed. I sent it to the authors of \cite{GLOW} on 2 December 2026. When I searched arXiv at the
+time, there was no follow-up to \cite{GLOW}, only its first version from 1 September 2026. The finite range
+$496\le n\le1936$ rests on an exact computation, and the scripts for it are in
+\nolinkurl{projects/02-LatticeTraffic/} of this repository.
 
 \begin{thebibliography}{9}
 \bibitem{GLOW} J.~Gil, Z.~Liang, A.~Odetola and M.~Weiner, \emph{Points of maximal traffic on a grid with

@@ -19,18 +19,18 @@
 
 \title[Star decompositions of complete multipartite graphs]{An answer to a question of Lee on star decompositions\\ of complete multipartite graphs}
 \author{Noah Puckett}
-\thanks{Written with substantial assistance from Claude (Anthropic). Not peer reviewed. See the
-\emph{Status and provenance} section at the end.}
+\thanks{I wrote this with a lot of help from Claude (Anthropic), and it has not been peer reviewed. The section
+\emph{Status and provenance} at the end has the details.}
 \date{7 December 2026}
 
 \begin{document}
 \begin{abstract}
 For a graph $G$ let $\sigma(G)=\min_{uv\in E(G)}(d(u)+d(v))$. J.~Lee asked whether $\sigma(G)\ge k^2$ forces every
 complete multipartite graph $G$ to admit a decomposition into stars $K_{1,k}$ and $K_{1,k+1}$. We show that the answer
-is yes for every $k\ge 3$. The bound is sharp, by Lee's example $K_{k^2-k-1,\,k-2,\,1}$. The case $k=3$ is Lee's.
-For $k\ge 9$ the argument is analytic, apart from finite parameter checks for $9\le k\le 60$. For $4\le k\le 8$ it
-leaves $21{,}827$ explicitly enumerated graphs, each of which was decided exactly by computer and independently
-re-checked.
+is yes for every $k\ge 3$, and Lee's example $K_{k^2-k-1,\,k-2,\,1}$ shows that the bound is sharp. Lee had already
+proved the case $k=3$. For $k\ge 9$ our argument is analytic apart from finite parameter checks for $9\le k\le 60$, and
+for $4\le k\le 8$ it leaves $21{,}827$ explicitly enumerated graphs, each of which was decided exactly by computer and
+then re-checked by an independent method.
 \end{abstract}
 \maketitle
 
@@ -51,14 +51,14 @@ Let $k\ge 3$ and let $G$ be a complete multipartite graph with $\sigma(G)\ge k^2
 $\{K_{1,k},K_{1,k+1}\}$-decomposition. The bound $k^2$ is sharp.
 \end{theorem}
 
-The case $k=3$ is \cite[Thm.~4.5]{Lee}; below $k\ge 4$. The proof is a case analysis on the degree $d_1$ of a vertex in
-the largest part (\S\ref{sec:setup}). The ingredients are: a big-part lemma (\S\ref{sec:big}); an expansion
-inequality for complete multipartite graphs (\S\ref{sec:expansion}), which gives the dense case
-$d_1\ge 4k+4$ (\S\ref{sec:dense}); an orientation lemma using the list-avoiding orientation theorem of Bradshaw,
-Chen, Ma, Mohar and Wu \cite{BCMMW} for $d_1\le k-1$ (\S\ref{sec:caseA}); short arguments for
-$d_1\in\{k,k+1\}$ (\S\ref{sec:k}); and an explicit construction for $k+2\le d_1\le 4k+3$
-(\S\ref{sec:caseB}). The construction is analytic for $k\ge 13$, is confirmed by a finite parameter check for
-$9\le k\le 60$, and leaves finitely many graphs for $4\le k\le 8$, which are decided by computer
+The case $k=3$ is \cite[Thm.~4.5]{Lee}, so from here on $k\ge 4$. The proof is a case analysis on the degree $d_1$ of a
+vertex in the largest part (\S\ref{sec:setup}). If the largest part is big, a short lemma finishes
+(\S\ref{sec:big}). An expansion inequality for complete multipartite graphs (\S\ref{sec:expansion}) handles the dense
+case $d_1\ge 4k+4$ (\S\ref{sec:dense}). For $d_1\le k-1$ we use an orientation lemma based on the list-avoiding
+orientation theorem of Bradshaw, Chen, Ma, Mohar and Wu \cite{BCMMW} (\S\ref{sec:caseA}), and the cases
+$d_1\in\{k,k+1\}$ need only short arguments (\S\ref{sec:k}). The remaining range $k+2\le d_1\le 4k+3$ is covered by an
+explicit construction (\S\ref{sec:caseB}). That construction works analytically for $k\ge 13$ and by a finite parameter
+check for $9\le k\le 60$, and for $4\le k\le 8$ it leaves finitely many graphs, which we decide by computer
 (\S\ref{sec:small}).
 
 \section{Setup}\label{sec:setup}
@@ -238,38 +238,39 @@ $(d_1,n_1,n_2)$ with $k+2\le d_1\le 4k+3$, the conditions of Proposition~\ref{pr
 
 \section{Small \texorpdfstring{$k$}{k}: \texorpdfstring{$4\le k\le 8$}{4 <= k <= 8}}\label{sec:small}
 
-For $k=4,\dots,8$ the conditions of Proposition~\ref{prop:v3} fail for $285,320,262,93,11$ quadruples
-$(k,d_1,n_1,n_2)$ respectively, with $1\le n_2\le\min(n_1,d_1,n_1+2d_1-k^2)$. (An earlier count without the cap
-$n_2\le d_1$ gave $296,321,262,93,11$; the extra tuples do not correspond to graphs. This correction is due to
-J.~Lee, 3 December 2026.) For each failing quadruple, every graph $(n_1,n_2,R)$ allowed by $\sigma\ge k^2$ was
-enumerated: $21{,}827$ graphs in total.
+For $k=4,\dots,8$ the conditions of Proposition~\ref{prop:v3} fail for $285$, $320$, $262$, $93$ and $11$ quadruples
+$(k,d_1,n_1,n_2)$ respectively, where $1\le n_2\le\min(n_1,d_1,n_1+2d_1-k^2)$. An earlier count that left out the cap
+$n_2\le d_1$ gave $296$, $321$, $262$, $93$ and $11$, but the extra tuples do not correspond to graphs. J.~Lee pointed
+this out on 3 December 2026. For each failing quadruple we enumerated every graph $(n_1,n_2,R)$ allowed by
+$\sigma\ge k^2$, which gives $21{,}827$ graphs in total.
 
-\begin{enumerate}[leftmargin=*]
-\item A recursive constructive procedure (\texttt{rec.py}) settles all but $21$ of them; those $21$ were decided
-decomposable by exact CP-SAT (\texttt{finish\_cpsat.py}).
-\item Independently, \texttt{cpsat\_all\_v3.py} decided all $21{,}827$ graphs by CP-SAT without using
-\texttt{rec.py}: $21{,}821$ were feasible directly, and the $6$ that timed out ($k=6$; $600$\,s, one thread) were
-decided feasible by \texttt{retry\_unknown.py} ($8$ threads and within-part degree-order symmetry breaking).
-\end{enumerate}
-No non-decomposable graph was found. The cases $k=9,10,11$ need no enumeration. As further checks:
+These graphs were decided in two independent ways. A recursive constructive procedure (\texttt{rec.py}) settles all
+but $21$ of them, and exact CP-SAT (\texttt{finish\_cpsat.py}) shows that those $21$ are decomposable. Separately,
+\texttt{cpsat\_all\_v3.py} decided all $21{,}827$ graphs by CP-SAT without using \texttt{rec.py}. It found $21{,}821$
+of them feasible directly, and the $6$ that timed out (all with $k=6$, at $600$\,s on one thread) were shown feasible by
+\texttt{retry\_unknown.py}, which uses $8$ threads and breaks symmetry by ordering degrees within each part.
+
+No non-decomposable graph was found, and the cases $k=9,10,11$ need no enumeration. We also ran three further checks.
 \texttt{validate\_v3.py} built the explicit targets of Proposition~\ref{prop:v3} for $2{,}256$ random instances and
-confirmed realizability by max-flow (no failures); for $k=4$ all $28{,}140$ graphs remaining after
-Lemma~\ref{lem:big} and the balanced orientation were also decided globally; and a full $k=5$ census
-($1{,}676{,}469$ graphs) left $6$ unsettled by \texttt{rec.py}, all decomposable by CP-SAT.
+confirmed by max-flow that every one is realizable. For $k=4$, all $28{,}140$ graphs that remain after
+Lemma~\ref{lem:big} and the balanced orientation were also decided globally. A full census for $k=5$
+($1{,}676{,}469$ graphs) left $6$ graphs that \texttt{rec.py} could not settle, and CP-SAT showed all six are
+decomposable.
 
 \section{Proof of Theorem~\ref{thm:main}}
-Let $k\ge4$ and $\sigma(G)\ge k^2$. If $n_1\ge F$, Lemma~\ref{lem:big} applies. Otherwise: $d_1\le k-1$ is
-\S\ref{sec:caseA}; $d_1\in\{k,k+1\}$ is \S\ref{sec:k}; $k+2\le d_1\le 4k+3$ is \S\ref{sec:caseB} for $k\ge 9$ and
-\S\ref{sec:small} for $4\le k\le 8$; and $d_1\ge 4k+4$ is Lemma~\ref{lem:dense}. Sharpness is
-\cite[Prop.~4.6]{Lee}. \qed
+Let $k\ge4$ and $\sigma(G)\ge k^2$. If $n_1\ge F$, Lemma~\ref{lem:big} applies, so assume $n_1<F$. The case
+$d_1\le k-1$ is \S\ref{sec:caseA} and the case $d_1\in\{k,k+1\}$ is \S\ref{sec:k}. The range $k+2\le d_1\le 4k+3$ is
+\S\ref{sec:caseB} when $k\ge 9$ and \S\ref{sec:small} when $4\le k\le 8$, and $d_1\ge 4k+4$ is Lemma~\ref{lem:dense}.
+Sharpness is \cite[Prop.~4.6]{Lee}. \qed
 
 \section*{Status and provenance}
-This work was carried out by the author with Claude (Anthropic) on 1 December 2026; Claude did
-a large share of the mathematics and all of the code. It has \textbf{not been peer reviewed}. The result was sent to
-J.~Lee on 2 December 2026; one counting correction from Lee (3 December) is incorporated above. The proof depends on
-computation in three places: the small exhaustive check in Lemma~\ref{lem:O}, the parameter checks for
-$9\le k\le 60$, and the $21{,}827$ graphs for $4\le k\le 8$, which were decided twice by independent methods. All
-scripts are in \nolinkurl{projects/01-StarDecomposition/} of the accompanying repository.
+I did this work with Claude (Anthropic) on 1 December 2026, and Claude did a large share of the mathematics and all of
+the code. It has not been peer reviewed. I sent the result to J.~Lee on 2 December 2026, and the three corrections he
+sent back on 3 December are included above: the constant in Lemma~\ref{lem:expansion}(ii), the integrality of $c$ in
+Lemma~\ref{lem:dense}, and the counts in \S\ref{sec:small}. The proof depends on computation in three places, namely
+the small exhaustive check in Lemma~\ref{lem:O}, the parameter checks for $9\le k\le 60$, and the $21{,}827$ graphs
+for $4\le k\le 8$, which were decided twice by independent methods. All the scripts are in
+\nolinkurl{projects/01-StarDecomposition/} of this repository.
 
 \begin{thebibliography}{9}
 \bibitem{BCMMW} P.~Bradshaw, Y.~Chen, H.~Ma, B.~Mohar and H.~Wu, \emph{List-avoiding orientations},

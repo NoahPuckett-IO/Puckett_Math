@@ -15,20 +15,21 @@
 \title[3-sum-free subsets of {[-1,1]}]{Partial results towards Conjecture 8.8 of Hegarty and Ognissanti:\\
 3-sum-free subsets of $[-1,1]$}
 \author{Noah Puckett}
-\thanks{Written with substantial assistance from Claude (Anthropic). Not peer reviewed. This is a report of
-\emph{partial progress}; the conjecture remains open. See the \emph{Status and provenance} section.}
+\thanks{I wrote this with a lot of help from Claude (Anthropic), and it has not been peer reviewed. It reports partial
+progress, and the conjecture is still open. The section \emph{Status and provenance} at the end has the details.}
 \date{7 December 2026}
 
 \begin{document}
 \begin{abstract}
 Hegarty and Ognissanti conjecture that a measurable $A\subseteq[-1,1]$ with no non-trivial solution of $3x=y+z$ has
-measure at most $7/9$, with equality only for two explicit sets $B_1,B_2$; this is the $[-1,1]$ analogue of the
-Chung--Goldwasser problem solved on $[0,1]$ by Plagne and de Roton. We prove the conjecture in several regimes:
-when both outer blocks are full (including a rescaled version), which recovers both extremisers; when
-$a+b\ge1/2$, where $a,b$ are the smallest positive elements of the two sides; and when one side has no low
-elements. We also give a reduction which, together with a one-sided upper-part lemma that we prove in all but a
-small parameter sliver, recovers $B_2$ exactly and reduces the problem to the regime of small elements. We explain why
-linear relaxations built from the proved inequalities stall at $5/6$, so the remaining case needs a hand argument.
+measure at most $7/9$, with equality only for two explicit sets $B_1$ and $B_2$. This is the $[-1,1]$ analogue of
+the Chung--Goldwasser problem, which Plagne and de Roton solved on $[0,1]$. We prove the conjecture in three ranges.
+The first is when both outer blocks are full, including a rescaled version, and this recovers both extremal sets. The
+second is when $a+b\ge1/2$, where $a$ and $b$ are the smallest positive elements of the two sides, and the third is when
+one side has no low elements. We also give a reduction that recovers $B_2$ exactly and leaves only the range of small
+elements. It depends on a one-sided lemma about the upper part, which we prove except in a thin slice of parameters.
+Finally, we explain why linear relaxations built from the proved inequalities stop at $5/6$, which means the remaining
+case needs an argument by hand.
 \end{abstract}
 \maketitle
 
@@ -147,8 +148,7 @@ Proposition~\ref{prop:key} gives $\mu(A)\le(1+s)/2-(a+b)+E$; at $s=1$ this is $\
 
 \emph{Status of Lemma U.} PdR~L4 proves it when $\varepsilon_1+2\varepsilon_2\le1/3$, and a Ruzsa-type bound covers
 $\varepsilon\ge5/27$. Re-examining PdR~L4 shows the condition is used only to bound $A\cap[4/9+2\varepsilon_1/3,2/3]$;
-the remaining sliver is $\varepsilon_1\approx0$, $\varepsilon\in(1/6,5/27)$, where the excess is at most $1/81$. This
-sliver is \textbf{not} yet closed.
+the remaining sliver is $\varepsilon_1\approx0$, $\varepsilon\in(1/6,5/27)$, where the excess is at most $1/81$. This slice is not closed yet.
 
 \section{Why computation cannot finish the job}
 We built mixed-integer relaxations using only hand-proved inequality families (lengths, leaks, dilation exclusions
@@ -161,15 +161,16 @@ $1/2$ everywhere. The exact finite analogue (cells with no $i,j,k$ satisfying $3
 at $n=36$ and $n=72$, recovering $B_1$ and $B_2$, but no finite computation bounds its limit.
 
 \section{What is missing}
-A hand proof in the regime $a+b<2/9$ (small elements), presumably a Plagne--de Roton-style recursion on the bottom
-window $A\cap[-r_N,r_P]$ with cross kills, showing $\mu\le1/9+(\text{gain from upper deficits})$, together with the
-Lemma~U sliver. Numerically the true maxima in this regime are far below $7/9$ ($0.51$--$0.58$ on a $1/72$ grid for
-$\inf\le1/12$), so there is slack except near $a+b=2/9$.
+Two things are missing. The first is a proof by hand in the range $a+b<2/9$, where the elements are small. It would
+most likely be a recursion in the style of Plagne and de Roton on the bottom window $A\cap[-r_N,r_P]$, using the cross
+exclusions to show $\mu\le1/9+(\text{gain from upper deficits})$. The second is the remaining slice of Lemma~U.
+Numerically, the true maxima in the small-element range are far below $7/9$, between $0.51$ and $0.58$ on a $1/72$ grid
+when $\inf\le1/12$, so there is room to spare except near $a+b=2/9$.
 
 \section*{Status and provenance}
-Work by the author with Claude (Anthropic), 1--2 December 2026. Claude did a large share of the mathematics and all
-of the code. \textbf{Not peer reviewed.} Conjecture~\ref{conj} remains \textbf{open}. Scripts (\texttt{cells.py},
-\texttt{robust3.py} and others) are in \nolinkurl{projects/04-ThreeSumFree/} of the accompanying repository.
+I did this work with Claude (Anthropic) on 1 and 2 December 2026, and Claude did a large share of the mathematics and
+all of the code. It has not been peer reviewed, and Conjecture~\ref{conj} is still open. The scripts, including
+\texttt{cells.py} and \texttt{robust3.py}, are in \nolinkurl{projects/04-ThreeSumFree/} of this repository.
 
 \begin{thebibliography}{9}
 \bibitem{HO} Hegarty and Ognissanti, arXiv:2611.41617 (30 November 2026).
