@@ -2,6 +2,7 @@
 \usepackage[margin=1.05in]{geometry}
 \usepackage{amssymb,amsmath,amsthm,mathtools}
 \usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
 \usepackage{enumitem,booktabs,longtable,array}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -13,7 +14,7 @@
 \newcommand{\repo}{\texttt{Puckett\_Math}}
 \newcommand{\pr}[1]{\href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/#1}{\##1}}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\newcommand{\proj}[1]{\texttt{projects/#1}}
+\newcommand{\proj}[1]{\nolinkurl{projects/#1}}
 
 \title[Collected research, November--December 2026]{Open problems attacked with an AI collaborator:\\
 collected results, partial progress, formal proofs and negative results\\ (26 November -- 7 December 2026)}
@@ -95,7 +96,7 @@ CP-SAT run. The case $k=3$ is Lee's.
 
 \begin{status}
 Solved. Full proof: companion paper \emph{An answer to a question of Lee on star decompositions}
-(\texttt{paper/star-decomposition}). Sent to Lee on 2 December 2026; one counting correction from Lee (3 December)
+(\nolinkurl{paper/star-decomposition}). Sent to Lee on 2 December 2026; one counting correction from Lee (3 December)
 is incorporated. Files: \proj{01-StarDecomposition}.
 \end{status}
 
@@ -117,7 +118,7 @@ confirms that $n=495$ is still exceptional.
 
 \begin{status}
 Solved. Full proof: companion paper \emph{A proof of Conjecture 7.4 of Gil, Liang, Odetola and Weiner}
-(\texttt{paper/lattice-traffic}). Sent to the authors on 2 December 2026. Files: \proj{02-LatticeTraffic}.
+(\nolinkurl{paper/lattice-traffic}). Sent to the authors on 2 December 2026. Files: \proj{02-LatticeTraffic}.
 \end{status}
 
 \section{Partial: a one-sided Shakan inequality}\label{sec:shakan}
@@ -141,7 +142,7 @@ recursion, peeling and data-tuned cut rules all fail as general inductions.
 \end{itemize}
 
 \begin{status}
-Partial; open. Companion paper \emph{On a one-sided Shakan inequality for $4\cdot A-A$} (\texttt{paper/one-sided-shakan}).
+Partial; open. Companion paper \emph{On a one-sided Shakan inequality for $4\cdot A-A$} (\nolinkurl{paper/one-sided-shakan}).
 Files: \proj{03-OneSidedShakan}.
 \end{status}
 
@@ -166,7 +167,7 @@ except near the boundary, and the Lemma U sliver.
 
 \begin{status}
 Partial; open. Companion paper \emph{Partial results towards Conjecture 8.8 of Hegarty and Ognissanti}
-(\texttt{paper/three-sum-free}). Files: \proj{04-ThreeSumFree}.
+(\nolinkurl{paper/three-sum-free}). Files: \proj{04-ThreeSumFree}.
 \end{status}
 
 \section{Same-day attack on recent arXiv conjectures (7 December 2026)}\label{sec:cram}
@@ -228,10 +229,10 @@ Also posted: lefttosolve note 600815 on Erd\H{o}s \#7, recording where the metho
 Dai, Li, Li and Yi (\arx{2611.15110}) prove $45\mid Q$ for odd distinct coverings, least odd modulus $\le9$, and least
 squarefree modulus $\le7$, by a distortion-and-comparison method that needs a certain total below $1$. Their key totals
 were reproduced to every printed digit (for $9\mid Q$: $0.9994428$). The natural next statements come out above $1$:
-\[
-7\mid Q:\ \approx1.19;\qquad \text{least odd modulus}\le7:\ 1.1006;\qquad
-\text{least squarefree modulus}\le6:\ 1.0986\ (1.073\text{ with joint comparison});\qquad 25\mid Q:\ \approx1.54.
-\]
+\begin{gather*}
+7\mid Q:\ \approx1.19,\qquad \text{least odd modulus}\le7:\ 1.1006,\\
+\text{least squarefree modulus}\le6:\ 1.0986\ (1.073\text{ with joint comparison}),\qquad 25\mid Q:\ \approx1.54.
+\end{gather*}
 Branching and conditioning variants for $27\mid Q$ give $1.63$--$1.66$. Parameter tuning is exhausted, so a new
 ingredient is needed. All totals are floating-point exploration, not certificates, recomputed on two machines.
 \emph{Status: searched; negative.} Files: \proj{06-Erdos7-OddCovers}.
