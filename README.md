@@ -2,7 +2,7 @@
 
 This repo collects my research on open problems in math from 26 November to 7 December 2026. It has the proofs, partial results, Lean formalizations, verification scripts and negative results from that period, along with the notes I kept while working.
 
-I did all of this with Claude (Anthropic), which did a large share of the mathematics and almost all of the code. None of it has been peer reviewed. I sent the two solved results to the authors of the original papers on 2 December 2026, and they haven't been submitted anywhere. Every result is labelled as solved, partial, searched, audited or dropped, and I've tried to keep those labels conservative.
+None of it has been peer reviewed. I sent the two solved results to the authors of the original papers on 2 December 2026, and they haven't been submitted anywhere. Every result is labelled as solved, partial, searched, audited or dropped, and I've tried to keep those labels conservative.
 
 ## The write-up
 

@@ -6,7 +6,7 @@ Each folder `PR<n>` holds the file(s) exactly as merged into
 they prove live in its `statements/` and `reductions/` folders), not on their own.
 
 These are formalizations of known arguments, mostly variants or sub-steps of Erdős problems, and not new
-mathematics. They were written with Claude.
+mathematics.
 
 | PR | File | Item |
 |---|---|---|

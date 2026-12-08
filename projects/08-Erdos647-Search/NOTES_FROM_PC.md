@@ -7,8 +7,8 @@ Validated: new sieve == old sieve on test blocks; tau lower bound never exceeds 
 ## Coverage ledger (contiguous unless noted)
 | Machine | Script | Range start | Log dir | Status |
 |---|---|---|---|---|
-| PC | search.py (old) | n = 1e24 | claude/erdos647/logs | DONE: n in [1e24, 1000000004792788000441440) |
-| PC | search2.py, 12 workers | n = 1000000004792788000441440 | claude/erdos647/logs2 | running |
+| PC | search.py (old) | n = 1e24 | erdos647/logs | DONE: n in [1e24, 1000000004792788000441440) |
+| PC | search2.py, 12 workers | n = 1000000004792788000441440 | erdos647/logs2 | running |
 | PC | search647.py, 4 workers | n = 1e26 | ~/math/Erdos647/logs_pc_1e26 | running |
 | Mac | search.py (old), 6 workers | n = 1e25 | ~/erdos647/logs | DONE: blocks 0-347, n in [1e25, 10000000012540528000090080) |
 | Mac | search647.py, 6 workers | n = 10000000012540528000090080 | ~/math/Erdos647/logs_mac | running, ~1.6e8 t/s total |

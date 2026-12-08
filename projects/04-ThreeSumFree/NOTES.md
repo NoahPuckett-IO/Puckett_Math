@@ -5,7 +5,7 @@ Equality iff A = B1 or B2 up to null sets:
 - B2 = ±(2/3,1) ∪ ±(1/9,1/6)
 - Context: the [0,1] analogue is the Chung–Goldwasser conjecture (77/177), proved by Plagne–de Roton (arXiv
   1211.3341) after Matolcsi–Ruzsa (1201.0630). Both papers are in this folder (pdr.txt, mr.txt).
-- The H–O paper was done with Claude Opus 5.5. They say 8.8 "might require arguments at least as intricate" as their
+- The H–O paper was done with an AI model. They say 8.8 "might require arguments at least as intricate" as their
   k=4 analysis.
 
 ## Reformulation

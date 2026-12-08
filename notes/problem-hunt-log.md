@@ -100,7 +100,7 @@ Credit route: lefttosolve needs a Lean proof (formalized items), or formalize fi
 - Erdős database (teorth/erdosproblems problems.yaml): 526 open, 52 with prizes. **424 were solved or updated in
   2026**, so AI pipelines have cleared most tractable items.
 - #708 ($100, Erdős–Surányi, g(n) ≤ (2+o(1))n?) is saturated.
-  - Haoyu Chen's GPT-6/Claude pipeline has g ≤ 12n kernel-verified, g ≤ 11n refereed, and 2n when a_n ≥ 8n³.
+  - Haoyu Chen's AI pipeline has g ≤ 12n kernel-verified, g ≤ 11n refereed, and 2n when a_n ≥ 8n³.
   - They have proved their LP/hinge route cannot get below 4n.
   - Repo: github.com/chy4pro/erdos-708-explicit-upper-bounds. Do not compete there.
 - #686 main question: if 4 (or p², p ≥ 5) is never representable for any k, Erdős's question is answered "no".
