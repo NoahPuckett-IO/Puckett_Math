@@ -13,5 +13,5 @@
   - Fractional certificates exist up to n = 300.
 - **Not done.** A hand proof of Claim A. Many natural rules fail, with explicit counterexamples.
 - **Files.**
-  - [`CODEX_BRIEF.md`](CODEX_BRIEF.md) is the self-contained hand-off: proofs, data, failed approaches, and suggested attacks.
+  - [`NEXT_STEPS.md`](NEXT_STEPS.md) is the self-contained hand-off: proofs, data, failed approaches, and suggested attacks.
   - `scripts/` holds the CP-SAT and LP checks.

@@ -1,0 +1,203 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{#1}}
+\DeclareMathOperator{\des}{des}
+
+\title{Short proofs of six OEIS conjectures, and half of a seventh}
+\author{Noah Puckett}
+\thanks{Not peer reviewed. Numerical checks of every identity are in the folders \texttt{projects/38}--\texttt{43}
+of the \texttt{Puckett\_Math} repository; they are sanity checks only.}
+\date{14 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove conjectures recorded in six OEIS entries. Four of them are formulas of P.~Bala: a generating function for
+Ramanujan's mock theta function $\omega(q)$ (\oeis{A053253}), a generating function for primitive Fishburn matrices
+(\oeis{A138265}), a double sum counting permutations with an even number of rises (\oeis{A128103}), and two generating
+functions for the pentagonal false theta series (\oeis{A143062}). There are also three Lambert-series generating
+functions of Bala (\oeis{A113411}). The sixth is A.~del Arte's conjecture that the sum of the remainders of a prime
+$p\ge17$ modulo the smaller primes exceeds $p$ (\oeis{A033955}). Finally we prove one half of G.~Komin's formula for
+the least number that needs $n$ repdigits (\oeis{A336748}). Most proofs are a few lines, by telescoping, summation by
+parts, or a classical partition theorem.
+\end{abstract}
+\maketitle
+
+Before writing each proof, I checked that no proof was already public. The searches covered the current OEIS entry
+and its pending edits, a web search, Zenodo and the GitHub repository \texttt{the-omega-institute/trureturing}, all on
+14 December 2026. Throughout, $(a;q)_n=\prod_{i=0}^{n-1}(1-aq^i)$, and identities between power series in $x$ are
+formal; every infinite sum used converges $x$-adically.
+
+\section{Ramanujan's $\omega(q)$ (\oeis{A053253})}
+\begin{conjecture}[Bala, 2024]
+$\displaystyle \omega(x)=\frac{1}{1-x}\Bigl(1+\sum_{n\ge0}\frac{x^{3n+1}}{(x;x^2)_{n+1}}\Bigr)$, where
+$\omega(q)=\sum_{n\ge0}q^{2n(n+1)}/(q;q^2)_{n+1}^2$.
+\end{conjecture}
+\begin{proof}
+We use Fine's identity $\omega(x)=W(x):=\sum_{k\ge0}x^k/(x;x^2)_{k+1}$, which the entry lists. Write $Q_m=(x;x^2)_m$.
+Since $Q_{n+1}=Q_n(1-x^{2n+1})$,
+\[\frac{x^{3n+1}}{Q_{n+1}}=x^n\Bigl(\frac1{Q_{n+1}}-\frac1{Q_n}\Bigr).\]
+Summing over $n\ge0$, the first part gives $W$. In the second part, the term $n=0$ is $1$ and the terms $n\ge1$ give
+$xW$. Hence $\sum_{n\ge0}x^{3n+1}/Q_{n+1}=(1-x)W-1$, which is the claim.
+\end{proof}
+
+\section{Primitive Fishburn matrices (\oeis{A138265})}
+Let $y=1/(1+x)$ and $P_n=\prod_{i=1}^n(1-y^i)$. The established generating function is $A(x)=\sum_{n\ge0}P_n$.
+\begin{conjecture}[Bala, 2023]
+$A(x)=1+\sum_{n\ge0}n\,y^{n+1}P_n$.
+\end{conjecture}
+\begin{proof}
+Each factor $1-y^i=ix+O(x^2)$, so $P_n=O(x^n)$. Since $P_n-P_{n+1}=y^{n+1}P_n$, summation by parts gives
+\[\sum_{n=0}^{M}n\,y^{n+1}P_n=\sum_{n=1}^{M}P_n-M P_{M+1},\]
+and $MP_{M+1}=O(x^{M+1})\to0$. Letting $M\to\infty$ gives $\sum_{n\ge0}n\,y^{n+1}P_n=A(x)-1$.
+\end{proof}
+
+\section{Permutations with an even number of rises (\oeis{A128103})}
+\begin{conjecture}[Bala, 2020]
+The number $a(n)$ of permutations of $[n]$ with an even number of rises equals
+$\sum_{k=0}^{n}\sum_{j=0}^{k}(-1)^{n+j}\binom{n}{k-j}j^n$.
+\end{conjecture}
+\begin{proof}
+For $n=0$ both sides are $1$. Let $n\ge1$ and let $A_n(u)=\sum_{\pi\in S_n}u^{\des\pi}$ be the Eulerian polynomial,
+so that $\sum_{j\ge0}j^nu^j=uA_n(u)/(1-u)^{n+1}$. Put $c_k=\sum_{j=0}^k(-1)^j\binom n{k-j}j^n$. Then
+\[\sum_{k\ge0}c_kt^k=(1+t)^n\sum_{j\ge0}j^n(-t)^j=\frac{-tA_n(-t)}{1+t}.\]
+Partial sums correspond to multiplication by $1/(1-t)$, so
+\[\sum_{k=0}^nc_k=[t^n]\frac{-tA_n(-t)}{1-t^2}=-\sum_{d\equiv n-1\ (2)}(-1)^dA(n,d)
+=(-1)^n\#\{\pi:\des\pi\equiv n-1\pmod 2\},\]
+where $A(n,d)$ counts permutations with $d$ descents. A permutation has $n-1-\des\pi$ rises, so the last set is the set
+of permutations with an even number of rises. Multiplying by $(-1)^n$ gives the claim.
+\end{proof}
+
+\section{Sums of remainders modulo smaller primes (\oeis{A033955})}
+\begin{theorem}[conjectured by del Arte, 2026]
+For every prime $p\ge17$, $\sum_{q<p,\ q\text{ prime}}(p\bmod q)>p$.
+\end{theorem}
+\begin{proof}
+We use Nagura's theorem (1952): for every real $z\ge25$ there is a prime in $(z,6z/5)$. Let $p\ge100$ and apply it with
+$z=p/4,\ p/3,\ 2p/5,\ p/2,\ 3p/5$, all of which are at least $25$. This gives primes $q_1,\dots,q_5$ in the following
+pairwise disjoint intervals, with the stated remainders:
+\begin{center}\small
+\begin{tabular}{cccc}
+\toprule
+interval & $p/q$ lies in & $\lfloor p/q\rfloor$ & $p\bmod q$ \\
+\midrule
+$(p/4,\,3p/10)$ & $(10/3,\,4)$ & $3$ & $>p/10$\\
+$(p/3,\,2p/5)$ & $(5/2,\,3)$ & $2$ & $>p/5$\\
+$(2p/5,\,12p/25)$ & $(25/12,\,5/2)$ & $2$ & $>p/25$\\
+$(p/2,\,3p/5)$ & $(5/3,\,2)$ & $1$ & $>2p/5$\\
+$(3p/5,\,18p/25)$ & $(25/18,\,5/3)$ & $1$ & $>7p/25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All other remainders are nonnegative, so the sum exceeds $(\frac1{10}+\frac15+\frac1{25}+\frac25+\frac7{25})p=\frac{51}{50}p$.
+For $17\le p\le97$ the sums are $18,27,29,46,56,70,74,88,98,134,147,171,200,217,252,274,309,323,348$, which exceed the
+corresponding primes.
+\end{proof}
+D.~Airinei had shown that the sum is asymptotic to $(1-\pi^2/12)n^2\log n$, which settles all sufficiently large $n$ but
+gives no explicit range. As a consequence of the theorem, $a(6)=13$ is the only case where the sum equals the prime.
+
+\section{The pentagonal false theta series (\oeis{A143062}) and \oeis{A113411}}
+Let $F(x)=\sum_{k\ge0}x^{k(3k+1)/2}(1-x^{2k+1})=\sum_m a(m)x^m$. We use three classical facts, all recorded in the
+entry or standard:
+\begin{enumerate}
+\item[(F1)] (Fine) $a(m)=D_e(m)-D_o(m)$, where $D_e$ and $D_o$ count partitions of $m$ into distinct parts with even
+and odd largest part (the empty partition counts as even).
+\item[(F2)] (Fine) $F(x)=T(x):=\sum_{n\ge0}(-x)^n/(-x^2;x^2)_n$.
+\item[(F3)] (Fine's refinement of Euler's theorem) The number of partitions of $m$ into distinct parts with largest
+part $k$ equals the number of partitions $\lambda$ of $m$ into odd parts with $L(\lambda)+2\ell(\lambda)=2k+1$, where
+$L$ is the largest part and $\ell$ the number of parts.
+\end{enumerate}
+
+\begin{theorem}[conjectured by Bala, 2021]
+$F(x)=1+\sum_{n\ge1}(-1)^nx^{2n-1}\big/\prod_{k=1}^n(1+x^{2k-1})$.
+\end{theorem}
+\begin{remark}
+As printed, the sum starts at $n=0$, which adds the monomial $x^{-1}$; the version above is the one that matches the
+data.
+\end{remark}
+\begin{proof}
+Expanding each $1/(1+x^{2k-1})$ shows that $x^{2n-1}/\prod_{k\le n}(1+x^{2k-1})$ is the generating function of
+partitions $\lambda$ into odd parts with largest part exactly $2n-1$, each weighted by $(-1)^{\ell(\lambda)-1}$. So
+the sum equals $\sum_{\lambda\neq\emptyset}(-1)^{(L+1)/2+\ell-1}x^{|\lambda|}$ over partitions into odd parts. By (F3),
+the odd partitions with $(L+1)/2+\ell-1=k$ are equinumerous with the distinct partitions with largest part $k$. Hence
+the coefficient of $x^m$ is $D_e(m)-D_o(m)=a(m)$ by (F1). The constant term $1=a(0)$ completes the proof.
+\end{proof}
+
+\begin{theorem}[conjectured by Bala, 2025]
+$F(x)=\frac1{1+x}\bigl(2-\sum_{n\ge0}(-1)^nx^{3n}/(-x^2;x^2)_n\bigr)$.
+\end{theorem}
+\begin{proof}
+Let $E_n=1/(-x^2;x^2)_n$. Then $E_{n-1}-E_n=x^{2n}E_n$, so $(-1)^nx^{3n}E_n=(-x)^n(E_{n-1}-E_n)$ for $n\ge1$. Summing,
+$\sum_{n\ge1}(-1)^nx^{3n}E_n=-xT-(T-1)$, hence $\sum_{n\ge0}(-1)^nx^{3n}E_n=2-(1+x)T$, and (F2) finishes the proof.
+\end{proof}
+
+\begin{theorem}[conjectured by Bala, 2021]
+Let $\chi(d)=1,1,-1,-1$ for $d\equiv1,3,5,7\pmod8$. The function $A(x)=\sum_m\bigl(\sum_{d\mid2m+1}\chi(d)\bigr)x^m$,
+the generating function of \oeis{A113411}, equals each of
+\[\sum_{n\ge0}\frac{(-1)^{n(n-1)/2}x^n}{1-x^{2n+1}},\qquad\sum_{n\in\mathbb Z}\frac{(-1)^nx^{2n}}{1-x^{4n+1}},\qquad
+\sum_{n\in\mathbb Z}\frac{(-1)^nx^{2n+1}}{1-x^{4n+3}}.\]
+\end{theorem}
+\begin{proof}
+In the first series the monomial $x^{n+j(2n+1)}$ has $2(n+j(2n+1))+1=(2n+1)(2j+1)$, and $(-1)^{n(n-1)/2}=\chi(2n+1)$.
+
+In the second series, the terms $n\ge0$ contribute the divisors $d=4n+1$ with sign $(-1)^n=\chi(d)$. For $n=-m\le-1$ the
+term equals $-(-1)^mx^{2m-1}/(1-x^{4m-1})$, which contributes the divisors $d=4m-1$ with sign $(-1)^{m+1}=\chi(d)$.
+
+The third series works the same way. The terms $n\ge0$ contribute $d=4n+3$. For $n=-m$ the term equals
+$(-1)^{m+1}x^{2m-2}/(1-x^{4m-3})$, which contributes $d=4m-3$. Again each sign is $\chi(d)$.
+
+In every case each divisor $d$ of $2N+1$ appears exactly once in the coefficient of $x^N$, with sign $\chi(d)$.
+\end{proof}
+
+\section{Half of Komin's repdigit formula (\oeis{A336748})}
+A repdigit is $d(10^k-1)/9$ with $1\le d\le9$ and $k\ge1$. Let $r(N)$ be the least number of repdigits summing to $N$,
+and let $a(n)$ be the least $N$ with $r(N)\ge n$. Komin conjectured $a(n)=N_n:=(10^{n-1}-3n-3328)/3$ for $n\ge5$.
+\begin{theorem}
+$r(N_n)\ge n$ for all $n\ge5$, so $a(n)\le N_n$.
+\end{theorem}
+\begin{proof}
+The case $n=5$ is $a(5)=2219=N_5$, from the data. Let $n\ge6$ and suppose $N_n$ is a sum of repdigits. For $k\ge1$ let
+$c_k$ be the sum of the digits $d$ of those repdigits with length $k$, and let $C=\sum c_k$. Then
+$M:=9N_n+C=\sum_{k\ge1}c_k10^k$, and at least $\sum_k\lceil c_k/9\rceil$ repdigits were used.
+
+Let $m_k$ be the decimal digits of $M$. Carrying from the bottom gives integers $t_k\ge0$ with $t_0=0$ and
+$c_k=m_k+10t_k-t_{k-1}$. Hence $C=s(M)+9\sum t_k$, where $s$ is the digit sum. Write the slack of a column as
+$\sigma(c)=9\lceil c/9\rceil-c$. Then the number of repdigits is $(C+\sum_k\sigma(c_k))/9$.
+
+Suppose at most $n-1$ repdigits were used. Then $C\le9(n-1)$. Put $D=9n+9984-C$, so $M=3\cdot10^{n-1}-D$. Then $D\ge9993$,
+and $D\equiv0\pmod{10}$ because $c_0=0$. Moreover $s(M)=2+9(n-1)-s(D-1)$, so the condition $C\ge s(M)$ reads
+$g(D-1)\le9990$, where $g(t)=t-s(t)$ is nondecreasing. Since $g(9999)=9963$ and $g(10009)=9999$, we must have
+$D=10000$. Then $C=9n-16$, the digits of $M$ are $2,9,\dots,9,0,0,0,0$ (with $m_{n-1}=2$), and $\sum t_k=3$.
+
+At most $n-1$ repdigits now means $\sum\sigma\le7$. Let $\tau=t_{n-2}\in\{0,1,2\}$, so that $c_{n-1}=2-\tau$.
+\begin{itemize}
+\item If $\tau=1$, then $c_{n-1}=1$ has slack $8$.
+\item If $\tau=0$, then $c_{n-1}=2$ has slack $7$. Let $j$ be the least index with $t_j\ge1$. Then $c_j=m_j+10t_j$ with
+$m_j\in\{0,9\}$ and $1\le t_j\le3$, which has slack at least $6$.
+\item If $\tau=2$, then $c_{n-2}=29-t_{n-3}$. If $t_{n-3}=1$ its slack is $8$. Otherwise its slack is $7$, and the
+remaining unit sits at some least $j\le n-4$, where $c_j$ again has slack at least $6$.
+\end{itemize}
+In every case $\sum\sigma\ge8$, a contradiction.
+\end{proof}
+The reverse inequality, that every $N<N_n$ is a sum of at most $n-1$ repdigits, is open. A computation of $r(N)$ for
+$N<4\cdot10^6$ confirms the conjecture for $n\le8$.
+
+\begin{thebibliography}{9}
+\bibitem{Fine} N.~J.~Fine, \emph{Basic Hypergeometric Series and Applications}, AMS, 1988.
+\bibitem{Nagura} J.~Nagura, On the interval containing at least one prime number, \emph{Proc. Japan Acad.} 28 (1952),
+177--181.
+\bibitem{Pak} I.~Pak, Partition bijections, a survey, \emph{Ramanujan J.} 12 (2006), 5--75.
+\bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}, entries A033955, A053253, A113411,
+A128103, A138265, A143062, A336748.
+\end{thebibliography}
+\end{document}

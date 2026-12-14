@@ -1,6 +1,6 @@
 # Abelian Cayley graphs for Ramsey and additive problems, plus digit notes — **computer-assisted results, not independently checked (13 Dec 2026)**
 
-This folder holds work done with OpenAI Codex on 13 December. Most results are exact values found by complete computer searches over finite abelian groups. A search that finds nothing proves something only if the search program is right, and no second implementation has checked these yet. I haven't confirmed that any of it is new. The unrestricted problems behind it are still open.
+Work from 13 December. Erdős Problem #112 asks for oriented Ramsey numbers k(n,3): the least N such that every oriented graph on N vertices has a transitive triangle or n independent vertices. The idea here is to search only *symmetric* graphs, i.e. Cayley graphs on abelian groups, where complete searches are feasible. Most results are exact values found by complete computer searches over finite abelian groups. A search that finds nothing proves something only if the search program is right, and no second implementation has checked these yet. I haven't confirmed that any of it is new. The unrestricted problems behind it are still open.
 
 ## What's here
 

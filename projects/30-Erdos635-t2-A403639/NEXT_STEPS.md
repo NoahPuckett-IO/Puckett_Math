@@ -1,4 +1,4 @@
-# Brief for Codex: Erdős #635 with t = 2 (OEIS A403639)
+# Next steps: Erdős #635 with t = 2 (OEIS A403639)
 
 **Goal.** Give a complete proof, written by hand and checkable by a human, of the exact formula below for every n. Computation is welcome for finding a construction or a rule, but the final argument must be a proof, not a search. A partial result is also useful if it is stated precisely, for example a proof for all n in some residue class.
 

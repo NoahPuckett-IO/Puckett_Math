@@ -17,14 +17,14 @@
 \newcommand{\proj}[1]{\nolinkurl{projects/#1}}
 
 \title[Research on open problems, November--December 2026]{Research on open problems,\\
-26 November to 7 December 2026}
+26 November to 14 December 2026}
 \author{Noah Puckett}
 \thanks{None of this work has been peer reviewed.}
-\date{7 December 2026}
+\date{14 December 2026}
 
 \begin{document}
 \begin{abstract}
-This report collects the mathematics I worked on between 26 November and 7 December 2026. Two questions
+This report collects the mathematics I worked on between 26 November and 14 December 2026. Two questions
 left open in recent papers are answered. The first is Question~(i) of J.~Lee: every complete multipartite graph with
 $\sigma(G)\ge k^2$ decomposes into copies of $K_{1,k}$ and $K_{1,k+1}$ for every $k\ge3$, and $k^2$ cannot be lowered.
 The second is Conjecture~7.4 of Gil, Liang, Odetola and Weiner on lattice-path traffic, which I prove for every
@@ -33,8 +33,10 @@ the $7/9$ bound for $3$-sum-free subsets of $[-1,1]$, and had thirteen Lean form
 open-math-agents library. The rest of the report covers a same-day attempt on five new arXiv conjectures, which produced
 one proof that has not yet been checked, an audit of a large Lean proof that turned up an error in a recent preprint,
 several exhaustive searches that found nothing, and the problems I looked at and set aside, with the reason for each.
-Full proofs of the two solved results and longer accounts of the two partial results are in four companion papers in the
-same repository.
+The last two days, 13--14 December, went to conjectures recorded in the OEIS and in recent papers. Nearly twenty of
+them are settled with short hand proofs, a few more are partial, and for two of them I found an earlier proof only
+after writing my own. Full proofs of the two solved arXiv results, longer accounts of the two partial results and the
+proofs of the 14 December batch are in five companion papers in the same repository.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -42,7 +44,7 @@ same repository.
 \section{Introduction}
 
 \subsection{How the work was done}
-Between 26 November and 7 December 2026 I worked on open problems, in sessions that mixed reading the
+Between 26 November and 14 December 2026 I worked on open problems, in sessions that mixed reading the
 literature, doing mathematics by hand and running computations. I kept to a few rules throughout. I only worked on
 problems that are actually open and can be settled by mathematics, I did the mathematics first and used computation to
 check it, I checked the latest version of every source before starting, and I wrote down every dead end so that nobody
@@ -73,6 +75,10 @@ Erd\H{o}s \#647 & searched & No candidate near $10^{24}$, $10^{25}$ or $10^{26}$
 Lonely runner, $k=13$ & searched & Stopped after re-verifying 45 prime gates, mass $256.4$ of $328.2$ (\S\ref{sec:lrc})\\
 Sages, Question 12 \arx{2610.33032} & searched & CP-SAT had no answer after 6 hours, so it is parked (\S\ref{sec:sages})\\
 Erd\H{o}s \#686 and others & dropped & See \S\ref{sec:dropped}\\
+Nearly twenty OEIS conjectures (13--14 Dec) & solved & Short hand proofs (\S\ref{sec:oeis})\\
+Erd\H{o}s \#635 ($t=2$), A336748, subcubic string graphs & partial & \S\ref{sec:oeispartial}\\
+Ramsey, progression-free and density drafts & drafts & Written up, not yet reviewed (\S\ref{sec:drafts})\\
+Earlier proofs found afterwards & corrected & Rivera Conj.~1.4, A401496 and others (\S\ref{sec:prior})\\
 \bottomrule
 \end{longtable}
 \end{center}
@@ -192,8 +198,8 @@ $n\le16$. I wrote the proof the same day and it has not been checked yet.
 problem to showing $q^{ou}_{ed}(2N)\le p(N)$ for $N\ge4$. I designed a halving map for this but have not proved it is
 injective, so the conjecture is still open.
 \item For \arx{2611.38356}, the claim that $T_k(c)=0$ implies $c(c-1)\mid k$, an exponential generating function gives
-the case $c\le m+1$, where $m$ is the least non-divisor of $k$. The general case seems to need a $p$-adic idea, and it is
-still open.
+the case $c\le m+1$, where $m$ is the least non-divisor of $k$. I finished a proof on 8 December, but two independent
+proofs had already reached the author on 1 December (\S\ref{sec:prior}).
 \item For the Recam\'an witness--descent conjecture $W\le D$ of \arx{2612.03291}, I showed it is equivalent to the
 statement that the unwitnessed up-steps are at least the net rise. Six local charging rules all fail, so a non-local
 injection is needed, and it is still open.
@@ -303,9 +309,106 @@ About 500 open Erd\H{o}s problems & A screen for finite or nearly complete route
 Files are in \proj{11-Erdos686}, \proj{12-OEIS-A067720}, \proj{13-IteratedHarmonic}, \proj{14-EulerZigzagPreperiods},
 \proj{15-FibonacciSquaredWords}, \proj{16-EvenQuads} and \texttt{notes/}.
 
+\section{OEIS and recent conjectures, 13--14 December}\label{sec:oeis}
+On 13 and 14 December I worked through conjectures recorded in OEIS entries, in batches of five. Before counting a
+result, I checked that the conjecture was still open: the current entry and its pending edits, a web search, Zenodo, and
+the GitHub repository \texttt{the-omega-institute/trureturing}, which systematically proves recent conjectures. Each
+project folder contains a write-up and a script that checks the identities numerically. The scripts are sanity checks
+only, and every proof below is by hand.
+
+\subsection{Solved}
+\begin{center}\small
+\begin{longtable}{p{3.3cm}p{11.2cm}}
+\toprule
+\textbf{Entry (posed by)} & \textbf{Result and idea}\\
+\midrule
+A400868 (Okwor) & Loser-first War: every $n$ that is not a power of $2$ has a deal that never ends, by an explicit
+construction. This settles one direction of the conjecture; the other direction was already refuted at $n=128$.\\
+A403235 (Zizka) & The prime-power conjecture is equivalent to the non-existence of Wall--Sun--Sun primes, and powers of
+$2$ are excluded unconditionally.\\
+A403164 (Al Adawi) & The conjectured generating function for $123$-avoiding permutations whose cycles are all increasing.\\
+A403338 and four siblings & Divisibility by $144$, and the exact gcd $24\cdot2^{v_2(r)}3^{v_3(r)}$.\\
+A257007/8 (Oudra) & Both divisor-sum formulas for Zagier-reduced forms, via a count valid for every nonsquare
+discriminant.\\
+A403472 (Kotesovec) & The asymptotic with a $(\log n)^{2/3}$ factor, by singularity analysis, for every power of the
+series. L.~M\"uller proved it independently a day earlier.\\
+A357520 (Gessel) & $\prod(1-x^{L_k})$ has coefficients in $\{-2,\dots,2\}$; without the factor for $L_0=2$ they lie in
+$\{-1,0,1\}$, a Lucas analogue of Robbins' theorem.\\
+A039825, A054925 (Bala) & The $q$-series $\sum q^{3n}\prod_{k\ge 2n}(1-q^k)$ and $\sum q^{3n}\prod_{k\ge 2n+1}(1-q^k)$ evaluated in closed form
+with the $q$-binomial theorem and Gauss's $\psi$.\\
+A403080 (Ry\l ko) & Maximum-diagonal perfect matchings of the $2n\times2n$ grid with diagonals number $n!^2$ for even
+$n$ and $(n-1)!(n+1)!$ for odd $n$. A parity argument on diagonal lines forces three-line blocks.\\
+A398180 (Granvik) & All five identifications for the triangle $T(n,k)=(n-1)\sum_i T(n-i,k-1)$.\\
+A366860/70/71 (Gutkovskiy) & $a(n)=n-a(\lfloor a(n-1)/k\rfloor)$ satisfies $a(n)\sim c_kn$ with $c_k^2+kc_k=k$, by
+squeezing $\liminf$ and $\limsup$ with $f(x)=1-x^2/k$.\\
+A053253 (Bala) & Bala's g.f.\ for Ramanujan's $\omega(q)$ telescopes onto Fine's $\sum x^k/(x;x^2)_{k+1}$.\\
+A138265 (Bala) & Bala's g.f.\ for primitive Fishburn matrices reduces to the known $\sum_n P_n$ by summation by parts.\\
+A128103 (Bala) & Bala's double sum counts permutations with an even number of rises: Eulerian polynomials and the
+parity filter $1/(1-t^2)$.\\
+A033955 (del Arte) & $\sum_{q<p}(p\bmod q)>p$ for every prime $p\ge17$, by five primes from Nagura's theorem once
+$p\ge100$.\\
+A143062, A113411 (Bala) & Both g.f.s for the pentagonal false theta series, via Fine's refinement of Euler's theorem and
+by telescoping, and three Lambert-series g.f.s for A113411.\\
+\bottomrule
+\end{longtable}
+\end{center}
+Files are in \proj{20-War-A400868} through \proj{29-OEIS-A039825-BalaQSeries} and \proj{33-OEIS-A403080-DiagonalMatchings}
+through \proj{42-OEIS-A143062-BalaFalseTheta}. The 14 December proofs are written out in full in the companion paper
+\emph{Short proofs of six OEIS conjectures} (\nolinkurl{paper/oeis-short-proofs}).
+
+\subsection{Partial}\label{sec:oeispartial}
+\begin{itemize}[leftmargin=*]
+\item \emph{Erd\H{o}s \#635 with $t=2$ (A403639).} The lower bound is proved, and the conjectured exact formula is
+reduced to Claim~A: an independent set containing no power of $2$ has at most $\lceil n/2\rceil$ elements. Claim~A holds
+for $n\le500$ and is open by hand. Files are in \proj{30-Erdos635-t2-A403639}.
+\item \emph{Sums of repdigits (A336748, Komin).} The conjecture is $a(n)=(10^{n-1}-3n-3328)/3$ for $n\ge5$. I proved one
+half: that number needs at least $n$ repdigits, so $a(n)$ is at most the formula. The proof writes $9N+C$ as a sum of
+column totals and counts the slack $9\lceil c/9\rceil-c$ in each column. The other half, that every smaller number
+needs fewer, is open. Files are in \proj{43-OEIS-A336748-RepdigitSums-partial}.
+\item \emph{Subcubic string graphs (\arx{2509.00278}).} Polynomial-time recognition for a cycle with subdivided chords.
+Set aside after that. Files are in \proj{23-SubcubicStringGraphs}.
+\end{itemize}
+
+\subsection{Drafts not yet reviewed}\label{sec:drafts}
+Three folders hold longer drafts from 13--14 December that nobody outside this repository has checked yet.
+\begin{itemize}[leftmargin=*]
+\item \emph{Oriented Ramsey numbers (Erd\H{o}s \#112).} A $60$-vertex oriented graph on $\mathbb Z/60$, checkable by
+hand, has no transitive triangle and no independent set of size $9$, so $k(9,3)\ge61$. Complete searches over
+oriented Cayley graphs of abelian groups find the largest examples for $k=6,7,8,9$, with $28$, $36$, $45$ and $60$
+vertices. These searches have not been re-run by an independent program. Files are in \proj{24-RamseyAbelianCayley}.
+\item \emph{Smallest maximal progression-free sets in $(\mathbb Z/2)^r\times H$.} The minimum is exactly $2^r$ when
+$2^r\ge|H|$, and there are exact values for cyclic $H$ of prime-power order when $2$ is a primitive root. Files are in
+\proj{31-ProgressionFreeMixedGroups}.
+\item \emph{Sumsets, word metrics and densities.}
+  \begin{itemize}
+  \item Sets with more sums than differences exist in infinitely many affine classes for every size $k\ge32$.
+  \item Phase transitions for word metrics on $\mathbb Z$ are undecidable.
+  \item Thin sets $A$ can have sumsets $kA+B$ of any prescribed density.
+  \item There is an upper density under which a set of density $\tfrac12$ cannot be split in half.
+  \end{itemize}
+  One further construction turned out to be a theorem of Leonetti. Files are in \proj{32-SumsetsWordMetricsDensities}.
+\end{itemize}
+
+\section{Earlier proofs I found only afterwards}\label{sec:prior}
+New conjectures are now often proved within days by other people and by automated pipelines, so I record each case
+where I was not first.
+\begin{itemize}[leftmargin=*]
+\item \emph{Rivera, Conjecture 1.4 of \arx{2611.38356}.} I proved it on 8 December. The author told me that independent
+proofs by A.~Curtis (Zenodo) and \'A.~Lid\'on Murcia (GitHub) had reached him on 1 December, and the theorem is
+credited to them.
+\item \emph{A401496 (Mesinga Mwafise).} All five formulas had been proved, with a Lean formalization, in
+\texttt{the-omega-institute/trureturing} pull request \#29031, merged on 17 November. My proof is independent but not
+first. I found the pull request after emailing the author, and I sent a correction.
+\item \emph{A053871, A220018, A055210.} Each was already proved (arXiv 2610.15849, an OEIS comment of 9 December, and an
+OEIS comment of 27 November with Lean) before I wrote anything up, so I dropped them.
+\end{itemize}
+Since then I check the OEIS entry and its pending edits, a web search, Zenodo and \texttt{trureturing} before working on
+a conjecture, and again before writing to its author.
+
 \section{Caveats}
-None of this has been peer reviewed. The two solved results are with the authors of the original papers and have not
-been submitted anywhere. Two of the proofs
+None of this has been peer reviewed. The two solved arXiv results are with the authors of the original papers, the OEIS
+results were sent to the people who posed them where I could find an address, and nothing has been submitted anywhere.
+The drafts in \S\ref{sec:drafts} have not been checked by anyone else. Two of the proofs
 depend on computation for finitely many cases, the star decomposition for $4\le k\le8$ and the lattice result for
 $496\le n\le1936$, and each of those checks was run twice, independently. The proof from 7 December in \S\ref{sec:cram}
 was written on the day I compiled this report and has not been checked. Two more projects, on Chowla and on Leech, ran

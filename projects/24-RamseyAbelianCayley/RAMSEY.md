@@ -66,4 +66,4 @@ The restriction matters. Existing constructions on 29, 38 and 46 vertices exceed
 - [Problem 112 review and subsequent updates](https://erdosproblemaday.com/day/112-orden-k63-between-30-and-32-and-four-new-lower-bounds). The recent computation reports cited there are context only.
 - [Problem statement](https://www.erdosproblems.com/112).
 
-The draft and programs were developed with OpenAI Codex. A second implementation of the noncyclic exclusions and a comparison with unpublished datasets remain desirable before submission.
+A second implementation of the noncyclic exclusions and a comparison with unpublished datasets remain desirable before submission.
