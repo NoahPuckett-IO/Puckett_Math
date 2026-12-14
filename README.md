@@ -2,7 +2,7 @@
 
 This repo collects my research on open problems in math from 26 November to 14 December 2026. It has the proofs, partial results, Lean formalizations, verification scripts and negative results from that period, along with the notes I kept while working.
 
-The results from 13–14 December (projects 20–37; projects 24, 31 and 32 were done with OpenAI Codex) are in the table below. They are written up as Markdown in their project folders and are not yet in the PDF report.
+The results from 13–14 December (projects 20–43; projects 24, 31 and 32 were done with OpenAI Codex) are in the table below. They are written up as Markdown in their project folders and are not yet in the PDF report.
 
 None of it has been peer reviewed. I sent the two solved arXiv results to the authors of the original papers on 2 December 2026, and the OEIS results to the people who posed them on 13–14 December where I could find an address. None of it has been submitted anywhere. Every result is labelled as solved, partial, searched, audited or dropped, and I've tried to keep those labels conservative.
 
@@ -55,6 +55,12 @@ Each folder has the LaTeX source next to the PDF. The PDFs are built by the GitH
 | Granvik, OEIS [A398180](https://oeis.org/A398180) | solved | All five identifications (diagonal, second column, subdiagonal, row sums, alternating sums) for the triangle T(n,k) = (n−1)Σ T(n−i,k−1). | [`projects/35-OEIS-A398180-GranvikTriangle`](projects/35-OEIS-A398180-GranvikTriangle) |
 | Bala, OEIS [A054925](https://oeis.org/A054925) | solved | The q-series Σ q^{3n} Π_{k≥2n+1}(1 − qᵏ) equals Σ ±q^{⌈k(k+1)/4⌉}. This is the companion of project 29, proved by the same q-binomial and Gauss ψ method. | [`projects/36-OEIS-A054925-BalaQSeries`](projects/36-OEIS-A054925-BalaQSeries) |
 | Gutkovskiy, OEIS [A366860](https://oeis.org/A366860), [A366870](https://oeis.org/A366870), [A366871](https://oeis.org/A366871) | solved | a(n) = n − a(⌊a(n−1)/k⌋) satisfies a(n) ~ c_k·n with c_k² + k·c_k = k, for every k ≥ 2, by a liminf/limsup squeeze. k = 2 (A286389) was already known via Dekking and Shallit. | [`projects/37-OEIS-A366860-HofstadterVariants`](projects/37-OEIS-A366860-HofstadterVariants) |
+| Bala, OEIS [A053253](https://oeis.org/A053253) | solved | Bala's g.f. for Ramanujan's ω(q), 1/(1−x)·(1 + Σ x^{3n+1}/(x;x²)_{n+1}). It telescopes onto Fine's Σ xᵏ/(x;x²)_{k+1}. | [`projects/38-OEIS-A053253-BalaMockThetaOmega`](projects/38-OEIS-A053253-BalaMockThetaOmega) |
+| Bala, OEIS [A138265](https://oeis.org/A138265) | solved | Bala's g.f. 1 + Σ n·y^{n+1}·P_n (y = 1/(1+x)) for primitive Fishburn matrices. Summation by parts reduces it to the known Σ P_n. | [`projects/39-OEIS-A138265-BalaFishburnPrimitive`](projects/39-OEIS-A138265-BalaFishburnPrimitive) |
+| Bala, OEIS [A128103](https://oeis.org/A128103) | solved | Bala's double sum counts permutations with an even number of rises. It follows from the Eulerian-polynomial g.f. and a parity filter 1/(1−t²). | [`projects/40-OEIS-A128103-BalaEvenRises`](projects/40-OEIS-A128103-BalaEvenRises) |
+| del Arte, OEIS [A033955](https://oeis.org/A033955) | solved | Σ_{q<p} (p mod q) > p for every prime p ≥ 17. Five Nagura primes give more than 1.02p once p ≥ 100; the data cover p < 100. | [`projects/41-OEIS-A033955-PrimeRemainderSums`](projects/41-OEIS-A033955-PrimeRemainderSums) |
+| Bala, OEIS [A143062](https://oeis.org/A143062) (+ [A113411](https://oeis.org/A113411)) | solved | Both of Bala's g.f.s for the pentagonal false theta series: one via Fine's refinement of Euler's theorem, one via telescoping. Bonus: Bala's three Lambert g.f.s for A113411. | [`projects/42-OEIS-A143062-BalaFalseTheta`](projects/42-OEIS-A143062-BalaFalseTheta) |
+| Komin, OEIS [A336748](https://oeis.org/A336748) | partial | a(n) ≤ (10^{n−1} − 3n − 3328)/3. The formula value needs n repdigits, by a column-slack count. That smaller numbers need fewer is still open. | [`projects/43-OEIS-A336748-RepdigitSums-partial`](projects/43-OEIS-A336748-RepdigitSums-partial) |
 
 ## Lean proofs merged on lefttosolve
 
