@@ -2,7 +2,7 @@
 
 This repo collects my research on open problems in math from 26 November to 14 December 2026. It has the proofs, partial results, Lean formalizations, verification scripts and negative results from that period, along with the notes I kept while working.
 
-The results from 13–14 December (projects 20–29; project 24 was done with OpenAI Codex) are in the table below. They are written up as Markdown in their project folders and are not yet in the PDF report.
+The results from 13–14 December (projects 20–30; project 24 was done with OpenAI Codex) are in the table below. They are written up as Markdown in their project folders and are not yet in the PDF report.
 
 None of it has been peer reviewed. I sent the two solved results to the authors of the original papers on 2 December 2026, and they haven't been submitted anywhere. Every result is labelled as solved, partial, searched, audited or dropped, and I've tried to keep those labels conservative.
 
@@ -46,6 +46,7 @@ Each folder has the LaTeX source next to the PDF. The PDFs are built by the GitH
 | Kotesovec, OEIS [A403472](https://oeis.org/A403472) | solved | The conjectured asymptotic with the (log n)^{2/3} factor is proved by singularity analysis, for every power β of the series, not just 1/3. | [`projects/27-OEIS-A403472-LogSingularity`](projects/27-OEIS-A403472-LogSingularity) |
 | Gessel, OEIS [A357520](https://oeis.org/A357520) | solved | Π(1 − x^{Lucas(k)}) has coefficients in {−2,…,2}. Without the factor for L₀ = 2 the coefficients lie in {−1,0,1}, a Lucas analogue of Robbins' Fibonacci theorem. | [`projects/28-OEIS-A357520-LucasRobbins`](projects/28-OEIS-A357520-LucasRobbins) |
 | Bala, OEIS [A039825](https://oeis.org/A039825) | solved | The q-series Σ q^{3n} Π_{k≥2n}(1 − qᵏ) is evaluated in closed form, using Euler's identity, an odd-part split and Gauss's ψ. | [`projects/29-OEIS-A039825-BalaQSeries`](projects/29-OEIS-A039825-BalaQSeries) |
+| Erdős #635, t = 2 (OEIS [A403639](https://oeis.org/A403639)) | partial | The lower bound and a reduction of the conjectured exact formula to "Claim A" (independent sets without powers of 2 have at most ⌈n/2⌉ elements) are proved. Claim A is checked to n = 500 and open by hand; a hand-off brief is included. | [`projects/30-Erdos635-t2-A403639`](projects/30-Erdos635-t2-A403639) |
 | Erdős–Rado #112 and abelian Ramsey/additive problems (with OpenAI Codex) | computed, unchecked | An explicit 60-vertex graph gives k(9,3) ≥ 61, which is checkable by hand. Complete searches give the abelian Cayley maxima 28, 36, 45 and 60 for k = 6–9, plus Sidon, basis and Ramsey values in small groups and a progression-free stability theorem. A digit-reversal counterexample would need at least 363 digits. None of this has been independently re-run. | [`projects/24-AbelianRamseyAdditive`](projects/24-AbelianRamseyAdditive) |
 
 ## Lean proofs merged on lefttosolve
