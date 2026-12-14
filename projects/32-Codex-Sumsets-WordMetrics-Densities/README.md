@@ -12,7 +12,7 @@ Research drafts developed with OpenAI Codex on 14 December 2026. The following n
 
 ## Prior result identified on 14 December
 
-[An infinite summand obstruction](07-sparse-obstruction.md) gives two proofs of an obstruction. [Paolo Leonetti, Theorem 1.10](https://arxiv.org/abs/2609.29660) already answers the universal existence question negatively. Exclude that question from the closure count. The separate thin-set construction in note 06 concerns finite shifts.
+[An infinite summand obstruction](07-sparse-obstruction-known.md) gives two proofs of an obstruction. [Paolo Leonetti, Theorem 1.10](https://arxiv.org/abs/2609.29660) already answers the universal existence question negatively. Exclude that question from the closure count. The separate thin-set construction in note 06 concerns finite shifts.
 
 ## Partial results
 
