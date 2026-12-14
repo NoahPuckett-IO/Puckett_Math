@@ -1,8 +1,8 @@
 # Puckett_Math
 
-This repo collects my research on open problems in math from 26 November to 13 December 2026. It has the proofs, partial results, Lean formalizations, verification scripts and negative results from that period, along with the notes I kept while working.
+This repo collects my research on open problems in math from 26 November to 14 December 2026. It has the proofs, partial results, Lean formalizations, verification scripts and negative results from that period, along with the notes I kept while working.
 
-The results from 13 December (projects 20–24; project 24 was done with OpenAI Codex) are in the table below. They are written up as Markdown in their project folders and are not yet in the PDF report.
+The results from 13–14 December (projects 20–29; project 24 was done with OpenAI Codex) are in the table below. They are written up as Markdown in their project folders and are not yet in the PDF report.
 
 None of it has been peer reviewed. I sent the two solved results to the authors of the original papers on 2 December 2026, and they haven't been submitted anywhere. Every result is labelled as solved, partial, searched, audited or dropped, and I've tried to keep those labels conservative.
 
@@ -41,6 +41,11 @@ Each folder has the LaTeX source next to the PDF. The PDFs are built by the GitH
 | Zizka, OEIS [A403235](https://oeis.org/A403235) | status settled | The prime-power conjecture is equivalent to there being no Wall–Sun–Sun primes. Powers of 2 are excluded unconditionally. | [`projects/21-OEIS-A403235-FibonacciSquareSums`](projects/21-OEIS-A403235-FibonacciSquareSums) |
 | Al Adawi, OEIS [A403164](https://oeis.org/A403164) | solved | The conjectured generating function for 123-avoiding permutations with all cycles increasing is proved. | [`projects/22-OEIS-A403164-IncreasingCycles`](projects/22-OEIS-A403164-IncreasingCycles) |
 | Subcubic string graph recognition (CEF, arXiv 2509.00278) | partial | Polynomial-time recognition for a cycle plus subdivided chords, plus a gadget-menu study. Set aside. | [`projects/23-SubcubicStringGraphs`](projects/23-SubcubicStringGraphs) |
+| OEIS [A403338](https://oeis.org/A403338) and four siblings | solved | Divisibility by 144 is proved, and the exact gcd over n ≥ 1 is 24·2^{v₂(r)}·3^{v₃(r)}. The same proof covers A403129, A403197, A401816 and A403337. | [`projects/25-OEIS-A403338-PentagonalMoments`](projects/25-OEIS-A403338-PentagonalMoments) |
+| Oudra, OEIS [A257007](https://oeis.org/A257007) / [A257008](https://oeis.org/A257008) | solved | Both divisor-sum formulas for Zagier-reduced forms are proved, via a counting formula valid for every nonsquare discriminant. | [`projects/26-OEIS-A257007-A257008-ZagierForms`](projects/26-OEIS-A257007-A257008-ZagierForms) |
+| Kotesovec, OEIS [A403472](https://oeis.org/A403472) | solved | The conjectured asymptotic with the (log n)^{2/3} factor is proved by singularity analysis, for every power β of the series, not just 1/3. | [`projects/27-OEIS-A403472-LogSingularity`](projects/27-OEIS-A403472-LogSingularity) |
+| Gessel, OEIS [A357520](https://oeis.org/A357520) | solved | Π(1 − x^{Lucas(k)}) has coefficients in {−2,…,2}. Without the factor for L₀ = 2 the coefficients lie in {−1,0,1}, a Lucas analogue of Robbins' Fibonacci theorem. | [`projects/28-OEIS-A357520-LucasRobbins`](projects/28-OEIS-A357520-LucasRobbins) |
+| Bala, OEIS [A039825](https://oeis.org/A039825) | solved | The q-series Σ q^{3n} Π_{k≥2n}(1 − qᵏ) is evaluated in closed form, using Euler's identity, an odd-part split and Gauss's ψ. | [`projects/29-OEIS-A039825-BalaQSeries`](projects/29-OEIS-A039825-BalaQSeries) |
 | Erdős–Rado #112 and abelian Ramsey/additive problems (with OpenAI Codex) | computed, unchecked | An explicit 60-vertex graph gives k(9,3) ≥ 61, which is checkable by hand. Complete searches give the abelian Cayley maxima 28, 36, 45 and 60 for k = 6–9, plus Sidon, basis and Ramsey values in small groups and a progression-free stability theorem. A digit-reversal counterexample would need at least 363 digits. None of this has been independently re-run. | [`projects/24-AbelianRamseyAdditive`](projects/24-AbelianRamseyAdditive) |
 
 ## Lean proofs merged on lefttosolve
