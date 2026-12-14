@@ -2,9 +2,9 @@
 
 This repo collects my research on open problems in math from 26 November to 14 December 2026. It has the proofs, partial results, Lean formalizations, verification scripts and negative results from that period, along with the notes I kept while working.
 
-The results from 13–14 December (projects 20–30; project 24 was done with OpenAI Codex) are in the table below. They are written up as Markdown in their project folders and are not yet in the PDF report.
+The results from 13–14 December (projects 20–32; projects 24, 31 and 32 were done with OpenAI Codex) are in the table below. They are written up as Markdown in their project folders and are not yet in the PDF report.
 
-None of it has been peer reviewed. I sent the two solved results to the authors of the original papers on 2 December 2026, and they haven't been submitted anywhere. Every result is labelled as solved, partial, searched, audited or dropped, and I've tried to keep those labels conservative.
+None of it has been peer reviewed. I sent the two solved arXiv results to the authors of the original papers on 2 December 2026, and the OEIS results to the people who posed them on 13–14 December where I could find an address. None of it has been submitted anywhere. Every result is labelled as solved, partial, searched, audited or dropped, and I've tried to keep those labels conservative.
 
 ## The write-up
 
@@ -48,6 +48,8 @@ Each folder has the LaTeX source next to the PDF. The PDFs are built by the GitH
 | Bala, OEIS [A039825](https://oeis.org/A039825) | solved | The q-series Σ q^{3n} Π_{k≥2n}(1 − qᵏ) is evaluated in closed form, using Euler's identity, an odd-part split and Gauss's ψ. | [`projects/29-OEIS-A039825-BalaQSeries`](projects/29-OEIS-A039825-BalaQSeries) |
 | Erdős #635, t = 2 (OEIS [A403639](https://oeis.org/A403639)) | partial | The lower bound and a reduction of the conjectured exact formula to "Claim A" (independent sets without powers of 2 have at most ⌈n/2⌉ elements) are proved. Claim A is checked to n = 500 and open by hand; a hand-off brief is included. | [`projects/30-Erdos635-t2-A403639`](projects/30-Erdos635-t2-A403639) |
 | Erdős–Rado #112 and abelian Ramsey/additive problems (with OpenAI Codex) | computed, unchecked | An explicit 60-vertex graph gives k(9,3) ≥ 61, which is checkable by hand. Complete searches give the abelian Cayley maxima 28, 36, 45 and 60 for k = 6–9, plus Sidon, basis and Ramsey values in small groups and a progression-free stability theorem. A digit-reversal counterexample would need at least 363 digits. None of this has been independently re-run. | [`projects/24-AbelianRamseyAdditive`](projects/24-AbelianRamseyAdditive) |
+| Small complete progression-free sets in mixed groups (with OpenAI Codex) | drafts, unchecked | Hand proofs of a singleton lemma, an exact count in the large-rank range and exact saturation numbers for a family of prime-power factors (under a primitive-root hypothesis), plus a covering argument with nine prime certificates. Not independently reviewed. | [`projects/31-Codex-MixedGroupProgressions`](projects/31-Codex-MixedGroupProgressions) |
+| Nathanson and Faisant–Grekos–Pandey–Somu questions (with OpenAI Codex) | drafts, unchecked | Five full arguments: fixed-size sum-dominant sets for every size ≥ 32, undecidability of phase transitions for word metrics on ℤ, free generators for complex forests, thin sets with prescribed sumset density, and a zero-density summand forbidding intermediate densities. Two further partial notes. Not independently reviewed. | [`projects/32-Codex-Nathanson-Sumsets`](projects/32-Codex-Nathanson-Sumsets) |
 
 ## Lean proofs merged on lefttosolve
 
@@ -84,7 +86,7 @@ The working notes in `projects/` are the main record. I wrote the papers from th
 
 ## Running the computations
 
-The scripts are Python 3, and some of them need `ortools`, `numpy`, `numba`, `mpmath` or `networkx`. Many of them ran for minutes to hours on a 16-thread PC. The most expensive ones are the star decomposition residual checks (`cpsat_all_v3.py`), the Shakan exhaustive search (`deficit_enum.py`) and the lonely runner gates (`gate.py`). Paths inside some scripts still assume the original `~/math/<Project>` layout.
+The scripts are Python 3, and some of them need `ortools`, `highspy`, `numpy`, `numba`, `mpmath` or `networkx`. Many of them ran for minutes to hours on a 16-thread PC. The most expensive ones are the star decomposition residual checks (`cpsat_all_v3.py`), the Shakan exhaustive search (`deficit_enum.py`) and the lonely runner gates (`gate.py`). Paths inside some scripts still assume the original `~/math/<Project>` layout.
 
 ## What isn't here
 
