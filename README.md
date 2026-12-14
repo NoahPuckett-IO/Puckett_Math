@@ -1,6 +1,8 @@
 # Puckett_Math
 
-This repo collects my research on open problems in math from 26 November to 7 December 2026. It has the proofs, partial results, Lean formalizations, verification scripts and negative results from that period, along with the notes I kept while working.
+This repo collects my research on open problems in math from 26 November to 13 December 2026. It has the proofs, partial results, Lean formalizations, verification scripts and negative results from that period, along with the notes I kept while working.
+
+The results from 13 December (projects 20–23) are in the table below. They are written up as Markdown in their project folders and are not yet in the PDF report.
 
 None of it has been peer reviewed. I sent the two solved results to the authors of the original papers on 2 December 2026, and they haven't been submitted anywhere. Every result is labelled as solved, partial, searched, audited or dropped, and I've tried to keep those labels conservative.
 
@@ -35,6 +37,10 @@ Each folder has the LaTeX source next to the PDF. The PDFs are built by the GitH
 | Lonely runner, 14 runners (k = 13) | searched | I started an independent re-check of Allikvere's 2026 proof and stopped after 45 prime gates, at mass 256.4 of 328.2. | [`projects/09-LonelyRunner-k13`](projects/09-LonelyRunner-k13) |
 | Khovanova–Knop sages, Question 12 | parked | The CP-SAT model for 5 sages and 3 symbols had no answer after 6 hours. | [`projects/10-Sages-5R3E`](projects/10-Sages-5R3E) |
 | Erdős #686, A067720, iterated harmonic numbers, Euler zigzag, Fibonacci-squared words, EvenQuads, #708, #506 | dropped | The reason for each is in section 9 of the main report. | `projects/11`–`16`, [`notes/`](notes/) |
+| Okwor, OEIS [A400868](https://oeis.org/A400868) (loser-first War) | solved (one direction) | Every n that is not a power of 2 has a deal that never ends, by an explicit construction with a proof. The other direction was already refuted at n = 128 on lefttosolve. | [`projects/20-War-A400868`](projects/20-War-A400868) |
+| Zizka, OEIS [A403235](https://oeis.org/A403235) | status settled | The prime-power conjecture is equivalent to there being no Wall–Sun–Sun primes. Powers of 2 are excluded unconditionally. | [`projects/21-OEIS-A403235-FibonacciSquareSums`](projects/21-OEIS-A403235-FibonacciSquareSums) |
+| Al Adawi, OEIS [A403164](https://oeis.org/A403164) | solved | The conjectured generating function for 123-avoiding permutations with all cycles increasing is proved. | [`projects/22-OEIS-A403164-IncreasingCycles`](projects/22-OEIS-A403164-IncreasingCycles) |
+| Subcubic string graph recognition (CEF, arXiv 2509.00278) | partial | Polynomial-time recognition for a cycle plus subdivided chords, plus a gadget-menu study. Set aside. | [`projects/23-SubcubicStringGraphs`](projects/23-SubcubicStringGraphs) |
 
 ## Lean proofs merged on lefttosolve
 
