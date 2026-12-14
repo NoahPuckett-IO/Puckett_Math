@@ -1,6 +1,6 @@
-# Hand proofs for five published questions
+# Hand proofs on sumsets, word metrics, forests and density
 
-Research drafts developed with OpenAI Codex on 14 December 2026. Each of the five notes below gives a full argument for the stated question. The proofs have been checked internally. Prior work may overlap, and no priority or peer review is claimed.
+Research drafts developed with OpenAI Codex on 14 December 2026. The following notes contain complete arguments for their stated claims. The proofs have been checked internally. Prior work may overlap, and no priority or peer review is claimed.
 
 | Question | Result |
 |---|---|
@@ -8,9 +8,11 @@ Research drafts developed with OpenAI Codex on 14 December 2026. Each of the fiv
 | [Phase transitions on the integers](02-word-metrics.md) | Both decision problems are undecidable, even with computable membership. The type problem remains undecidable at diameter three. |
 | [Complex forests](03-complex-forests.md) | Explicit free generators at every rank, their roots and an algorithm for finding components. |
 | [Thin sets with prescribed sumset density](06-thin-sumsets.md) | Optimal growth order with one set working for all nonempty finite shift sets. |
-| [An infinite summand obstruction](07-sparse-obstruction.md) | A zero-density set forces any sumset of positive lower density to have upper density one. Its counting function can be bounded by a logarithm times any prescribed factor tending to infinity. |
+| [Generalized densities](08-density-questions.md) | A monotone upper density whose induced density cannot subdivide a set of value one half. Also a nonclosed, nonconvex spectrum and answers to related questions. |
 
-The last two notes address different questions. The first constructs a thin set for a prescribed density. The second constructs one infinite set that rules out every intermediate density, regardless of the other summand.
+## Prior result identified on 14 December
+
+[An infinite summand obstruction](07-sparse-obstruction.md) gives two proofs of an obstruction. [Paolo Leonetti, Theorem 1.10](https://arxiv.org/abs/2609.29660) already answers the universal existence question negatively. Exclude that question from the closure count. The separate thin-set construction in note 06 concerns finite shifts.
 
 ## Partial results
 
