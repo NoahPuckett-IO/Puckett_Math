@@ -1,6 +1,6 @@
 # OEIS A401496: labeled Riordan graphs whose complement is also Riordan
 
-**Status:** all five conjectures in the entry are proved by hand, 14 December 2026. Brute force for n ≤ 9 is only a sanity check (`riordan.py`).
+**Status:** all five conjectures in the entry are proved by hand, 14 December 2026. **Not a first proof:** they were already proved, with a Lean formalization, in the-omega-institute/trureturing PR #29031 (merged 17 Nov 2026), which I found afterwards. Brute force for n ≤ 9 is only a sanity check (`riordan.py`).
 
 ## Setup
 
