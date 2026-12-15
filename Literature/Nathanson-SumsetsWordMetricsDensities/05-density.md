@@ -1,17 +1,35 @@
-# Positive density with a prescribed terminal sphere
+# Large generating sets with a prescribed last sphere (partial)
 
-**Partial.** [Nathanson, Problem 17](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2011-139.pdf#page=13) asks for the greatest density, and in particular for the largest growth exponent. The exponent is 1, attained. The density optimum for general radius remains open in this draft.
+*Noah Puckett · December 2026 · on Problem 17 of M. B. Nathanson, “Problems in additive number theory, IV” (Integers 11A, 2011)*
 
-Write $T=\pm W$ for the requested finite symmetric nonzero sphere and $h=r-1$. We want exactly $\mathbb Z\setminus T$ in the ball of radius $h$. For $h=1$ take all positive integers except $W$. Otherwise choose $h$ distinct primes larger than $\max W$, with product $M$. Include every positive multiple of $M$. All further letters will be supported on at most one coordinate modulo these primes. A forbidden word of length at most $h$ must cover every coordinate. Thus it must use exactly $h$ letters, none divisible by $M$.
+**In one sentence.** If you want the word metric of $\mathbb Z$ to end on a prescribed finite sphere, the generating set can still have positive density, so no growth is lost. For $r=3$ we also find the exact best density.
 
-At step $j$ take the next positive $x\notin W$. Split its residue vector into its $h$ individual axes. For the first $h-1$ choose integer representatives $c_i$ by CRT and put
-$$b_i=c_i+MN^i,\qquad b_h=x-\sum_{i<h} b_i.$$
-Adjoin their absolute values. A short signed word using only these and finitely many previous exceptional generators has value
-$$v+u_h x+\sum_{i<h}(u_i-u_h)b_i,$$
-where $v$ is the old part and $u_i$ are net multiplicities for the signed $b_i$. Unequal coefficients give a nonconstant polynomial and therefore exclude only finitely many $N$ per target. Equal coefficients are all zero or all the same unit sign. The first possibility leaves an old word and the second gives $\pm x$ with no budget left. There are finitely many patterns to test by the coordinate observation. Choose $N$ so large that all new magnitudes exceed $2^j$ and no forbidden word occurs.
+## The question
 
-All allowed integers are covered, and every forbidden one has length exactly $h+1$ by subtracting a sufficiently large multiple of $M$. The counting function is $t/M+O_h(\log(2+t))$. In particular no exponent loss is necessary.
+Fix a radius $r\ge2$ and a finite symmetric set $T=\pm W$ of nonzero integers. We want a generating set $A$ of positive integers whose word metric has
+$$B_{r-1}=\mathbb Z\setminus T\quad\text{and}\quad B_r=\mathbb Z .$$
+In other words, $T$ is exactly the set of points at distance $r$. Problem 17 asks how dense $A$ can be, and in particular for the best growth exponent.
 
-**Sharp density for $h=2$.** Let $L=\max W$. Use the directed graph on binary words of length $L$ having no ones at a distance in $W$. Shift and append a bit when the entire length $L+1$ word obeys the restriction. Give the edge weight equal to the appended bit. The maximum cycle mean bounds upper density by removing cycles from a finite walk. A maximizing cycle gives a periodic set attaining that density for the difference restriction.
+## Result 1: the exponent is 1
 
-Discard its terms up to $L$. For each positive $x\notin W$ at stage $j$, reserve a pair $y,y+x$ above $2^j+L$ and more than $L$ past all earlier pairs. From the periodic set delete all integers at any forbidden distance from any pair member, then insert all the pairs. No pair member conflicts with another, all sums exceed $L$, and each needed difference occurs. The changes up to $t$ cost only $O_W(\log(2+t))$. This attains the upper bound, including for natural density. For larger $h$ a single new letter could conflict with infinitely many old pairs, so this deletion argument does not establish optimality.
+**Theorem.** Such an $A$ always exists with $|A\cap[1,t]|=t/M+O(\log t)$ for some integer $M$. In particular it has positive density.
+
+*The idea.* Put $h=r-1$. For $h=1$ take every positive integer outside $W$. For $h\ge2$, choose $h$ primes larger than $\max W$, let $M$ be their product, and put **every multiple of $M$** into $A$; this is the dense part. Every other generator is chosen to be nonzero modulo **at most one** of the primes. A word that reaches a target outside $M\mathbb Z$ must then fix all $h$ coordinates mod the primes, so it needs $h$ separate letters.
+
+*The sparse part.* For each allowed $x\notin W$ in turn, split $x$ by the Chinese remainder theorem into $h$ pieces, each living on a single prime. Make them enormous using a parameter $N$:
+$$b_i=c_i+MN^i\ (i<h),\qquad b_h=x-\sum_{i<h}b_i .$$
+These $h$ letters reach $x$. Any short word using them gives a value of the form “old stuff $+\ u_hx+\sum_{i<h}(u_i-u_h)b_i$”, which is a polynomial in $N$. If it is nonconstant, it hits a forbidden point for only finitely many $N$. If it is constant, it is either an old word or exactly $\pm x$ using the whole budget. So for $N$ large enough no forbidden point $t\in T$ gets reached early. Finally, everything in $T$ is reached at distance $h+1$, by subtracting a large multiple of $M$.
+
+## Result 2: the sharp density for $r=3$
+
+Let $L=\max W$. Now $h=2$. Once the elements up to $L$ are discarded, every sum $a+b$ already exceeds $L$, so the condition becomes: no element of $A$ and no difference of two elements lies in $W$, while one or two letters reach everything else.
+
+**Upper bound.** A set whose differences avoid $W$ is a walk in a finite graph. Its vertices are binary windows of length $L$, and an edge appends one bit when no two 1s in the window sit at a distance in $W$. Density is the average number of 1s along the walk, so it is at most the **maximum cycle mean** $\mu_W$ of this graph.
+
+**Matching construction.** Take the periodic set coming from a best cycle. For each needed $x\notin W$, reserve a pair $y,\ y+x$ far out, more than $L$ beyond all earlier pairs. Delete from the periodic set the few points at a forbidden distance from a pair, then add the pairs. The changes up to $t$ cost $O(\log t)$, so the density is still $\mu_W$, which is optimal.
+
+## What remains open
+
+For $r\ge4$ the best density is not determined here. The pair-insertion trick fails because a single new letter could conflict with infinitely many old ones.
+
+*Found with substantial help from an AI system (Claude). Not independently refereed. Corrections are welcome.*

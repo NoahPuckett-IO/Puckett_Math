@@ -1,33 +1,75 @@
-# Thin sets whose iterated sums have prescribed density
+# Thin sets whose sumsets have any density you like
 
-The existence question in [Faisant, Grekos, Pandey and Somu, §5, Q1](https://arxiv.org/pdf/1809.07584#page=10) asks for optimal growth order. Here a single construction also works simultaneously for **every** nonempty finite set of shifts. The particular extraction question about Cassels' basis is separate.
+*Noah Puckett · December 2026 · an answer to Question 1 of §5 in Faisant, Grekos, Pandey and Somu, “Additive complements and sumsets with prescribed density” (arXiv:1809.07584)*
 
-**Theorem.** Given $k\ge2$ and $0<\alpha\le1$, there is a set $A$ of nonnegative integers with $|A\cap[0,x)|=\Theta_k(x^{1/k})$ such that
-$$d(kA+B)=\alpha$$
-for every finite nonempty $B\subseteq\mathbb N_0$. Here $kA$ allows repetition and $d$ is natural density. In fact $kA$ differs from each of its fixed translates by a set of density zero.
+**In one sentence.** For every $k\ge 2$ and every $0<\alpha\le 1$ there is a set $A$ that is as thin as a $k$-fold basis can be, about $x^{1/k}$ elements below $x$, and yet $kA+B$ has density exactly $\alpha$ for *every* finite nonempty set $B$.
 
-### Filtering one digit class
+## The question
 
-Use the classical Raikov–Stöhr binary splitting construction. Let $D_i$ consist of numbers with ones allowed only at bit positions congruent to $i$ modulo $k$, starting at bit zero. Write $\pi(n)$ for the integer whose bit $j$ is bit $kj$ of $n$. In each integer interval $[t^2,(t+1)^2)$ retain its first $\lfloor\alpha(2t+1)\rfloor$ integers to form $E$. Set
-$$A=\{a\in D_0:\pi(a)\in E\}\ \cup\ \bigcup_{i=1}^{k-1}D_i.$$
-Each $D_i$ has $2^m$ elements below $2^{km}$, giving both growth bounds by interpolation using the full class $D_1$.
+Write $kA=\{a_1+\dots+a_k : a_i\in A\}$, with repeats allowed, and let $d$ denote natural density. Since $kA$ has at most $|A\cap[0,x)|^k$ elements below $x$, a set $A$ with $d(kA)>0$ must contain at least about $x^{1/k}$ elements below $x$. The question asks whether this growth rate can be attained while $kA+B$ has a prescribed density $\alpha$.
 
-The sums using each class once form precisely $S=\{n:\pi(n)\in E\}$, since the digits have disjoint supports. This statement uses the designated pieces in the displayed union, including their respective conventions about zero.
+## The answer
 
-### The density calculation
+**Theorem.** Fix $k\ge2$ and $0<\alpha\le1$. There is a set $A\subseteq\{0,1,2,\dots\}$ with
+$$|A\cap[0,x)| \asymp x^{1/k}$$
+such that $d(kA+B)=\alpha$ for every finite nonempty $B\subseteq\{0,1,2,\dots\}$.
 
-On any aligned binary block $[u2^\ell,(u+1)2^\ell)$, $\pi$ runs uniformly over an aligned interval of $2^{\lceil\ell/k\rceil}$ integers. The remaining bits each have two free choices. If $2^{k(m-1)}\le x<2^{km}$, every projected value below $x$ lies in $[0,2^m)$. On any subinterval there, the discrepancy of $E$ from proportion $\alpha$ is $O(2^{m/2})$ by counting the rounding errors and the two incomplete square intervals.
+One set $A$ works for all $B$ simultaneously. The reason is that $kA$ is, up to a set of density zero, unchanged by any fixed shift.
 
-For integer $x$, decompose $[0,x)$ by its binary expansion into aligned blocks with at most one of each length. The blocks with $\ell<3km/4$ have total length $O(2^{3km/4})=o(x)$. On each remaining block the relative error is $O(2^{-m/4})$. This proves $d(S)=\alpha$ for arbitrary cutoffs.
+## The idea
 
-Furthermore the set of indices where the indicator of $E$ changes has only $O(2^{m/2})$ elements below $2^m$. The same block estimate shows that the preimage under $\pi$ of any fixed-width neighborhood of these indices has density zero. For a fixed nonnegative shift $b$, choose $2^r>b$. Outside the last $b$ residues modulo $2^r$, adding $b$ changes only the lowest $r$ bits and changes $\pi$ by at most $2^{\lceil r/k\rceil}$. Thus the upper density of disagreements between $S$ and its shift is at most $b/2^r$. Let $r$ tend to infinity.
+Start from the classical thin basis of order $k$ (Raikov and Stöhr): split the binary digits of every integer into $k$ interleaved groups. Every integer is then *uniquely* a sum of one number from each group, and each group is thin.
 
-### Why carries from the other sums cannot spoil the limit
+To get density $\alpha$ rather than $1$, we throw away part of one group. The part we keep is chosen so that the resulting sumset is a union of long runs of consecutive integers. A union of long runs barely changes under a small shift, so adding a finite $B$ does not change its density.
 
-For a choice of $k$ classes with multiplicities $c_0,\ldots,c_{k-1}$, the sums below $2^{km}$ have at most
-$$\left(\prod_i(c_i+1)\right)^m$$
-possibilities. Indeed each summand must lie below the cutoff, and at a position of class $i$ the raw number of ones is between zero and $c_i$. Performing carries is deterministic, so counting the raw arrays gives an upper bound. By strict arithmetic-geometric mean the product is less than $2^k$ unless every $c_i=1$. There are only finitely many profiles, so their exceptional union has density zero, again by interpolation. In particular a possible extra zero from an unrestricted class causes no difficulty.
+## The construction
 
-Thus $kA$ agrees with $S$ up to density zero, as do all its fixed translates. Taking any nonempty finite union proves the theorem. The growth order cannot be improved since $|kA\cap[0,x)|\le |A\cap[0,x)|^k$. For density zero a singleton suffices.
+**Step 1: the $k$ digit classes.** For $i=0,1,\dots,k-1$, let $D_i$ be the set of integers whose binary 1s sit only at positions $\equiv i \pmod k$ (positions are counted from $0$ at the right). For example, with $k=2$, $D_0$ uses bits $0,2,4,\dots$ and $D_1$ uses bits $1,3,5,\dots$.
 
-**Scope and prior work.** [Grekos, Pandey and Somu, Theorem 1](https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol19/no1/07_10-2478-udt-2024-0007.pdf) prescribe two limiting densities for shifts of a fixed diameter. Here the equal-density case is achieved with thin growth and no restriction on the finite diameter. This argument makes no assertion about thinning the particular Cassels sequence.
+Every $n\ge0$ splits uniquely as $n=d_0+d_1+\dots+d_{k-1}$ with $d_i\in D_i$: just sort its 1-bits by position mod $k$. Also $D_i$ has exactly $2^m$ elements below $2^{km}$, so each class has about $x^{1/k}$ elements below $x$.
+
+**Step 2: the projection.** For an integer $n$, let $\pi(n)$ be the integer formed by bits $0,k,2k,\dots$ of $n$, read as an ordinary binary number. So $\pi(n)$ records the $D_0$-part of $n$.
+
+**Step 3: a density-$\alpha$ set with few “switches.”** Cut the nonnegative integers into the blocks $[t^2,(t+1)^2)$. From each block keep the first $\lfloor \alpha(2t+1)\rfloor$ integers, and call the kept set $E$. Then $E$ has density $\alpha$. More importantly, $E$ switches between “in” and “out” only about $2\sqrt{y}$ times below $y$, so it consists of long runs.
+
+**Step 4: the set $A$.** Keep only the part of $D_0$ whose projection lands in $E$, and keep the other classes whole:
+$$A=\{a\in D_0:\ \pi(a)\in E\}\ \cup\ D_1\cup\dots\cup D_{k-1}.$$
+Since $A\supseteq D_1$ and $A\subseteq D_0\cup\dots\cup D_{k-1}$, we get $|A\cap[0,x)|\asymp x^{1/k}$.
+
+## Why it works
+
+### 1. The main part of $kA$ is $S=\{n : \pi(n)\in E\}$
+
+If we take exactly one summand from each class, the 1-bits of the summands never overlap, so there are no carries. The sum is then any integer whose $D_0$-part lies in $E$. That is precisely $S$.
+
+### 2. $S$ has density $\alpha$
+
+Look at an aligned binary block $[u2^\ell,(u+1)2^\ell)$. Inside it, the high bits are fixed and the low $\ell$ bits run over every pattern. So $\pi$ sweeps a block of consecutive values evenly, each value hit equally often. Since $E$ has density $\alpha$ on long intervals, a fraction close to $\alpha$ of any long aligned block lies in $S$.
+
+Now cut $[0,x)$ into aligned blocks using the binary expansion of $x$: at most one block of each length. The short blocks are negligible in total, and each long block is close to proportion $\alpha$. Hence $d(S)=\alpha$.
+
+### 3. $S$ is almost shift-invariant
+
+Fix a shift $b\ge0$ and pick $r$ with $2^r>b$. For most $n$, adding $b$ only changes the lowest $r$ bits, so $\pi(n)$ moves by at most $2^{\lceil r/k\rceil}$. Because $E$ consists of long runs, moving $\pi(n)$ a bounded amount almost never moves it across a switch. The remaining $n$, those near the top of their residue class mod $2^r$, make up a fraction at most $b/2^r$.
+
+So $S$ and $S+b$ differ in density at most $b/2^r$, and letting $r\to\infty$ shows they differ by a density-zero set.
+
+### 4. The other sums are negligible
+
+A sum in $kA$ might use some class twice and skip another. Say it uses class $i$ exactly $c_i$ times, with $c_0+\dots+c_{k-1}=k$. Before carrying, each bit position of class $i$ holds a count between $0$ and $c_i$. So below $2^{km}$ there are at most
+$$\Big(\prod_{i}(c_i+1)\Big)^m$$
+such sums. By the arithmetic–geometric mean inequality, $\prod(c_i+1)<2^k$ unless every $c_i=1$. So these sums form a set of density zero, and there are only finitely many profiles $(c_0,\dots,c_{k-1})$.
+
+### 5. Putting it together
+
+By steps 1 and 4, $kA$ equals $S$ up to density zero. By step 3, $kA+b$ also equals $S$ up to density zero for each fixed $b$. A finite union of such sets still equals $S$ up to density zero, so
+$$d(kA+B)=d(S)=\alpha .$$
+The growth of $A$ cannot be improved, since $|kA\cap[0,x)|\le|A\cap[0,x)|^k$. For $\alpha=0$ a single point suffices. $\blacksquare$
+
+## What this does not do
+
+Your paper also asks whether such an $A$ can be extracted from Cassels’ basis specifically. This note does not address that.
+
+**Related work.** Grekos, Pandey and Somu (Theorem 1, *Unif. Distrib. Theory* 19, 2024) prescribe two limiting densities for shifts of bounded diameter. The result here gives the equal-density case with optimal thinness and no restriction on $B$.
+
+*This argument was found with substantial help from an AI system (Claude). It has not been independently refereed, and corrections are very welcome.*

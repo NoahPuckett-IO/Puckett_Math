@@ -1,164 +1,105 @@
-# Bala's totient-period and Gauss-congruence conjectures for six trigonometric sequences
+# Periodic patterns in tangent, secant and Glaisher numbers
 
-**Sequences.**
+*Noah Puckett · December 2026 · on conjectures of Peter Bala recorded in OEIS A000182, A000464, A002439, A002114 and A000436*
 
-| Entry | e.g.f. (odd or even powers only) | Conjectures settled here |
+**In one sentence.** Reduce the tangent numbers, or one of five related trigonometric sequences, modulo any $k$. The result is eventually periodic with period dividing $\varphi(k)$, and the sequence satisfies the Gauss congruences, exactly as Bala conjectured, with one exception: for A000464 the period does *not* always start at $n=1$, and $k=81$ is a counterexample.
+
+## The conjectures
+
+Let $p$ be a prime and $\varphi$ Euler's function. A sequence $a(1),a(2),\dots$ satisfies the **Gauss congruences** if
+$$a(np^r)\equiv a(np^{r-1}) \pmod{p^r}\qquad\text{for all } p,\ n,\ r\ge1 .$$
+By Dold's criterion this is equivalent to $\exp\big(\sum_n a(n)x^n/n\big)$ having integer coefficients. The *shifted* congruences ask the same of $a_i(n)=a(n+i)$.
+
+| Sequence | Generating function | Result |
 |---|---|---|
-| [A000182](https://oeis.org/A000182) tangent numbers | tan x | Bala's 1), 2), 3): all three proved, with exactly the stated exceptions |
-| [A002105](https://oeis.org/A002105) reduced tangent numbers | A000182(n)/2^(n−1) | eventual period dividing φ(k): proved |
-| [A000464](https://oeis.org/A000464) | sin x / cos 2x | 2) proved for every shift i ≥ 0. 1) is **false as stated** (fails for k = 81). Corrected form proved |
-| [A002439](https://oeis.org/A002439) Glaisher's T | sin 2x / (2 cos 3x) | 1) and 2) proved |
-| [A002114](https://oeis.org/A002114) Glaisher's H′ | 1/(2(2 cos x − 1)) | eventual period dividing φ(k): proved, with the Gauss congruences |
-| [A000436](https://oeis.org/A000436) c(3,n) | cos x / cos 3x | eventual period dividing φ(k) proved. Bala's 2015 observation that exp(Σ a(n)xⁿ/n) has integer coefficients also proved |
+| A000182, tangent numbers | $\tan x$ | All three of Bala's conjectures, with exactly his stated exceptions |
+| A002105 | $T(n)/2^{n-1}$ | Period dividing $\varphi(k)$ |
+| A000464 | $\sin x/\cos 2x$ | Shifted Gauss congruences proved. *Pure* periodicity is **false** ($k=81$) and holds when no odd $p^4$ divides $k$ |
+| A002439, Glaisher's $T$ | $\sin 2x/(2\cos 3x)$ | Both conjectures |
+| A002114, Glaisher's $H'$ | $1/(2(2\cos x-1))$ | Period dividing $\varphi(k)$, Gauss congruences |
+| A000436 | $\cos x/\cos 3x$ | Period dividing $\varphi(k)$, Gauss congruences, integrality |
 
-Throughout, p is a prime, q = p^e, φ is Euler's function, and v₂ is the 2-adic valuation. A sequence (a(n)) satisfies the *Gauss congruences* if a(np^r) ≡ a(np^{r−1}) (mod p^r) for all p and all n, r ≥ 1. The *shifted* Gauss congruences for a are the Gauss congruences for a_i(n) = a(n+i). By a classical criterion (Dold; see e.g. Beukers–Houben–Straub, arXiv:1710.00423, §1), the Gauss congruences for (a(n))_{n≥1} are equivalent to exp(Σ_{n≥1} a(n)xⁿ/n) ∈ ℤ[[x]]. So every Gauss statement below also gives the integrality statements Bala attaches to these conjectures.
+## The idea
 
-## 0. Tools
+Each generating function, after $x\mapsto ix$, is a rational function of $e^x$ with denominators like $e^{4x}+1$. Expand it in powers of $y=e^{cx}-1$. Here is the key fact. **The $k$-th power $y^k$ has every Taylor coefficient divisible by $k!$**, because those coefficients count ordered set partitions. So modulo a prime power $q$, only finitely many powers of $y$ matter, and the $N$-th coefficient becomes a finite sum $\sum_s w_s\,s^N$. Powers $s^N$ modulo $q$ are periodic with period dividing $\varphi(q)$, which gives everything at odd primes. The prime $2$ needs its own argument, because the expansions have denominators that are powers of $2$.
 
-**Hurwitz series.** Let R be ℤ or ℤ_(p), the rationals with denominator prime to p. Let H_R be the set of series Σ c_N x^N/N! with every c_N ∈ R. H_R is a ring, since the product has coefficients Σ C(N,j) c_j d_{N−j}. It contains e^{sx} for every s ∈ ℤ.
+## Tools
 
-**Lemma 1 (divided powers).** If h ∈ H_R and h(0) = 0, then h^k ∈ k!·H_R.
+**Hurwitz series.** Let $\mathcal H$ be the ring of series $\sum c_N x^N/N!$ with integer coefficients $c_N$ (or $p$-integral ones). It contains every $e^{sx}$ with $s\in\mathbb Z$.
 
-*Proof.* The coefficient of x^N/N! in h^k equals Σ over ordered k-tuples (B₁,…,B_k) of nonempty disjoint blocks with union {1,…,N} of Π h_{|B_i|}. Here h_m is the coefficient of x^m/m!. Permuting the blocks, this is k! times the sum over unordered set partitions into k blocks. ∎
+**Lemma 1 (divided powers).** If $h\in\mathcal H$ and $h(0)=0$, then $h^k\in k!\cdot\mathcal H$.
 
-In particular (e^{cx} − 1)^k ∈ k!·H_ℤ for every c ∈ ℤ, and (cosh x − 1)^k ∈ k!·H_ℤ.
+*Proof.* The coefficient of $x^N/N!$ in $h^k$ is a sum over ordered $k$-tuples of disjoint nonempty blocks covering $\{1,\dots,N\}$. Forgetting the order divides by exactly $k!$. $\square$
 
-**Lemma 2 (odd prime powers).** Let p be odd and q = p^e. If p ∤ s, then n ↦ s^{2n} (mod q) is purely periodic with period dividing φ(q)/2, because (ℤ/q)^× is cyclic of even order. If p | s, then s^M ≡ 0 (mod q) for M ≥ e. Also s^{m} ≡ s^{m'} (mod p^r) whenever m ≡ m' (mod φ(p^r)) and either p ∤ s, or p | s and m, m' ≥ r.
+**Lemma 2 (binomials mod $2^t$).** If $s\ge t+\lfloor\log_2 j\rfloor$, then $\binom{N+2^s}{j}\equiv\binom{N}{j}\pmod{2^t}$.
 
-**Lemma 3 (binomials mod 2^t).** For j ≥ 1, N ≥ 0 and s ≥ t + ⌊log₂ j⌋, we have C(N + u·2^s, j) ≡ C(N, j) (mod 2^t) for every u ≥ 0.
+*Proof.* By Vandermonde's identity. Each extra term contains $\binom{2^s}{i}$ with $1\le i\le j$, whose 2-adic valuation is $s-v_2(i)\ge t$. $\square$
 
-*Proof.* It suffices to take u = 1. By Vandermonde, C(N+2^s, j) = Σ_{i=0}^{j} C(2^s, i) C(N, j−i). For 1 ≤ i ≤ j, v₂C(2^s, i) = s − v₂(i) ≥ s − ⌊log₂ j⌋ ≥ t. ∎
+**Lemma 3 (2-adic size of tangent numbers).** With $\tan x=\sum T(n)x^{2n-1}/(2n-1)!$, we have $v_2T(n)=2n-2-v_2(n)$. This follows from $T(n)=2^{2n}(2^{2n}-1)|B_{2n}|/(2n)$ and von Staudt–Clausen.
 
-**Lemma 4 (2-adic size of tangent numbers).** Write T(n) = A000182(n), so tan x = Σ_{n≥1} T(n) x^{2n−1}/(2n−1)!. Then v₂ T(n) = 2n − 2 − v₂(n).
+**Proposition (odd primes).** Let $p$ be odd and $q=p^e$. Suppose $c(N)=N![x^N]\,P(x)\sum_k\alpha_k(e^{cx}-1)^k$, where $P$ is an integer combination of exponentials and $\alpha_k\in\mathbb Z[\tfrac12]$. Then there are integers $s$ and $p$-integral weights $w_s$ with
+$$c(N)\equiv\sum_s w_s\,s^N \pmod q\qquad\text{for all }N\ge0 .$$
 
-*Proof.* T(n) = 2^{2n}(2^{2n} − 1)|B_{2n}|/(2n), and v₂(B_{2n}) = −1 by von Staudt–Clausen. ∎
+*Proof.* Once $p^e\mid k!$, Lemma 1 makes the $k$-th term vanish mod $q$. What remains is a finite combination of exponentials. $\square$
 
-**Lemma 5 (CRT).** If a(n) mod p^e is eventually periodic with period dividing φ(p^e) for every prime power p^e ∥ k, then a(n) mod k is eventually periodic with period dividing lcm_p φ(p^e), which divides φ(k). The same holds for pure periodicity from a fixed starting index.
+**Corollary.** If $a(n)=\pm$-alternating times $c(2n+\delta)$, then at every odd $p$:
 
-**Proposition R (odd-prime representation).** Let p be odd and q = p^e. Suppose
-c(N) = N!·[x^N] P(x)·Σ_{k≥0} α_k (e^{cx} − 1)^k,
-with P ∈ H_ℤ a ℤ-combination of exponentials e^{tx}, c ∈ ℤ, and α_k ∈ ℤ[1/2]. Then there are finitely many integers s and weights w_s ∈ ℤ_(p) such that
-c(N) ≡ Σ_s w_s s^N (mod q)  for **all** N ≥ 0.  (★)
+1. $a(n)\bmod q$ is periodic with period dividing $\varphi(q)$ from $n\ge\lceil(e-\delta)/2\rceil$. It is periodic from $n=0$ when no $s$ in the sum is divisible by $p$. (Terms with $p\mid s$ die once the exponent reaches $e$. The others are periodic because $(\mathbb Z/q)^\times$ is cyclic of even order.)
+2. Every shift $a_i$ satisfies the Gauss congruences at $p$, since the exponents $2(np^r+i)+\delta$ and $2(np^{r-1}+i)+\delta$ differ by a multiple of $\varphi(p^r)$.
 
-*Proof.* Choose K with p^e | K!. For k ≥ K, Lemma 1 gives P·α_k(e^{cx} − 1)^k ∈ p^e·H_{ℤ_(p)}, so those terms contribute 0 mod q to every coefficient. The remaining finite sum is a ℤ_(p)-combination of exponentials e^{sx}. ∎
+Periods at different primes combine by the Chinese remainder theorem, and $\operatorname{lcm}_p\varphi(p^{e_p})$ divides $\varphi(k)$.
 
-**Corollary R.** Suppose a(n) = ε^n·c(2n+δ) with ε = ±1, δ ∈ {0,1}, and c as in (★). Then:
+## 1. Tangent numbers (A000182)
 
-(a) a(n) mod q is periodic with period dividing φ(q) for n ≥ ⌈(e−δ)/2⌉. It is periodic from n = 0 if no s with p | s occurs in (★).
+Bala conjectured: (1) the period divides $\varphi(k)$; (2) the Gauss congruences hold except at $p=2$, $n=1$, $r\in\{1,2\}$; (3) every shift $a_i$ with $i\ge1$ satisfies them.
 
-(b) For every i ≥ 0, a_i satisfies the Gauss congruences at p.
+**Theorem 1.** All three are true.
 
-*Proof.* (a) For n ≥ ⌈(e−δ)/2⌉, the terms with p | s vanish, since 2n+δ ≥ e. Each remaining term is s^δ(s²)ⁿ, which is purely periodic with period dividing φ(q)/2. The factor εⁿ has period 2, and lcm(2, φ(q)/2) divides φ(q).
+*Odd $p$.* With $y=e^{2x}-1$, $\tanh x=-\sum_{k\ge1}(-1)^k2^{-k}y^k$, and $T(n)=\pm\,c(2n-1)$. The Proposition and Corollary apply.
 
-(b) Apply (★) with q = p^r. Put m = np^r + i and m' = np^{r−1} + i. Then m − m' = nφ(p^r) is even, so ε^m = ε^{m'}. The exponents 2m+δ and 2m'+δ differ by 2nφ(p^r), and 2m'+δ ≥ 2p^{r−1} ≥ r. So s^{2m+δ} ≡ s^{2m'+δ} by Lemma 2. ∎
+*$p=2$.* By Lemma 3, $T(n)$ is divisible by huge powers of 2:
 
-## 1. Tangent numbers A000182 (and A002105)
+- *Periodicity:* $T(n)\equiv0 \pmod{2^e}$ for large $n$.
+- *Gauss:* both $T(2^rn+i)$ and $T(2^{r-1}n+i)$ have $v_2\ge r$ in every case except $i=0$, $n=1$, $r\le2$. There the congruence really fails: $T(2)-T(1)=1$ and $T(4)-T(2)=270\equiv2\pmod 4$. These are exactly Bala's exceptions. $\square$
 
-Bala's conjectures, as recorded in A000182, are:
-1) a(n) mod k is eventually periodic with period dividing φ(k).
-2) The Gauss congruences hold except when p = 2, n = 1 and k ∈ {1, 2}.
-3) For every i ≥ 1, a_i(n) = a(n+i) satisfies all the Gauss congruences.
+**A002105** $=T(n)/2^{n-1}$. At odd $q$, the factor $2^{-(n-1)}$ is periodic with period dividing $\varphi(q)$. At $2^e$ the 2-adic valuation $n-1-v_2(n)$ tends to infinity.
 
-**Theorem 1.** All three hold.
-
-*Proof.* Let c(N) = N![x^N] tanh x, so T(n) = (−1)^{n−1} c(2n−1). Put y = e^{2x} − 1. Then tanh x = 1 − 2/(2+y) = −Σ_{k≥1} (−1)^k 2^{−k} y^k, which is of the form in Proposition R. So for odd p, Corollary R with ε = −1, δ = −1 gives the following.
-- 1) at odd prime powers: periodic for n ≥ ⌈(e+1)/2⌉. The shift δ = −1 changes nothing in the argument, since 2n−1 ≥ e still kills the p | s terms.
-- 2) and 3) at odd p: note 2m'−1 ≥ 2p^{r−1} − 1 ≥ r for p ≥ 3.
-
-*p = 2.* By Lemma 4, v₂T(m) = 2m − 2 − v₂(m) ≥ 2m − 2 − log₂ m. This lower bound is increasing for m ≥ 1.
-- *1) at 2^e:* T(n) ≡ 0 (mod 2^e) for all large n, so the period is 1.
-- *2) and 3):* we need T(2^r n + i) ≡ T(2^{r−1}n + i) (mod 2^r). It suffices that both terms have v₂ ≥ r. The larger index has the larger lower bound, so look at m' = 2^{r−1}n + i.
-  - If i ≥ 1, then m' ≥ 2^{r−1} + 1 and v₂ ≥ 2^r − log₂(2^{r−1}+1) ≥ 2^r − r ≥ r.
-  - If i = 0 and n ≥ 2, then v₂T(m') = 2^r n − r − 1 − v₂(n) ≥ 2^{r+1} − r − 2 ≥ r.
-  - If i = 0 and n = 1, then v₂T(2^{r−1}) = 2^r − r − 1 ≥ r exactly when r ≥ 3.
-  - In the cases r = 1, 2, n = 1, the congruence fails: T(2) − T(1) = 1 and T(4) − T(2) = 270 ≡ 2 (mod 4).
-
-Lemma 5 assembles 1). ∎
-
-**Corollary 1 (A002105).** A002105(n) = T(n)/2^{n−1} mod k is eventually periodic with period dividing φ(k).
-- At odd q, 2^{−(n−1)} is purely periodic with period dividing ord_q(2), which divides φ(q).
-- At 2^e, v₂ = n − 1 − v₂(n) → ∞.
-
-## 2. A000464 = sin x / cos 2x
-
-Bala's conjectures:
-1) (a(n))_{n≥1} mod k is **purely** periodic with period dividing φ(k).
-2) For each i ≥ 0, a_i(n) = a(n+i) satisfies the Gauss congruences.
+## 2. A000464 $=\sin x/\cos 2x$, and a counterexample
 
 **Theorem 2.**
-(a) Conjecture 2) holds.
-(b) For every k, a(n) mod k is periodic with period dividing φ(k) from n ≥ max_p ⌈(e_p − 1)/2⌉, where p^{e_p} ∥ k ranges over the odd primes. Modulo 2^e it is purely periodic from n = 0.
-(c) Hence 1) holds whenever no odd p has p⁴ | k.
-(d) Conjecture 1) is false for k = 81: a(1) = 11 ≢ 65 ≡ a(1 + 54j) (mod 81) for every j ≥ 1, and φ(81) = 54. Pure periodicity from n = 1 also fails for k = 625. Modulo 3^e, 5^e and 7^e the computed pre-period is exactly ⌊e/2⌋.
+- (a) Every shift $a_i$ with $i\ge0$ satisfies the Gauss congruences.
+- (b) $a(n)\bmod k$ has period dividing $\varphi(k)$ from $n\ge\max_p\lceil(e_p-1)/2\rceil$, the maximum over odd $p^{e_p}\,\|\,k$. Modulo powers of 2 it is periodic from $n=0$.
+- (c) So pure periodicity from $n=1$ holds whenever no odd $p^4$ divides $k$.
+- (d) **It fails for $k=81$.** Here $\varphi(81)=54$ and $a(1)=11$, but $a(1+54j)\equiv65\pmod{81}$ for every $j\ge1$. It also fails for $k=625$.
 
-*Proof.* Put x → ix. Then (−1)ⁿ a(n) = N![x^N] F with N = 2n+1, where F = sinh x / cosh 2x = e^x(e^{2x} − 1)/(e^{4x} + 1). With y = e^{4x} − 1, 1/(e^{4x}+1) = Σ_k (−1)^k 2^{−k−1} y^k. So Proposition R applies with ε = −1, δ = 1, giving (a), (b) and (c) at odd p. The bound ⌈(e−1)/2⌉ ≤ 1 when e ≤ 3.
+*Odd $p$.* $\sinh x/\cosh 2x=e^x(e^{2x}-1)/(e^{4x}+1)$, and $1/(e^{4x}+1)=\sum_k(-1)^k2^{-k-1}(e^{4x}-1)^k$, so the Proposition applies with $\delta=1$.
 
-*p = 2.* Since sec 2x = Σ E_{2m}(2x)^{2m}/(2m)!, where E_{2m} = A000364(m), multiplying by sin x gives
-a(n) = Σ_{m=0}^{n} (−1)^{n−m} C(2n+1, 2m) 4^m E_{2m}.
+*$p=2$.* Expanding $\sec 2x$ with the Euler numbers $E_{2m}$ gives
+$$a(n)=\sum_{m=0}^{n}(-1)^{n-m}\binom{2n+1}{2m}4^mE_{2m}.$$
+Modulo $2^e$ only $m<e/2$ survive, and Lemma 2 shows each surviving binomial is unchanged when $n\mapsto n+2^{e-1}$. The same comparison, with $2^rn+i$ against $2^{r-1}n+i$, gives the Gauss congruences. Part (d) is a direct computation. $\square$
 
-*Periodicity mod 2^e.* Only m < e/2 matter mod 2^e. For 1 ≤ m < e/2, the term needs C(2n+1, 2m) mod 2^{e−2m}. By Lemma 3, replacing n by n + 2^{e−1} (so N → N + 2^e) changes nothing, because e ≥ (e − 2m) + ⌊log₂ 2m⌋. The m = 0 term is (−1)ⁿ, with period 2. So the period divides 2^{e−1} = φ(2^e), and periodicity holds from n = 0. For e = 1 every a(n) is odd.
+## 3. Glaisher's $T$ numbers (A002439)
 
-*Gauss at 2.* Compare m = 2^r n + i with m' = 2^{r−1}n + i, reducing mod 2^r with terms m₀ < r/2 ≤ m'.
-- The top arguments 2m+1 and 2m'+1 differ by 2^r n. For m₀ ≥ 1, s = r − 2m₀ + ⌊log₂ 2m₀⌋ ≤ r, so Lemma 3 applies to C(·, 2m₀).
-- The signs agree for r ≥ 2. For r = 1 the sign is irrelevant mod 2.
+**Theorem 3.** Bala's two conjectures hold. Moreover $a(n)$ is purely periodic modulo every $2^e$ and $3^e$.
 
-(d) is a finite computation (`pure464.py`). ∎
+*Odd $p$.* $\sinh2x/(2\cosh3x)=(e^{5x}-e^x)/(2(e^{6x}+1))$. Every exponent $s$ in the Proposition is $\equiv\pm1\pmod 6$, so $3\nmid s$ and periodicity mod $3^e$ starts at once.
 
-## 3. Glaisher's T numbers A002439 = sin 2x / (2 cos 3x)
+*$p=2$.* Write $2/(e^{6x}+1)=1-\tanh3x$. Then the generating function is $h\,(1-\tanh3x)$ with $h=(e^{5x}-e^x)/4\in\mathcal H$. Expanding $\tanh 3x$ with tangent numbers, only finitely many terms survive mod $2^e$ (Lemma 3). The surviving binomials are periodic by Lemma 2, and $5^M$ is periodic mod $2^{e+2}$. Both conjectures follow at 2. $\square$
 
-Bala's conjectures:
-1) Eventual period dividing φ(k).
-2) For each i ≥ 0, a_i satisfies the Gauss congruences.
+## 4. Glaisher's $H'$ numbers (A002114) and A000436
 
-**Theorem 3.** Both hold. Moreover a(n) mod 2^e and mod 3^e is purely periodic from n = 0.
+**Theorem 4.** Both sequences have period dividing $\varphi(k)$ and satisfy the Gauss congruences. Also $\exp\big(\sum A000436(n)x^n/n\big)\in\mathbb Z[[x]]$.
 
-*Proof.* After x → ix, (−1)ⁿ a(n) = N![x^N] G with N = 2n+1, where
-G = sinh 2x / (2 cosh 3x) = (e^{5x} − e^{x}) / (2(e^{6x} + 1)).
+*A002114.* With $u=2(\cosh x-1)=(e^{x/2}-e^{-x/2})^2$ we get Bala's formula
+$$(-1)^na(n)=\tfrac12\sum_k(-1)^k\,(2n)![x^{2n}]\,u^k ,$$
+and Lemma 1 gives $(2n)![x^{2n}]u^k\in2^k\,k!\,\mathbb Z$. At odd $p$ the Corollary applies. At $p=2$, multiply by 2: terms with $k>e$ vanish mod $2^{e+1}$, and the rest are integer combinations of $s^{2n}$. These are periodic for odd $s$ and eventually $0$ for even $s$.
 
-*Odd p.* With y = e^{6x} − 1, 1/(2(e^{6x}+1)) = Σ_k (−1)^k 2^{−k−2} y^k. Proposition R applies, and every exponent in (★) has s ≡ ±1 (mod 6). So p = 3 never divides s, and periodicity mod 3^e starts at n = 0. Corollary R gives the rest.
+*A000436.* Since $\cos3x=\cos x\,(2\cos2x-1)$, we have $\cos x/\cos3x=1/(2\cos2x-1)$, so $A000436(n)=2^{2n+1}A002114(n)$. The product of two Gauss sequences is Gauss, and $2\cdot4^n$ is Gauss at odd $p$. At $p=2$ the valuations are already at least $r$. Integrality follows from Dold's criterion. $\square$
 
-*p = 2.* 2/(e^{6x}+1) = 1 − tanh 3x, so G = h·(1 − tanh 3x) with h = (e^{5x} − e^x)/4 ∈ H_ℤ, since h_M = (5^M − 1)/4. Then
-c(N) = h_N − Σ_{l≥1} (−1)^{l−1} 3^{2l−1} T(l) C(N, 2l−1) h_{N−2l+1}.
+## Prior work and checks
 
-*Periodicity mod 2^e.* The terms with v_l := v₂T(l) = 2l − 2 − v₂(l) ≥ e vanish, which leaves finitely many l.
-- For each remaining l, Lemma 3 gives C(N, 2l−1) mod 2^{e−v_l} with period dividing 2^e in N, because ⌊log₂(2l−1)⌋ ≤ v_l for all l ≥ 1. The cases l = 1, 2 give equality; l ≥ 3 is clear.
-- 5^M mod 2^{e+2} has period 2^e in M, so h_M mod 2^e has period dividing 2^e. This holds for all M ∈ ℤ, since 5 is a 2-adic unit.
+- **Kallat** (arXiv:2609.07238) proves these statements for every e.g.f. $G(e^t-1)$ with $G\in\mathbb Z[[y]]$, and trureturing PR #6811 formalizes that theorem in Lean. The six functions here have coefficients in $\mathbb Z[\tfrac12]$, not $\mathbb Z$, which is why the prime 2 needs the separate argument above.
+- At odd primes not dividing the conductor, part of this is close to the classical Kummer congruences for Dirichlet $L$-values. The cases $p=2,3$, composite moduli, the shifted congruences, the exact exception set and the counterexample are not off-the-shelf.
+- **Numerical checks:** all six sequences computed exactly to $n\approx260$. Periods divide $\varphi(m)$ for all $m\le200$ that the search could reach. The Gauss congruences hold for $p\le13$ and shifts $0$–$5$, failing only at Bala's two stated exceptions.
 
-So c(2n+1) mod 2^e has period dividing 2^{e−1} in n, and so does (−1)ⁿ for e ≥ 2. This gives 1) at 2, purely from n = 0.
-
-*Gauss at 2.* For M = 2^r n + i and M' = 2^{r−1}n + i, the N's differ by 2^r n. The same three facts give equality term by term mod 2^r. The surviving l satisfy 2l − 1 ≤ 2M' + 1, so no term is present in one sum and missing in the other. The signs agree for r ≥ 2, and r = 1 is parity. ∎
-
-## 4. Glaisher's H′ numbers A002114, and A000436
-
-**Theorem 4.**
-(a) A002114(n) mod k is eventually periodic with period dividing φ(k), and A002114 satisfies the Gauss congruences.
-(b) A000436(n) mod k is eventually periodic with period dividing φ(k), A000436 satisfies the Gauss congruences, and exp(Σ_{n≥1} A000436(n)xⁿ/n) ∈ ℤ[[x]].
-
-*Proof.* (a) Write a = A002114, so Σ_{n≥0} a(n) x^{2n}/(2n)! = 1/(2(2cos x − 1)), with a(0) = 1/2. With x → ix and u = 2(cosh x − 1) = (e^{x/2} − e^{−x/2})²,
-(−1)ⁿ a(n) = ½ Σ_{k≥0} (−1)^k (2n)![x^{2n}] u^k = ½ Σ_k (−1)^k Σ_j (−1)^j C(2k, j)(k−j)^{2n}.
-This is Bala's formula. For n ≥ 1 the k = 0 term vanishes, and so do the terms with k > n. By Lemma 1, (2n)![x^{2n}] u^k = 2^k μ_k(n) with μ_k(n) ∈ k!·ℤ.
-- *Odd p.* The k-th term is ±2^{k−1}μ_k(n) ≡ 0 (mod p^e) once p^e | k!. The rest is a ℤ_(p)-combination of (−1)ⁿ s^{2n}, so Corollary R applies with δ = 0.
-- *p = 2.* Multiply by 2. Then 2(−1)ⁿ a(n) = Σ_k (−1)^k 2^k μ_k(n), and the terms with k ≥ e+1 vanish mod 2^{e+1}. The rest is an integer combination of s^{2n}.
-  - For odd s, (s²)ⁿ mod 2^{e+1} has period dividing 2^{e−1}. For even s, s^{2n} ≡ 0 once 2n ≥ e+1.
-  - Hence 2a(n) mod 2^{e+1}, and so a(n) mod 2^e, is eventually periodic with period dividing 2^{e−1}, for e ≥ 2. For e = 1, a(n) is always odd.
-- *Gauss at 2.* Use the same representation mod 2^{r+1} with m = 2^r n and m' = 2^{r−1}n. For odd s, s^{2^r n} ≡ 1 (mod 2^{r+2}). For even s, the exponent 2m' ≥ 2^r ≥ r+1 kills the term. The signs agree for r ≥ 2, and r = 1 is parity.
-
-(b) Since cos 3x = cos x·(2cos 2x − 1), we have cos x / cos 3x = 1/(2cos 2x − 1). So A000436(n) = 2^{2n+1}·A002114(n) for n ≥ 1, as also stated in A002114.
-- *Periodicity.* At 2^e the terms are eventually 0. At odd q, 2^{2n+1} is purely periodic with period dividing φ(q), so combine with (a) and Lemma 5.
-- *Gauss.* At odd p, the termwise product of two Gauss sequences is Gauss: xy − x'y' = x(y − y') + y'(x − x'). Here 2·4ⁿ is Gauss. At p = 2, v₂(A000436(m)) ≥ 2m+1 ≥ r for m ≥ 2^{r−1}.
-- *Integrality* follows by the Dold criterion. ∎
-
-## Prior work
-
-- **Classical background.** For p prime to the conductor, (a) at odd p is close to the Kummer congruences for generalized Euler/Bernoulli numbers, since all six sequences are values L(χ, −N) of Dirichlet L-functions. The proofs here are self-contained. They also cover what is not an off-the-shelf consequence: p = 2 and p = 3 (which divide the conductors), composite moduli, the shifted Gauss congruences, the exact A000182 exception set, and the failure of pure periodicity for A000464.
-- **A. Kallat, arXiv:2609.07238.** Proves the analogous statements for every e.g.f. G(eᵗ − 1) with G ∈ ℤ[[y]]. These six e.g.f.s are not of that form: the coefficients lie in ℤ[1/2] and need a separate 2-adic argument.
-- **the-omega-institute/trureturing PR #6811.** Proves the ℤ[[y]] period theorem in Lean.
-- **P. Danesh (Cambridge Open Engage, Aug 2026).** Treats integer-weight Stirling transforms.
-- **Searches.** No proof of any conjecture above was found in OEIS, on arXiv, or in trureturing issues and PRs (searched 14 Dec 2026). A126156, a related Bala conjecture, was refuted on trureturing at modulus 4.
-
-## Checks
-
-- `trig6.py`: computes all six sequences exactly to n ≈ 260.
-  - Eventual periods divide φ(m) for every m ≤ 200. Moduli whose φ(m) exceeds the search cap of 120 were not decided by this script; the proof covers them.
-  - Gauss congruences hold for p ≤ 13, p^r ≤ 200 and shifts 0–5. The only failures are A000182 at (p, n, r) = (2, 1, 1) and (2, 1, 2).
-- `pure464.py`: pre-periods of A000464 and A002439 modulo 3^e, 5^e, 7^e, and the 81 counterexample.
+*Found with substantial help from an AI system (Claude). Not independently refereed. Corrections are welcome.*

@@ -16,6 +16,8 @@ None of it has been peer reviewed. Where I could find an address, I sent each re
 
 Each result folder has a `README.md` with the statement, status and credit, a proof file (`THEOREM_*.md`, `PROOF.md`, or a paper in `papers/`), and the scripts that check it.
 
+**Reading.** Every write-up has a typeset PDF next to it, in the house style described in [STYLE.md](STYLE.md). Start with the PDFs.
+
 **Status labels.** *solved*: a complete proof. *partial*: proved pieces with a named gap. *draft*: written out in full but not yet checked by anyone outside this repo. *re-proved*: correct, but someone else proved it first.
 
 ## Results

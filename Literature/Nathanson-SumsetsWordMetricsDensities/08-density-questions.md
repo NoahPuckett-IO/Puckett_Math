@@ -1,74 +1,79 @@
-# When a density cannot be subdivided
+# When a density cannot be cut in half
 
-Research draft, 14 December 2026. The question numbers below refer to [Leonetti and Tringali, On the notions of upper and lower density, §7](https://arxiv.org/pdf/1506.04664#page=23). The constructions give answers to Questions 3–7 under their Definitions 1–3. Several answers share the same example. They should not be credited as five independent discoveries. Priority and external review are unverified.
+*Noah Puckett · December 2026 · on Questions 3–7 of §7 in P. Leonetti and S. Tringali, “On the notions of upper and lower density” (arXiv:1506.04664)*
 
-Work on $H=\{0,1,\ldots\}$. An upper quasi-density $U$ takes values in $[0,1]$, is normalized by $U(H)=1$, is subadditive under unions, and satisfies $U(kA+h)=U(A)/k$ for positive integers $k$ and nonnegative integers $h$. Here $kA$ denotes dilation. An upper density is also monotone. Write $L(A)=1-U(H\setminus A)$ and let $\mu$ be their common value where $L=U$. Write $d^*$ for ordinary upper asymptotic density.
+**In one sentence.** Under the axioms of upper (quasi-)densities, there are densities in which a set of measure $\tfrac12$ has no subset of measure $\tfrac14$, the range of values on subsets need not be convex or closed, and the lower density need not be translation-invariant or homogeneous.
 
-## 1. A monotone example with an indivisible set of measure one half
+## Background
 
-**Theorem (Question 4).** There is an upper density, even a monotone one, whose induced density has a set $X$ of value $1/2$ such that the only values on measurable subsets of $X$ are 0 and $1/2$. In particular the midpoint $1/4$ is impossible.
+Work on $H=\{0,1,2,\dots\}$. An **upper quasi-density** is a function $U$ from subsets of $H$ to $[0,1]$ with:
 
-This also answers the question about the induced function at the end of [Upper and lower densities have the strong Darboux property](https://arxiv.org/pdf/1510.07473#page=9). Their theorem about the two everywhere-defined functions separately is unaffected.
+- $U(H)=1$;
+- $U(A\cup B)\le U(A)+U(B)$;
+- $U(kA+h)=U(A)/k$ for integers $k\ge1$, $h\ge0$, where $kA+h=\{ka+h: a\in A\}$.
 
-### A balanced coloring
+An **upper density** is in addition monotone. The matching lower function is $L(A)=1-U(H\setminus A)$, and a set is *measurable* when $L(A)=U(A)$, with common value $\mu(A)$. Write $d^*$ for the ordinary upper asymptotic density.
 
-Choose $X\subset H$ with density $1/2$ such that for every integer $a\ge1$ and $b\in\mathbb Z$ with $(a,b)\ne(1,0)$, the pairs
-$$ (1_X(n),1_X(an+b)) $$
-have each of the four values with limiting frequency $1/4$. Ignore negative arguments, which affect only finitely many terms.
+The answers below share a few examples. They are one piece of work, not five separate results.
 
-For existence color each integer independently by a fair bit. For any fixed map and pair of colors the count up to $N$ has expectation $N/4+O_{a,b}(1)$ since there is at most one fixed point. The variance is $O_{a,b}(N)$ because two indicators are independent unless their index pairs overlap, and each pair intersects only boundedly many others by injectivity. Chebyshev's inequality and the first Borel–Cantelli lemma give convergence almost surely along $N=m^2$, first at each positive rational tolerance and then at all tolerances. Interpolate by monotonicity of counts between consecutive squares. Intersect the countably many probability-one events. The marginal gives the asserted density.
+## 1. A set of measure $\tfrac12$ that cannot be halved (Question 4)
 
-### A covering cost
+**Theorem.** There is a monotone upper density $U$ and a set $X$ with $\mu(X)=\tfrac12$ such that every measurable $Y\subseteq X$ has $\mu(Y)\in\{0,\tfrac12\}$. In particular no subset has measure $\tfrac14$.
 
-Use tiles $(aZ+b)\cap H$ with $Z=X$ or $H\setminus X$, $a\ge1$ integral and $b$ any integer. Charge $1/(2a)$ per tile. Define $U(E)$ as the infimum cost of **finite** covers of $E$ up to finitely many exceptions. The empty cover is permitted. Every tile has natural density equal to its cost, so $d^*(E)\le U(E)$. The two original color classes cover $H$ at cost 1. This proves the range and normalization. Monotonicity and subadditivity follow by taking covers.
+This also settles the question about the induced density raised at the end of *Upper and lower densities have the strong Darboux property* (arXiv:1510.07473). Their theorem about $U$ and $L$ separately is unaffected.
 
-Pushing a cover forward by $n\mapsto kn+h$ gives $U(kE+h)\le U(E)/k$. For the reverse direction pull back one tile of scale $a$. Let $g=\gcd(a,k)$. If the congruence $kn+h\equiv b\bmod a$ fails to have a solution the preimage is empty.
+### The idea
 
-* If $k\mid a$, the nonempty preimage is a tile of scale $a/k$ with offset $(b-h)/k$. Its cost is $k/(2a)$.
-* Otherwise the preimage lies in one residue class modulo $a/g$. Cover that class by the two color tiles of this scale and common residue offset. Their total cost is $g/a\le k/(2a)$ because a proper divisor $g$ of $k$ is at most $k/2$.
+Color the integers so randomly that $X$ looks independent of every rescaled copy of itself. Then define $U$ as the cheapest way to cover a set with rescaled copies of $X$ and of its complement. The only cheap way to cover a big part of $X$ is with $X$ itself, and that copy costs the full $\tfrac12$.
 
-Finite exceptions remain finite. Taking infima gives $U(E)\le kU(kE+h)$. This proves the axiom including translations. Allowing negative tile offsets was important in this step.
+### Step 1: a balanced coloring
 
-### The obstruction
+Choose $X\subseteq H$ such that for all integers $a\ge1$ and $b$ with $(a,b)\ne(1,0)$, the pair $\big(1_X(n),\,1_X(an+b)\big)$ takes each of its four values with frequency $\tfrac14$. A random set works with probability one: color each integer by an independent fair coin, then apply Chebyshev's inequality along the squares and Borel–Cantelli to each of the countably many pairs $(a,b)$. In particular $d(X)=\tfrac12$.
 
-Both $X$ and its complement have cost exactly $1/2$, so $\mu(X)=1/2$. For every tile except the identity copy of $X$, the intersection with $X$ has density at most half the tile cost. Indeed the identity complement misses $X$, and all other cases follow by counting pairs in the coloring lemma up to $(N-b)/a$.
+### Step 2: the covering cost
 
-If $Y\subseteq X$ and $U(Y)<1/2$, choose covers with costs tending to $U(Y)$ strictly below $1/2$. They cannot use the identity copy of $X$. Intersecting with $X$ therefore gives $d^*(Y)\le U(Y)/2$. But $L(Y)\le 1-d^*(H\setminus Y)\le d^*(Y)$. Hence $L(Y)=U(Y)<1/2$ forces $U(Y)=0$. This proves the theorem.
+A **tile** is a set $(aZ+b)\cap H$ with $Z\in\{X,\ H\setminus X\}$, an integer $a\ge1$, and any integer $b$. A tile costs $\frac1{2a}$, which equals its density. Let $U(E)$ be the infimum cost of a **finite** set of tiles covering all but finitely many points of $E$.
 
-**Check.** A countable cover would invalidate the cost bound from asymptotic density. Only finite covers are used. No attainment of the infimum is assumed. There is no contradiction with the strong Darboux theorem for $U$ because a subset of upper value $1/4$ must have lower value at most $1/8$.
+- *Normalization and subadditivity:* $X$ and its complement cover $H$ at cost $1$, and covers can be combined. Monotonicity is built in.
+- *Comparison:* $d^*(E)\le U(E)$, because a finite cover has density at most its cost.
+- *Scaling law:* pushing a cover forward by $n\mapsto kn+h$ gives $U(kE+h)\le U(E)/k$. For the reverse, pull back each tile of scale $a$. If $k\mid a$ the preimage is a tile of scale $a/k$, costing $k/(2a)$. Otherwise it lies in a single residue class mod $a/g$, where $g=\gcd(a,k)$, and two tiles cover that class at cost $g/a\le k/(2a)$. Negative offsets $b$ are needed here.
 
-## 2. A spectrum that is neither convex nor closed (Question 3)
+### Step 3: the obstruction
 
-Write $D_X(U)=\{(L(Y),U(Y)):Y\subseteq X\}$. Section 1 already shows nonconvexity for a monotone upper density. Here one example fails both properties for the requested quasi-density class.
+$X$ and $H\setminus X$ both cost exactly $\tfrac12$, so $\mu(X)=\tfrac12$. Every tile *other than $X$ itself* meets $X$ in density at most half its cost, by the balance property.
 
-Let $P(E)$ denote upper Banach density, the limsup over lengths $m$ of the maximum proportion of $E$ in a length-$m$ interval in $H$. It is subadditive and $P(kE+h)=P(E)/k$. For the latter, pulling an interval back gives at most $\lceil m/k\rceil$ consecutive candidate positions, and pushing an interval forward puts it inside one of $k$ times the length. The maximal count divided by length has a limit by subadditivity of maximal counts.
+Now let $Y\subseteq X$ with $U(Y)<\tfrac12$. A cheap cover of $Y$ cannot use the tile $X$ itself, which already costs $\tfrac12$. Hence $d^*(Y)\le U(Y)/2$. But $L(Y)\le d^*(Y)$, so if $Y$ is measurable then $U(Y)=L(Y)\le U(Y)/2$, which forces $U(Y)=0$. $\blacksquare$
 
-For $j\ge1$ put $I_j=[2^{2^j},2^{2^j}+j]\cap H$. Partition the indices into infinite classes $J_i$ for $i\ge1$, for example by the exponent of 2 in $j$ plus one. Write $S_i=\bigcup_{j\in J_i}I_j$ and $S=\bigcup_i S_i$. Then $d(S)=0$ by the quadratic total length through block $j$, and $P(S_i)=1$.
+There is no conflict with the strong Darboux property of $U$ alone. Subsets of upper value $\tfrac14$ exist, but their lower value is at most $\tfrac18$.
 
-Say $E$ fits $T$ if $rE+s\subseteq T$ for some positive rational $r$ and rational $s$. This condition is hereditary and unchanged by replacing $E$ by $kE+h$, by composing with the inverse affine map. Fitting $S$ forces $d^*(E)=0$ by injectivity and linear growth. An infinite set cannot fit two distinct $S_i$: two witness images would have points tending to infinity in different blocks with ratio tending to a fixed positive finite constant. Ratios of larger to smaller points from distinct blocks tend to infinity as the smaller index grows.
+## 2. The spectrum need not be convex or closed (Question 3)
 
-Define
-$$U(E)=\max\left(d^*(E),\ \sup_{i:E\text{ fits }S_i}\frac{i}{i+1}P(E)\right),$$
-where an empty supremum means zero. Each additional term, set to zero off its fitting class, is subadditive since fitting a union implies fitting both parts. All terms obey the dilation and translation law, as does the supremum. This proves the axioms.
+Let $D_X(U)=\{(L(Y),U(Y)) : Y\subseteq X\}$. Section 1 already gives a nonconvex example. Here is one that is neither convex nor closed.
 
-Take $X=2H\cup S$. The points $(0,i/(i+1))$ occur via $S_i$. No subset of $X$ has upper value 1, since a finite set has value zero and an infinite set fits at most one class, with $d^*\le1/2$. Thus the spectrum is not closed. It contains $(1/2,1/2)$ via $2H$ and $(0,3/4)$ via $S_3$. Their midpoint has positive first coordinate and second coordinate greater than $1/2$, impossible because every set with such a second coordinate fits $S$ and has lower value zero.
+**Ingredients.** Let $P$ be the **upper Banach density**: the largest proportion of $E$ in long intervals. It satisfies the axioms. Build a sparse set $S$ from very short, very far-apart blocks $I_j=[2^{2^j},\,2^{2^j}+j]$. Split the blocks into infinitely many infinite families, giving sets $S_1,S_2,\dots$, each with $P(S_i)=1$ while $d(S)=0$.
 
-## 3. Null subsets, finite changes and lower translations (Questions 5 and 7)
+Say $E$ *fits* $T$ if some rational affine map $x\mapsto rx+s$ with $r>0$ sends $E$ into $T$. Because the blocks are so far apart, an infinite set fits at most one $S_i$. Define
+$$U(E)=\max\Big(d^*(E),\ \sup_{i:\ E \text{ fits } S_i}\tfrac{i}{i+1}\,P(E)\Big).$$
 
-Use the same $S$ and put $V(E)=\max(d^*(E),P(E)1_{\{E\text{ fits }S\}})$. The preceding verification applies. Any rational affine map $r x+s$ carrying $S$ into itself has $r=1$ by the block-ratio argument. Then $s=0$ because a fixed nonzero shift sends one endpoint of every sufficiently large block into a gap.
+**The example.** Take $X=2H\cup S$. Its spectrum contains $(0,\tfrac{i}{i+1})$ for every $i$, but not $(0,1)$, so it is not closed. It contains $(\tfrac12,\tfrac12)$ and $(0,\tfrac34)$ but not their midpoint, since any subset with upper value above $\tfrac12$ must fit $S$ and so has lower value $0$. So it is not convex.
 
-Consequently $S\cup\{0\}$ cannot fit $S$. Its value is zero while $V(S)=1$. This is simultaneously a null set with a positive subset and a change of value under deletion of one point.
+## 3. Null sets with positive subsets, and lower densities that move under shifts (Questions 5 and 7)
 
-Put $E=H\setminus S$. Its lower value is zero. The complement of $E+1$ is $\{0\}\cup(S+1)$. Any embedding of that complement into $S$ would have to act by $x\mapsto x-1$ on $S+1$ by rigidity, which fails at zero. Thus $L_V(E+1)=1$. The lower quasi-density fails translation invariance.
+Use $V(E)=\max\big(d^*(E),\ P(E)\cdot[E\text{ fits }S]\big)$. The only rational affine map of $S$ into itself is the identity, because the blocks are rigid. Therefore:
 
-## 4. Lower homogeneity can fail even with monotonicity (Question 7)
+- $S\cup\{0\}$ does not fit $S$, so $V(S\cup\{0\})=0$ while $V(S)=1$. A null set has a positive subset, and adding one point changes the value.
+- For $E=H\setminus S$ we get $L_V(E)=0$ but $L_V(E+1)=1$. The lower quasi-density is not translation-invariant.
 
-Take the monotone upper density $W=\max(d^*,P/2)$. The normalization comes from $d^*$, and both terms satisfy the other axioms. For $E=H\setminus S$, we have $L_W(E)=1/2$. The complement of $2E$ is the union of the odds and $2S$. Its asymptotic density is $1/2$, and the Banach contribution is bounded by $1/2$. Thus $L_W(2E)=1/2$, whereas homogeneity would give $1/4$.
+## 4. Lower densities need not be homogeneous, even when monotone (Question 7)
 
-## 5. Extension across zero (Question 6)
+Take $W=\max(d^*,\,P/2)$, a monotone upper density. For $E=H\setminus S$ we have $L_W(E)=\tfrac12$ and also $L_W(2E)=\tfrac12$, whereas homogeneity would require $\tfrac14$.
 
-For an upper quasi-density $U_+$ on the positive integers the unique extension is $U(E)=U_+(E+1)$. Uniqueness and agreement on the old domain follow from translation invariance. Normalization and subadditivity are immediate. The sets $kE+h+1$ and $k(E+1)$ differ by an integer translation, with both sets positive, so shifting the earlier one forward shows $U(kE+h)=U(E)/k$. No invariance under adjoining a point is needed.
+## 5. Extending from the positive integers (Question 6)
 
-## Additional clarification
+Leonetti and Tringali answer this in their note added in proof. For completeness: the unique extension of $U_+$ from $\{1,2,\dots\}$ to $H$ is $U(E)=U_+(E+1)$, and the axioms carry over by shifting.
 
-For the [2024 discussion after Theorem 2.3](https://doi.org/10.1017/S000497272300062X), the induced partial function is always monotone under these definitions. If $A\subseteq B$, subadditivity applied to $H=B\cup A^c$ gives $L(A)\le U(B)$. On their common domain this says $\mu(A)\le\mu(B)$. This elementary observation carries no separate novelty claim.
+## A small remark
+
+The induced density $\mu$ is always monotone on its domain. If $A\subseteq B$, subadditivity applied to $H=B\cup(H\setminus A)$ gives $L(A)\le U(B)$.
+
+*Found with substantial help from an AI system (Claude). Not independently refereed. Corrections are welcome.*

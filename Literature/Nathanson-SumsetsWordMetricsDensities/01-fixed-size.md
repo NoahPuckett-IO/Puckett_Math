@@ -1,34 +1,53 @@
-# A free row in a sum-dominant set
+# More sums than differences, at every size from 32 on
 
-**Question.** In [Nathanson, Problem 7, p. 136](https://www.theoryofnumbers.com/melnathanson/pdfs/nath2017-169.pdf#page=14), the cardinality must be fixed before constructing infinitely many affine classes. The earlier theorem in the paper supplies infinitely many cardinalities. Here is a uniform construction.
+*Noah Puckett · December 2026 · on Problem 7 of M. B. Nathanson, “Problems in additive number theory, V” (p. 136)*
 
-**Theorem.** For each integer $k\ge32$ there are infinitely many pairwise affinely inequivalent integer sets $X$ of size $k$ with $|X+X|>|X-X|$.
+**In one sentence.** For each $k\ge32$ there are infinitely many genuinely different $k$-element sets of integers with more sums than differences.
 
-**Proof.** Write $k=8m+s$ with $0\le s<8$. Use the classical eight-point example
-$$A=\{0,2,3,4,7,11,12,14\}.$$
-Adding each element to the elements at least as large gives the following rows.
-~~~text
-0    0  2  3  4  7 11 12 14
-2    4  5  6  9 13 14 16
-3    6  7 10 14 15 17
-4    8 11 15 16 18
-7   14 18 19 21
-11  22 23 25
-12  24 26
-14  28
-~~~
-Thus the missing sums in $[0,28]$ are $1,20,27$. The positive differences from zero are $2,3,4,7,11,12,14$. Differences from 2 add $1,5,9,10$, and those from 3 add $8$. Neither 6 nor 13 occurs, by testing $A$ against its translates. The counts are 26 and 25.
+## The question
 
-Use integer intervals and put $J=[0,m]\setminus\{2\}$. Then
-$$J+J=[0,2]\cup[3,m+1]\cup[6,2m]=[0,2m].$$
-This holds already at $m=4$. Also $J-J=[-m,m]$ since subtracting 0 supplies every nonnegative difference except 2, supplied by $3-1$.
+A finite set $X$ of integers is *sum-dominant* (an MSTD set) if $|X+X|>|X-X|$. Two sets count as the same if an affine map $x\mapsto ax+b$ carries one onto the other. Problem 7 fixes the size $k$ first and asks for infinitely many inequivalent sum-dominant sets of that size. Known constructions give infinitely many sizes, but they do not pin down one size.
 
-Choose any $C\subseteq A$ of size $s$. For every integer $q>28$ set
-$$X_q=(A+qJ)\cup(C+2q).$$
-The rows are disjoint, so $|X_q|=8m+s$. Even without the partial row, every possible vertical index of a sum or difference of the full rectangle occurs, with the full horizontal support. Inserting the partial row can therefore change neither support. Each horizontal support has diameter 28, giving
-$$|X_q+X_q|=26(2m+1),\qquad |X_q-X_q|=25(2m+1).$$
-Finally the minimum positive distance in each $X_q$ is 1, witnessed by 2 and 3. An affine bijection scales that minimum by the absolute slope. Its absolute slope here must be 1, so it preserves the diameter $mq+14$. This forces equal parameters. $\square$
+## The answer
 
-**Checks and scope.** Negative slopes are included. No assumption that $C$ contains either endpoint is used. Taking $s=0$ leaves all the support identities intact. Spacing 28 would merge boundary sums, so the strict spacing matters. This gives at least $\max(0,\lfloor(n-14)/m\rfloor-28)$ classes in $[0,n]$. It does not determine the least size with infinitely many classes.
+**Theorem.** For every integer $k\ge32$ there are infinitely many pairwise affinely inequivalent sets $X\subseteq\mathbb Z$ with $|X|=k$ and $|X+X|>|X-X|$.
 
-**Prior work.** [Hegarty, 2007](https://www.impan.pl/shop/en/publication/transaction/download/product/83466) discusses base expansion, repeated translates and deleting elements. The seed and product principle are known. The point to compare with prior work is a redundant row allowing all remainders at a fixed cardinality. See also the [journal record](https://nwejm.univ-lille.fr/index.php/nwejm/article/view/56) and [later large-family work](https://arxiv.org/abs/2611.23338). Counts of subsets with varying sizes in growing intervals alone do not settle the stated quantifier.
+## The idea
+
+Take a small sum-dominant set and stack copies of it in rows, far apart, so that the rows never interfere. Sums and differences of a grid behave like a product, so the grid is sum-dominant too. To hit an exact size, we leave one row slot empty and drop a *partial* row into it. The partial row lands on sums and differences that the full rows already produce, so it changes nothing except the size.
+
+## The construction
+
+**The seed.** The classical eight-point set
+$$A=\{0,2,3,4,7,11,12,14\}$$
+has $|A+A|=26$ (only $1,20,27$ are missing from $[0,28]$) and $|A-A|=25$ (only $\pm6$ and $\pm13$ are missing from $[-14,14]$).
+
+**The rows.** Write $k=8m+s$ with $0\le s<8$, so $m\ge4$. Let
+$$J=\{0,1,3,4,5,\dots,m\}=[0,m]\setminus\{2\}.$$
+This set has $m$ elements and the same sums and differences as the full interval: $J+J=[0,2m]$ and $J-J=[-m,m]$. (The only hard cases are $2=1+1$ and $2=3-1$.)
+
+**The set.** Pick any $s$-element subset $C\subseteq A$ and any integer $q>28$. Put
+$$X_q=(A+qJ)\ \cup\ (C+2q).$$
+Think of $X_q$ as rows $0,1,3,\dots,m$, each a copy of $A$, plus a partial copy $C$ sitting in the empty row $2$.
+
+## Why it works
+
+**Size.** Since $q>28$ exceeds the width of $A$, the rows do not overlap, so $|X_q|=8m+s=k$.
+
+**Sums.** The full rows give row indices $J+J=[0,2m]$, and each row of sums is all of $A+A$. The partial row only adds sums $C+A\subseteq A+A$ in rows already present. So
+$$|X_q+X_q|=26\,(2m+1).$$
+
+**Differences.** In the same way, the rows are $J-J=[-m,m]$, each a full copy of $A-A$, and the partial row adds nothing new. So
+$$|X_q-X_q|=25\,(2m+1).$$
+Since $q>28$, distinct rows of sums or differences never overlap: each spans fewer than $q$ integers.
+
+**Inequivalence.** In every $X_q$ the smallest gap between two elements is $1$ (between $2$ and $3$). An affine bijection multiplies all gaps by $|a|$, so any equivalence between two of these sets has $|a|=1$. Such a map preserves the diameter, and the diameter of $X_q$ is $mq+14$. So different values of $q$ give inequivalent sets. $\blacksquare$
+
+## Remarks
+
+- The bound $32$ comes only from needing $m\ge4$. The method does not determine the least size with infinitely many classes.
+- Below $n$, this gives at least about $n/m$ inequivalent sets of size $k$ inside $[0,n]$.
+
+**Related work.** Hegarty (2007) studies base expansions, translates and deletions, and the seed and the product idea are classical. What is new here is the redundant partial row, which handles every residue of $k$ mod $8$ at a fixed size.
+
+*Found with substantial help from an AI system (Claude). Not independently refereed. Corrections are welcome.*
