@@ -23,3 +23,7 @@ The sign depends only on the residue class. Subtracting the value at $k=i$ prove
 ## The boundary row and prior work
 
 At $n=1$ the first value is 0 and all later values are 1. [Left to Solve](https://lefttosolve.com/p/oeis-a347684) already records this obstruction to the unrestricted statement and explicitly separates the unresolved question for $n\ge2$. Its finite check went through row 59. The formula above handles every nondegenerate row and specifies the exceptional row separately. No credit is claimed for the counterexample or the expression for $D$. The two OEIS statements describe one problem.
+
+## Prior art found in review (14 Dec 2026)
+
+**Not first.** The positive identity for n ≥ 2, which is the A347687 conjecture, already has a merged, Lean-accepted proof on Left to Solve (https://lefttosolve.com/p/oeis-a347687).

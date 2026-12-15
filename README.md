@@ -68,6 +68,22 @@ Each result folder has a `README.md` with the statement, status and credit, a pr
 | 29 | [A208679–A208681, A179929, A000657, A012780, A276371](OEIS/A208679-BalaCongruencesII) | Bala | solved (one refuted) | Totient periods for Kashaev invariants of all (2m+1,2) torus knots and four other sequences. A276371 fails at k = 4. |
 | 30 | [A401496](OEIS/A401496-RiordanComplements) | Mesinga Mwafise | re-proved | First proved with Lean in [trureturing #29031](https://github.com/the-omega-institute/trureturing/pull/29031) (17 Nov). |
 
+### Drafts by the second agent, reviewed for prior art (14 Dec)
+
+These came from the second agent. I checked prior art for each, and I spot-checked the proofs of A381803 and A401860 by hand. No one outside this repo has reviewed them.
+
+| Entry | Status | Result |
+|---|---|---|
+| [A202674](OEIS/A202674-UnitCircle) | draft, appears new | Bala: every row polynomial of the odd-number self-fusion triangle has all its zeros on the unit circle. |
+| [A403329](OEIS/A403329-MinimumPermanent) | draft, appears new | Sik: minimum permanent of Hessenberg–Toeplitz matrices, a(n) = 4a(n−1) − 2a(n−2). |
+| [A402918](OEIS/A402918-SpirolateralArea) | draft, appears new | Appling: area formulas and g.f. for right-angle spirolaterals. |
+| [A381803](OEIS/A381803-MissingResidues) | draft, appears new | De Vlieger: a(n) > 0 whenever n is neither squarefree nor a prime power. |
+| [A137637](OEIS/A137637-BinomialSum) | draft, appears new | Mathar's order-5 recurrence. |
+| [A271914](OEIS/A271914-ThreeRows) | draft, appears new | Wu's three-row case: T(n,3) = n+1 (odd n), n+2 (even n). |
+| [Divisor sums near n](Literature/Divisor-Sums-Near-n) | draft | A version of Benkoski–Erdős that is uniform in the offset h(n) = o(n). |
+| [Erdős #635, Claim A for prime odd parts](ErdosProblems/635-t2-A403639/PROOF_ClaimA.md) | partial | An explicit matching. |
+| A401860, A287548, A347684/A347687, A395454 | re-proved | Proved earlier elsewhere; see each folder and [attempted/](attempted/). |
+
 Short proofs of rows 22–27 are collected in [`papers/oeis-short-proofs`](papers/oeis-short-proofs).
 
 ## Lean

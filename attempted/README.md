@@ -27,6 +27,7 @@ These are problems I proved and then found someone had proved first.
 - OEIS A401496: see [`../OEIS/A401496-RiordanComplements`](../OEIS/A401496-RiordanComplements). It was first proved, with Lean, in the-omega-institute/trureturing PR #29031 (17 Nov).
 - OEIS A215066 (Bala, Oct 2026: totient periods and integrality of exp(Σ a(n)xⁿ/n)): both follow from Kallat's general G(eˣ − 1) theorem (arXiv:2609.07238, Sep 2026), since the e.g.f. is a series in eˣ − 1 with integer coefficients. Found 14 Dec before writing it up.
 - OEIS A079144, A002050, A080253, A006531, A052895, A354242, A354253, A320352 (Bala period/Gauss conjectures): each e.g.f. is G(e^{±x} − 1) with integer G, so these are covered by Kallat's theorem (arXiv:2609.07238) and trureturing PR #6811.
+- OEIS A401860 (Wang), A287548 and A347684/A347687 (Lean proofs on Left to Solve), A395454 (refuted as printed on Left to Solve): drafts by the second agent that turned out to be re-proofs. The folders are kept in OEIS/ with notes.
 - OEIS A053871, A220018 and A055210: each was already proved before I wrote it up, so I dropped them.
 
 Erdős #708 and #506, the Erdős prize problems, and a screen of about 500 open Erdős problems are logged in [`../notes/`](../notes/).

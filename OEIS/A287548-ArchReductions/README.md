@@ -47,3 +47,7 @@ This proves the fixed-column formula and the displayed identities. At $r=n-1$ ev
 The [check](check_arch.py) reproduces both columns of the table using prefixes of at most ten steps. It also enumerates original matchings through $n=9$ and directly replaces each parenthesis word $(A)B(C)$ by $A(B)C$, rejecting a single outer arch. Both methods agree.
 
 The [entry](https://oeis.org/A287548) credits the column-five and column-six conjectures to Hogan in October 2026 and links to [mapFolding](https://github.com/hunterhogan/mapFolding). Searches by identifier and semi-meander reduction terminology found no prior derivation of those columns. This is one research draft, with no claim of priority or external review.
+
+## Prior art found in review (14 Dec 2026)
+
+**Not first.** Left to Solve already lists a merged, Lean-accepted proof of both column conjectures (https://lefttosolve.com/p/oeis-a287548). This draft is an independent human-readable proof.

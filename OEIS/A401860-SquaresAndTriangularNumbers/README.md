@@ -30,3 +30,7 @@ for every finite set $S$ of such primes, by the Chinese remainder theorem. The r
 ## Status
 
 The two entries describe a single question. A search on 14 December 2026 by both identifiers, the author of A402168 and the density formulation found no general proof in the sources checked. This draft makes no priority or external review claim.
+
+## Prior art found in review (14 Dec 2026)
+
+**Not first.** Changsen Wang had already proved this, including the class n ≡ 13 (mod 49) and the density-one theorem. The OEIS revision history points to the proof, and trureturing issue #40208 was closed on 5 Dec as previously solved. This draft is an independent re-proof.
