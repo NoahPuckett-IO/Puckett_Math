@@ -2,7 +2,7 @@ name: Build PDFs
 
 on:
   push:
-    paths: ["paper/**.tex", ".github/workflows/pdf.yml"]
+    paths: ["papers/**.tex", ".github/workflows/pdf.yml"]
   workflow_dispatch:
 
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - name: Compile every paper
         run: |
           set -e
-          for tex in paper/*/*.tex; do
+          for tex in papers/*/*.tex; do
             echo "::group::$tex"
             (cd "$(dirname "$tex")" && tectonic -X compile "$(basename "$tex")")
             echo "::endgroup::"
@@ -24,4 +24,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pdfs
-          path: paper/*/*.pdf
+          path: papers/*/*.pdf
