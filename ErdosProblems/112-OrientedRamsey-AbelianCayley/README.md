@@ -2,6 +2,8 @@
 
 Work from 13 December. Erdős Problem #112 asks for oriented Ramsey numbers k(n,3): the least N such that every oriented graph on N vertices has a transitive triangle or n independent vertices. The idea here is to search only *symmetric* graphs, i.e. Cayley graphs on abelian groups, where complete searches are feasible. Most results are exact values found by complete computer searches over finite abelian groups. A search that finds nothing proves something only if the search program is right, and no second implementation has checked these yet. I haven't confirmed that any of it is new. The unrestricted problems behind it are still open.
 
+**Prior art (found 14 Dec).** The bound k(9,3) ≥ 61 was already public on 11 Nov 2026 in [rsvaultpudgy-create/erdos-112-lower-bounds](https://github.com/rsvaultpudgy-create/erdos-112-lower-bounds), using a circulant on ℤ/60 with connection set {5,12,14,18,21,25,27,34}. Our graph is a different, valid witness for the same bound, so it is not a new result. The classifications of abelian Cayley maxima have not been found elsewhere.
+
 ## What's here
 
 - [`RAMSEY.md`](RAMSEY.md): oriented Ramsey numbers (Erdős–Rado, Erdős Problem #112).

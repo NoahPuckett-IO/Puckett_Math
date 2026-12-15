@@ -21,6 +21,14 @@ These notes answer questions posed by M. Nathanson, by Faisant, Grekos, Pandey a
 - [04-dope-pell.md](04-dope-pell.md): one case of Alon–Kravitz–O'Bryant Conjecture 17, namely when λ is the square root of a positive rational. It is settled using a Pell equation.
 - [05-density.md](05-density.md): Nathanson Problem 17. The best growth exponent is 1, and it is attained. The exact best density is still open.
 
+## Prior-art search (14 Dec 2026)
+
+I searched the web, arXiv, GitHub (including the-omega-institute/trureturing) and citing papers. No earlier answers turned up for notes 01, 02, 03, 06 or 08. On note 08, Question 4 asks for a subset **in the domain** of the induced density, and the counterexample is about exactly that, so it doesn't contradict the strong Darboux property of arXiv 1510.07473. Question 6 was already answered in the original paper's note added in proof.
+
+Note 04 (the square-root case of Alon–Kravitz–O'Bryant Conjecture 17) was claimed publicly, with Lean, in [trureturing issue #43767](https://github.com/the-omega-institute/trureturing/issues/43767) on 12 Dec 2026, so it is not counted.
+
+The answers were emailed to Nathanson (notes 01–03, 05), Leonetti and Tringali (note 08), and Faisant, Grekos, Pandey and Somu (note 06) on 14 Dec 2026.
+
 ## Points to double-check
 
 - The signed-residue step in note 02.

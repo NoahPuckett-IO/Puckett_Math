@@ -40,7 +40,7 @@ Each result folder has a `README.md` with the statement, status and credit, a pr
 
 ### Erdős problems
 
-9. **[#112](https://www.erdosproblems.com/112), oriented Ramsey numbers** — *draft*. A 60-vertex oriented Cayley graph on ℤ/60, checkable by hand, gives k(9,3) ≥ 61. Complete searches over abelian Cayley graphs find the maxima 28, 36, 45, 60 for k = 6–9. [`ErdosProblems/112-OrientedRamsey-AbelianCayley`](ErdosProblems/112-OrientedRamsey-AbelianCayley)
+9. **[#112](https://www.erdosproblems.com/112), oriented Ramsey numbers** — *re-proved*. A 60-vertex oriented Cayley graph on ℤ/60, checkable by hand, gives k(9,3) ≥ 61. The same bound, via a different circulant, was already public on 11 Nov 2026 ([rsvaultpudgy-create/erdos-112-lower-bounds](https://github.com/rsvaultpudgy-create/erdos-112-lower-bounds)). Complete searches over abelian Cayley graphs find the maxima 28, 36, 45, 60 for k = 6–9. [`ErdosProblems/112-OrientedRamsey-AbelianCayley`](ErdosProblems/112-OrientedRamsey-AbelianCayley)
 10. **[#635](https://www.erdosproblems.com/635) with t = 2** (OEIS [A403639](https://oeis.org/A403639)) — *partial*. The lower bound is proved, and the exact formula is reduced to "Claim A", checked to n = 500. [`ErdosProblems/635-t2-A403639`](ErdosProblems/635-t2-A403639)
 
 ### OEIS conjectures

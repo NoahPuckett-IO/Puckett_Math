@@ -27,6 +27,10 @@ Let h = p be a prime with (p−1)/2 ≤ m < p. Then s = m + min(m, δ(p)), where
 
 The table there works out p = 7, 17, 23, 31, 41, 43, 47, 79 and 97. `certificates.py` and `constructions.py` check those nine cases (Python 3.10+, no extra packages).
 
+## Prior-art search (14 Dec 2026)
+
+No exact results for (ℤ/2)ʳ × H turned up. The closest work, Csajbók–Nagy (arXiv 2401.06283; arXiv 2606.30186), covers odd-order groups and upper bounds for ℤ_m. The problem has no single poser, so nobody was emailed.
+
 ## Still to do
 
 - Check each lower bound before its construction.
