@@ -64,7 +64,8 @@ Each result folder has a `README.md` with the statement, status and credit, a pr
 | 25 | [A143062, A113411](OEIS/A143062-FalseTheta) | Bala | solved | Two g.f.s for the pentagonal false theta series and three Lambert series. |
 | 26 | [A033955](OEIS/A033955-PrimeRemainderSums) | del Arte | solved | Σ_{q<p} (p mod q) > p for every prime p ≥ 17. |
 | 27 | [A336748](OEIS/A336748-RepdigitSums) | Komin | partial | One half of the repdigit formula: (10^{n−1} − 3n − 3328)/3 needs n repdigits. |
-| 28 | [A401496](OEIS/A401496-RiordanComplements) | Mesinga Mwafise | re-proved | First proved with Lean in [trureturing #29031](https://github.com/the-omega-institute/trureturing/pull/29031) (17 Nov). |
+| 28 | [A000182, A000464, A002439, A002114, A000436, A002105](OEIS/A000182-BalaTrigCongruences) | Bala | solved (one refuted) | Totient periods and shifted Gauss congruences for tangent, Glaisher and related numbers. Pure periodicity in A000464 fails at k = 81. |
+| 29 | [A401496](OEIS/A401496-RiordanComplements) | Mesinga Mwafise | re-proved | First proved with Lean in [trureturing #29031](https://github.com/the-omega-institute/trureturing/pull/29031) (17 Nov). |
 
 Short proofs of rows 22–27 are collected in [`papers/oeis-short-proofs`](papers/oeis-short-proofs).
 
