@@ -95,6 +95,7 @@ Three problems from Bajnok's *Additive Combinatorics: A Menu of Research Problem
 | [C.53/C.54, signed Sidon triples](Literature/Bajnok-MenuOfProblems/01-signed-sidon-triples.md) | draft, appears new | g±(3,h) ≤ h³+2h²+3h+1, which proves the conjectured bound. |
 | [G.55/G.56, disjoint {0}, A, A+A](Literature/Bajnok-MenuOfProblems/02-disjoint-sumsets.md) | draft, appears new | The maximum is (p+1)n/(4p), where p is the least prime ≡ 3 mod 4 dividing n. The extremal sets are classified. |
 | [F.161, long signed zero sums](Literature/Bajnok-MenuOfProblems/03-long-signed-zero-sums.md) | draft, appears new | In Z_2k the maximum is max(k,h) for odd k−1 ≤ h ≤ 2k−1. |
+| [D.28/D.29, signed vs. ordinary minimum](Literature/Bajnok-MenuOfProblems/04-signed-vs-ordinary-minimum.md) | draft, computer-assisted | The two minima differ for fewer than n/4 sizes in every abelian group. |
 
 Short proofs of rows 22–27 are collected in [`papers/oeis-short-proofs`](papers/oeis-short-proofs).
 
