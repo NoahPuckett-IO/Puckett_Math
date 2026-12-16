@@ -8,4 +8,5 @@
   - The map f ↦ f(x−y, y) is a bijection onto the forms with A > 0 > C and A+B+C > 0.
   - The involution [A,B,C] ↦ [−C,−B,−A] supplies the factor ½.
   - Specializing to D = n² ± 4 gives both of Oudra's formulas.
+- **Prior work.** The general count also follows from Lemma 4 of Technau (arXiv:2304.08143, 2023), as B. Smith pointed out. Ours is a shorter proof by a single involution.
 - **Check.** `zagier.py` checks the general count for all nonsquare D < 400, and both formulas against 60 OEIS terms each.

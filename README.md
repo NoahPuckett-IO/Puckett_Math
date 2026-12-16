@@ -54,7 +54,7 @@ Each result folder has a `README.md` with the statement, status and credit, a pr
 | 13 | [A366860, A366870, A366871](OEIS/A366860-HofstadterVariants) | Gutkovskiy | solved | a(n) = n − a(⌊a(n−1)/k⌋) has a(n) ~ c_k·n with c_k² + k·c_k = k. |
 | 14 | [A403472](OEIS/A403472-LogSingularity) | Kotesovec | solved | The asymptotic with a (log n)^{2/3} factor, for every power of the series. L. Müller proved it independently a day earlier. |
 | 15 | [A357520](OEIS/A357520-LucasRobbins) | Gessel | solved | Π(1 − x^{Lucas(k)}) has coefficients in {−2,…,2}, a Lucas analogue of Robbins' theorem. |
-| 16 | [A257007, A257008](OEIS/A257007-A257008-ZagierForms) | Oudra | solved | Both divisor-sum formulas for Zagier-reduced forms. |
+| 16 | [A257007, A257008](OEIS/A257007-A257008-ZagierForms) | Oudra | solved | Both divisor-sum formulas for Zagier-reduced forms. The general count was already implied by Technau (2023); ours is a shorter proof. |
 | 17 | [A403338 and four siblings](OEIS/A403338-PentagonalMoments) | — | solved | Divisibility by 144 and the exact gcd 24·2^{v₂(r)}·3^{v₃(r)}. |
 | 18 | [A403164](OEIS/A403164-IncreasingCycles) | Al Adawi | solved | The g.f. for 123-avoiding permutations with increasing cycles. |
 | 19 | [A400868](OEIS/A400868-LoserFirstWar) | Okwor | solved (one direction) | Every n that is not a power of 2 has a never-ending deal of loser-first War. |
