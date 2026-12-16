@@ -86,6 +86,16 @@ These came from the second agent. I checked prior art for each, and I spot-check
 | [Erdős #635, Claim A for prime odd parts](ErdosProblems/635-t2-A403639/PROOF_ClaimA.md) | partial | An explicit matching. |
 | A401860, A287548, A347684/A347687, A395454 | re-proved | Proved earlier elsewhere; see each folder and [attempted/](attempted/). |
 
+### Bajnok's problem menu, found by the second agent (15 Dec)
+
+Three problems from Bajnok's *Additive Combinatorics: A Menu of Research Problems*. The second agent found them. I checked every step by hand and ran small cases. See [Literature/Bajnok-MenuOfProblems](Literature/Bajnok-MenuOfProblems).
+
+| Problem | Status | Result |
+|---|---|---|
+| [C.53/C.54, signed Sidon triples](Literature/Bajnok-MenuOfProblems/01-signed-sidon-triples.md) | draft, appears new | g±(3,h) ≤ h³+2h²+3h+1, which proves the conjectured bound. |
+| [G.55/G.56, disjoint {0}, A, A+A](Literature/Bajnok-MenuOfProblems/02-disjoint-sumsets.md) | draft, appears new | The maximum is (p+1)n/(4p), where p is the least prime ≡ 3 mod 4 dividing n. The extremal sets are classified. |
+| [F.161, long signed zero sums](Literature/Bajnok-MenuOfProblems/03-long-signed-zero-sums.md) | draft, appears new | In Z_2k the maximum is max(k,h) for odd k−1 ≤ h ≤ 2k−1. |
+
 Short proofs of rows 22–27 are collected in [`papers/oeis-short-proofs`](papers/oeis-short-proofs).
 
 ## Lean
