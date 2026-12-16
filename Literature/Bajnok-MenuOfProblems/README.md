@@ -2,7 +2,7 @@
 
 *Noah Puckett · December 2026 · Béla Bajnok, “Additive Combinatorics: A Menu of Research Problems” (arXiv:1705.07444v2)*
 
-**In one sentence.** Three problems from Bajnok's collection on sums in finite abelian groups, each with a short proof (the fourth is computer-assisted).
+**In one sentence.** Four problems from Bajnok's collection on sums in finite abelian groups, each with a short proof (the fourth is computer-assisted).
 
 | Note | Problem | Result | Status |
 |---|---|---|---|
