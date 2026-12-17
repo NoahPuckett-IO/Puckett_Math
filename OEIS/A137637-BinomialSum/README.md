@@ -1,4 +1,8 @@
-# A recurrence for a binomial sum
+# Mathar's order-5 recurrence for a binomial sum is true
+
+*Noah Puckett · December 2026 · a conjecture by R. J. Mathar in OEIS A137637*
+
+**In one sentence.** The sum of binomial(2k+2,k)·binomial(2k+2,n−k) satisfies Mathar's recurrence with polynomial coefficients for all n ≥ 5.
 
 For $a_n=\sum_{k=0}^n\binom{2k+2}{k}\binom{2k+2}{n-k}$, [R. J. Mathar's conjecture](https://oeis.org/A137637/internal) is the identity $\sum_{j=0}^5 P_j(n)a_{n-j}=0$ for $n\ge5$, where
 $$\begin{aligned}

@@ -1,5 +1,9 @@
 # Area of a right-angle spirolateral
 
+*Noah Puckett · December 2026 · on Brooklyn Appling's OEIS A402918*
+
+**In one sentence.** The area of a right-angle spirolateral is an explicit quadratic in each of three index classes, as Appling conjectured.
+
 [Brooklyn Appling's A402918](https://oeis.org/A402918/internal) counts unit squares with nonzero winding number. Walk east, north, west, south in turn, cycling through the lengths $1,\ldots,k$. Stop when the position, direction and length cycle all reset. The index $n$ lists the positive orders $k$ not divisible by four.
 
 **Theorem.** For $m\ge0$ and $t=2m$, the areas are

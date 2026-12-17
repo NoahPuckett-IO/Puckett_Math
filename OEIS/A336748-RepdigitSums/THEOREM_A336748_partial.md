@@ -1,6 +1,10 @@
 # OEIS A336748: half of Komin's conjecture, a(n) ≤ (10^{n−1} − 3n − 3328)/3
 
-**Status:** partial. The inequality a(n) ≤ N_n is proved by hand for all n ≥ 5 (14 December 2026). The matching lower bound a(n) ≥ N_n, i.e. that every N < N_n is a sum of at most n−1 repdigits, is **open**. `repdig.py` computes the minimal repdigit count r(N) for N < 4·10⁶ as a sanity check; it confirms a(1..8).
+*Noah Puckett · 14 December 2026 · partial result, proved by hand*
+
+**In one sentence.** A column-slack count shows that N_n needs at least n repdigits; the matching lower bound is open.
+
+**Status:** partial. The inequality a(n) ≤ N_n is proved by hand for all n ≥ 5 (14 December 2026). The matching lower bound a(n) ≥ N_n, i.e. that every N < N_n is a sum of at most n−1 repdigits, is **open**. repdig.py computes the minimal repdigit count r(N) for N < 4·10⁶ as a sanity check; it confirms a(1..8).
 
 ## Statement
 
@@ -50,4 +54,4 @@ So Σσ ≥ 13 > 7, a contradiction. Hence r(N_n) ≥ n. ∎
 
 ## What is missing
 
-The other half is that every N < N_n has r(N) ≤ n−1. Computationally, the representation with the least feasible C (or one of the two least) attains ≤ n−1 throughout [a(n−1), a(n)) for n = 6, 7, 8 (`repdig3.py`). A proof would need to control the unborrow pattern for every N. Greedy subtraction of one repdigit at a time fails, because the gaps between rep(n) and 2·rep(n) exceed N_n.
+The other half is that every N < N_n has r(N) ≤ n−1. Computationally, the representation with the least feasible C (or one of the two least) attains ≤ n−1 throughout [a(n−1), a(n)) for n = 6, 7, 8 (repdig3.py). A proof would need to control the unborrow pattern for every N. Greedy subtraction of one repdigit at a time fails, because the gaps between rep(n) and 2·rep(n) exceed N_n.

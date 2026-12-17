@@ -1,4 +1,8 @@
-# Smallest maximal progression-free sets in (ℤ/2)ʳ × ℤ/h — **drafts, not yet reviewed (14 Dec 2026)**
+# Smallest maximal progression-free sets in (ℤ/2)ʳ × ℤ/h
+
+*Noah Puckett · 14 December 2026 · drafts, not yet reviewed*
+
+**In one sentence.** Hand proofs that every fiber is nonempty, with the exact answer when m ≥ h and a forced structure when some fiber is a singleton.
 
 ## The question
 
@@ -25,7 +29,7 @@ Split S into fibers: for each e ∈ E, let F_e be the set of labels y ∈ H with
 
 Let h = p be a prime with (p−1)/2 ≤ m < p. Then s = m + min(m, δ(p)), where δ(p) is the cheapest way to cover the nonzero residues by certain cliques. It is finite exactly when 2 is **not** a primitive root mod p.
 
-The table there works out p = 7, 17, 23, 31, 41, 43, 47, 79 and 97. `certificates.py` and `constructions.py` check those nine cases (Python 3.10+, no extra packages).
+The table there works out p = 7, 17, 23, 31, 41, 43, 47, 79 and 97. certificates.py and constructions.py check those nine cases (Python 3.10+, no extra packages).
 
 ## Prior-art search (14 Dec 2026)
 

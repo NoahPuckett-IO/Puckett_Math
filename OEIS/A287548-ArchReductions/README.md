@@ -1,5 +1,9 @@
 # Counting surviving arch configurations
 
+*Noah Puckett · December 2026 · on Roger Ford's A287548 and Hunter Hogan's conjectured columns*
+
+**In one sentence.** Each fixed column of the triangle is a finite combination of Catalan numbers.
+
 [Roger Ford's A287548](https://oeis.org/A287548/internal) starts with the $C_n$ noncrossing perfect matchings on $2n$ ordered points. A reduction deletes the two end points and joins their partners. If the end points were paired to each other, the matching is eliminated. We count original matchings with multiplicity after reduction, as in the entry. Write $T(n,r+1)$ for the number surviving $r$ reductions, $0\le r<n$.
 
 **Theorem.** Each fixed column is a finite linear combination of Catalan numbers. In particular the fifth and sixth columns proposed by Hunter Hogan are

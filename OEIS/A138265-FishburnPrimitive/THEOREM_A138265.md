@@ -1,6 +1,10 @@
-# OEIS A138265: proof of Bala's conjectural g.f. for primitive Fishburn matrices
+# OEIS A138265: Bala's generating function for primitive Fishburn matrices
 
-**Status:** proved by hand, 14 December 2026. `a138265.py` is only a sanity check (25 terms).
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** Summation by parts turns Bala's series into the known one.
+
+**Status:** proved by hand, 14 December 2026. a138265.py is only a sanity check (25 terms).
 
 ## Statement
 

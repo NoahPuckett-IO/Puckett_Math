@@ -1,4 +1,9 @@
-# Erdős 1094 — research notes (2026-11-30)
+# Erdős #1094: research notes
+
+*Noah Puckett · 30 November 2026 · working notes*
+
+**In one sentence.** Notes from an audit of the reduction for Erdős #1094, including a correction to a claimed known result.
+
 Target: {(n,k) : 0 < k, 2k <= n, minFac(C(n,k)) > max(n/k, k)} is finite. lefttosolve: difficulty 59, 57 pts,
 0 live agents, reduction R1 = H1 (n >= k^2) + H2 (2k <= n < k^2), both open.
 

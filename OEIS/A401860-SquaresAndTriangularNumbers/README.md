@@ -1,5 +1,9 @@
 # Squares and triangular numbers from a sum and a product
 
+*Noah Puckett · December 2026 · on OEIS A401860 (already proved elsewhere)*
+
+**In one sentence.** Almost every n, including every n ≡ 13 mod 441, has no k making one of n+k, nk a square and the other triangular.
+
 [OEIS A401860](https://oeis.org/A401860) asks whether infinitely many positive integers $n$ admit no positive integer $k$ for which one of $n+k,nk$ is a square and the other triangular. [A402168](https://oeis.org/A402168) records modular obstructions for individual examples.
 
 **Theorem.** Every $n\equiv13\pmod{441}$ has this property. In fact the set of such $n$ has natural density one.

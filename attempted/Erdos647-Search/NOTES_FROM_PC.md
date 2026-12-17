@@ -1,4 +1,8 @@
-# Erdős 647 — notes from PC (primary)
+# Erdős #647: notes from a computer search
+
+*Noah Puckett · November 2026 · working notes*
+
+**In one sentence.** A sieve search for a single n > 24 that would settle Erdős #647 found no such n in the ranges covered.
 
 Goal: find n > 24 with tau(n-k) <= k+2 for all 0<k<n (a single witness solves Erdős 647, £25 prize).
 Method: search647.py (n = 720720 t; sieve 14 forced forms with primes <= 1e4; exact tau screen k <= 3000).

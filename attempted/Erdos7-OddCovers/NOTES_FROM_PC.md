@@ -1,4 +1,8 @@
-# Erdős 7 (odd covering systems) — research summary, 2026-11-30
+# Erdős #7, odd covering systems: research summary
+
+*Noah Puckett · 30 November 2026 · working notes*
+
+**In one sentence.** A summary of the prizes, the known reductions, and what our searches did and did not reach.
 
 PRIZE DIRECTION (Filaseta–Ford–Konyagin 2000): Erdős offered $25 for a proof that NO odd distinct covering exists.
 Selfridge offered $300 -> $2000 for an explicit example; Selfridge died 2010. So a computer-found example does not

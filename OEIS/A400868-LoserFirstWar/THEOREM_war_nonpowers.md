@@ -1,10 +1,14 @@
 # Endless deals in loser-first War exist for every n that is not a power of 2
 
+*Noah Puckett · 13 December 2026 · OEIS A400868*
+
+**In one sentence.** Whenever n has an odd factor m ≥ 3, an explicit deal of n cards never ends.
+
 **Problem (OEIS A400868, D. Okwor, Oct 2026).** Cards 1..n are dealt alternately to two players, player 1 first. Each turn, both players reveal their top card and the higher card wins. The winner puts **the losing card and then the winning card** at the bottom of their pile. A player with no cards loses. a(n) counts the deals that never end. Conjecture: a(n) = 0 exactly when n is a power of 2.
 
 **Status before this note.**
 - Data: a(n) > 0 for every non-power of 2 up to 16, and a(n) = 0 for n = 1, 2, 4, 8, 16.
-- The equivalence was refuted on lefttosolve (`oeis-a400868`, merged 2026-11-29) by an endless deal at n = 128 = 2^7.
+- The equivalence was refuted on lefttosolve (oeis-a400868, merged 2026-11-29) by an endless deal at n = 128 = 2^7.
 - That dossier states that the proof "does not prove endlessness for every n that is not a power of two". That direction was open.
 
 **Theorem.** Let n = 2^v·m with m odd and m ≥ 3, i.e. any n that is not a power of 2. Then some deal of n cards never ends, so a(n) > 0.
@@ -14,8 +18,6 @@ Combined with the n = 128 example, the corrected picture is:
 - a(2^k) = 0 for k ≤ 4;
 - a(128) > 0;
 - a(32) and a(64) are unknown.
-
----
 
 ## 1. Positions and the invariant
 
@@ -93,7 +95,7 @@ In every case, an ordinary deal leads to a position satisfying I. By Corollary 2
 
 - **Where 2-adicity enters.** Condition (★) asks for L0 ≡ 0 and n − L0 ≡ s (mod 2s), i.e. n ≡ s (mod 2s). This means n/2^v is odd, which holds automatically. The pile bounds then need m ≥ 3. For n = 2^v (m = 1) the two requirements are incompatible, so this register family cannot produce endless games. Yet n = 128 has one (lefttosolve), so powers of 2 are not excluded in general.
 - **Structure.** The family realizes the run structure "each player wins s = 2^v turns in a row, alternately". Each card's result sequence is its register's bit pattern, periodic with period v+1. In every battle the two registers agree in their last v bits and differ in the oldest bit. Random sampling showed this is the mechanism behind every "Spivey-type" endless game for n ≤ 22: the winner always has W as its result v+1 plays ago.
-- **Machine check (only a check).** `construct.py` builds the deal of §3 for every non-power of 2 with 3 ≤ n ≤ 71. Each is an ordinary deal and enters a cycle. (n = 72 exceeded the simulation cap of 10^6 states; the proof does not need periodicity.)
+- **Machine check (only a check).** construct.py builds the deal of §3 for every non-power of 2 with 3 ≤ n ≤ 71. Each is an ordinary deal and enters a cycle. (n = 72 exceeded the simulation cap of 10^6 states; the proof does not need periodicity.)
 
 Examples of endless deals produced (player 1 | player 2, top first):
 - n = 6: (2, 3, 5) | (6, 1, 4)
@@ -102,6 +104,6 @@ Examples of endless deals produced (player 1 | player 2, top first):
 
 ## 5. Priority check (2026-12-13)
 
-- Okwor's repo (OrygnsCode/endless-games-of-war): for the loser-first rule it only *counts* deals (`cpu/loser_first.c`, n ≤ 16). Its constructions (`families/`) are all for the winner-first rule (A400411).
-- lefttosolve `oeis-a400868`: refuted via n = 128 only. The dossier says non-powers of 2 are not proved.
+- Okwor's repo (OrygnsCode/endless-games-of-war): for the loser-first rule it only *counts* deals (cpu/loser_first.c, n ≤ 16). Its constructions (families/) are all for the winner-first rule (A400411).
+- lefttosolve oeis-a400868: refuted via n = 128 only. The dossier says non-powers of 2 are not proved.
 - No construction for loser-first non-powers of 2 was found anywhere.

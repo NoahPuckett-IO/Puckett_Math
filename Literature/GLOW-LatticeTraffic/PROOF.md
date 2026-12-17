@@ -1,4 +1,8 @@
-# Proof of Conjecture 7.4 in Gil–Liang–Odetola–Weiner, "Points of maximal traffic on a grid with obstruction" (arXiv 2609.01562)
+# Maximal grid traffic sits at the corners for every n ≥ 496
+
+*Noah Puckett · December 2026 · a proof of Conjecture 7.4 of Gil, Liang, Odetola and Weiner (arXiv:2609.01562)*
+
+**In one sentence.** Wallis-type bounds settle n ≥ 1937, and exact integer arithmetic covers 496 ≤ n ≤ 1936.
 
 **Claim (their Conjecture 7.4).** For every n ≥ 496 and every obstruction B on the antidiagonal x+y=n, the maximum
 of f_B is attained at (1,1) and (n−1,n−1). Equivalently, ρ(n) < 1 for all n ≥ 496.

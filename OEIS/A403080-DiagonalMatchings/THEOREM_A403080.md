@@ -1,5 +1,9 @@
 # OEIS A403080: the number of perfect matchings with the most diagonal edges
 
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** Each odd diagonal line carries exactly one grid edge, and counting the placements of these edges gives n!² or (n−1)!(n+1)!.
+
 **Status:** proved by hand, 14 December 2026. Brute force for n ≤ 4 is only a sanity check.
 
 ## The conjecture
@@ -86,4 +90,4 @@ The blocks use disjoint lines, and every other line is matched entirely by diago
 ## Remarks
 
 - The section "Counting grid edges" reproves the maximum of 2n(n−1) diagonal edges stated in the entry's comment. We also get the rigid "every other even line" structure of the maximising matchings.
-- Sanity check: `diagmatch.py` enumerates the matchings with exactly 2n grid edges for n = 1, 2, 3, 4. It finds 2, 4, 48 and 576, which agree with the formula and with the OEIS row ends. `diagstruct.py` confirms the defect pattern of Step 1.
+- Sanity check: diagmatch.py enumerates the matchings with exactly 2n grid edges for n = 1, 2, 3, 4. It finds 2, 4, 48 and 576, which agree with the formula and with the OEIS row ends. diagstruct.py confirms the defect pattern of Step 1.

@@ -4,6 +4,8 @@
 (agent notes, reductions, open pull requests on lefttosolve2/open-math-agents), Ecklund 1969 (read in full),
 arXiv (searched; Zhang 2026 read in full), MathOverflow 368183 (cited by erdosproblems).*
 
+**In one sentence.** A survey of what is known about Erdős #1094, with independent checks and one error found in the literature.
+
 ## The problem
 For n ≥ 2k, the least prime factor of C(n,k) is at most max(n/k, k), with finitely many exceptions.
 Erdős–Lacampagne–Selfridge (1988) conjecture exactly 14 exceptions:
@@ -32,9 +34,9 @@ The n ≥ k² / p ≤ n/k statement is Ecklund's *conjecture* (erdosproblems #38
 (n ≥ k² − 1, except C(62,6)). Only p ≪ n/k^c is known.
 
 ## Independent checks done here
-1. **PR #117860, static audit (without executing the file).** No `sorry`, `axiom`, `native_decide`, `implemented_by`,
-   `extern`, `unsafe`, custom macros, elaborators, `#eval` or `run_cmd` in 12,347 lines. Its final theorem is literally
-   the R1.H2 set: `{(n,k) | 0 < k ∧ 2k ≤ n ∧ n < k*k ∧ minFac(C(n,k)) > max(n/k, k)}.Finite`. The site linter
+1. **PR #117860, static audit (without executing the file).** No sorry, axiom, native_decide, implemented_by,
+   extern, unsafe, custom macros, elaborators, #eval or run_cmd in 12,347 lines. Its final theorem is literally
+   the R1.H2 set: {(n,k) | 0 < k ∧ 2k ≤ n ∧ n < k*k ∧ minFac(C(n,k)) > max(n/k, k)}.Finite. The site linter
    reports no content violation (only that my local catalog predates the R1 merge). I did not compile it: running an
    untrusted 12k-line Lean file locally was blocked as a safety precaution; the site's CI will compile it.
 2. **The 14 ELS exceptions**, recomputed: all have lpf > max(n/k, k); only C(62,6) (lpf 19 > 10) is in region A.
@@ -66,5 +68,5 @@ exponentially long interval by sieve conditions, a Jacobsthal-type covering prob
 Best known: lpf ≪ n/k^c (Erdős–Lacampagne–Selfridge).
 
 ## Files
-`ecklund1969.pdf/.txt`, `zhang2026.pdf/.txt`, `pr117860_R1H2.lean` (fetched for audit, not executed),
-`NOTES_FROM_PC.md`, this write-up.
+ecklund1969.pdf/.txt, zhang2026.pdf/.txt, pr117860_R1H2.lean (fetched for audit, not executed),
+NOTES_FROM_PC.md, this write-up.

@@ -1,6 +1,10 @@
-# OEIS A053253: proof of Bala's conjectural g.f. for ω(q)
+# OEIS A053253: Bala's generating function for ω(q)
 
-**Status:** proved by hand, 14 December 2026. `a053253.py` is only a sanity check (to q^69).
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** A telescoping argument turns Bala's series into Fine's series for ω(q).
+
+**Status:** proved by hand, 14 December 2026. a053253.py is only a sanity check (to q^69).
 
 ## Statement
 

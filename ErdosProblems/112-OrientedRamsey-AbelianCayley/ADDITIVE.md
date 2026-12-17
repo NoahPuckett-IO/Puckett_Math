@@ -1,5 +1,9 @@
 # Finite abelian groups as Ramsey and additive test cases
 
+*Noah Puckett · 13 December 2026 · computations for Erdős Problem #112 and related additive questions*
+
+**In one sentence.** Exact Ramsey and additive extremal values over finite abelian groups, found by exhaustive computer search and not yet independently checked.
+
 Research computations for review, 13 December 2026. Use mixed radix with the first factor least significant. In $C_a\times C_b$ the integer $x$ denotes $(x\bmod a,\lfloor x/a\rfloor)$. No priority claim is made.
 
 ## Triangle Ramsey numbers

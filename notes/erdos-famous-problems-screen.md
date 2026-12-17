@@ -1,4 +1,8 @@
-# Famous Erdős problems (no prize needed): where a decisive result might be reachable — 2026-11-30
+# Famous Erdős problems where a decisive result might be reachable
+
+*Noah Puckett · 30 November 2026 · screening notes*
+
+**In one sentence.** Erdős problems that one example or a finite check could settle, ranked by how reachable they look.
 
 Source: teorth/erdosproblems data/problems.yaml (1221 problems; finer statuses), erdosproblems.com pages + forums.
 Filter: status "decidable" (reduced to a finite check), "verifiable" (one example settles it), "falsifiable"
@@ -39,7 +43,7 @@ Awaiting independent human review. Drop #506 as a target. Next candidates: #551 
 Keevash–Long–Skokan constant), #835 (large sets of S(k-1,k,2k), smallest open k = 10).
 
 ## Wider scan, 2026-11-30 (all 1148 formal-conjectures files with open problems, 16 sources)
-Searched every `research open` docstring for finite-remainder language: 159 hits (118 Erdős, 41 others: OEIS,
+Searched every research open docstring for finite-remainder language: 159 hits (118 Erdős, 41 others: OEIS,
 Green's list, Wikipedia, arXiv, books). Cross-checked against today's main: 134 still unproved, but almost all say
 only "sufficiently large" (asymptotic, no usable cutoff).
 Explicit-cutoff targets found tonight were ALREADY TAKEN:

@@ -1,6 +1,10 @@
 # Bala's totient-period conjectures, part II: Kashaev invariants, A179929, A000657, A012780, A276371
 
-This continues [`../A000182-BalaTrigCongruences/THEOREM.md`](../A000182-BalaTrigCongruences/THEOREM.md). Notation and Lemmas 1–5 come from there:
+*Noah Puckett · December 2026 · continues the proofs in A000182-BalaTrigCongruences*
+
+**In one sentence.** The same Hurwitz-series method proves Bala's conjectures for Kashaev invariants, A179929, A000657 and A012780, and A276371 fails at k = 4.
+
+This continues [../A000182-BalaTrigCongruences/THEOREM.md](../A000182-BalaTrigCongruences/THEOREM.md). Notation and Lemmas 1–5 come from there:
 - **H_R:** the Hurwitz series ring.
 - **Lemma 1:** divided powers, h^k ∈ k!·H_R.
 - **Lemma 3:** C(N + u·2^s, j) ≡ C(N, j) (mod 2^t) when s ≥ t + ⌊log₂ j⌋.
@@ -107,11 +111,11 @@ Since C² = 1 + sin 2x, we have C⁴ = 1 + 2 sin 2x + sin² 2x ≡ 1 (mod 2). He
 
 Finally, [C + C⁵ − 2C′]_n ≡ 0 (mod 8) for all n. Write C = √2 sin θ with θ = x + π/4, and use sin⁵θ = (10 sin θ − 5 sin 3θ + sin 5θ)/16. This gives
 4[C + C⁵ − 2C′]_n = σ₁(n)(14 − 5ⁿ) − σ₃(n)(5·3ⁿ + 8),
-where σ₁(n) = (−1)^⌊n/2⌋ and σ₃(n) = σ₁(n+1). The right side depends on n mod 8 modulo 32, since 3ⁿ and 5ⁿ have period 8 mod 32, and it is 0 mod 32 for each of the 8 residues (`check7b.py`). Hence 2a(n+1) ≡ 2C_{n+1} (mod 8), that is, a(n+1) ≡ C_{n+1} (mod 4). ∎
+where σ₁(n) = (−1)^⌊n/2⌋ and σ₃(n) = σ₁(n+1). The right side depends on n mod 8 modulo 32, since 3ⁿ and 5ⁿ have period 8 mod 32, and it is 0 mod 32 for each of the 8 residues (check7b.py). Hence 2a(n+1) ≡ 2C_{n+1} (mod 8), that is, a(n+1) ≡ C_{n+1} (mod 4). ∎
 
 *Proof of (b).* With y = e^{2x} − 1, (1 − y)^{−1/4} = Σ_k γ_k y^k, where γ_k k! = Π_{i=1}^{k} (4i−3)/4^k. For odd p, v_p(Π_{i≤k}(4i−3)) ≥ ⌊k/p⌋ → ∞, because 4i ≡ 3 (mod p) once in every p consecutive i. So truncation applies with e^{x/2} ∈ H_{ℤ_(p)}, and a(n) ≡ Σ_s w_s (s/2)ⁿ (mod p^e) with s ≡ 1 (mod 4). ∎
 
-*Numerics (`check7c.py`, n ≤ 400).* Modulo 2^e for e = 3,…,8 the period is 4, 4, 8, 16, 32, 64, which divides φ(2^e). Moduli 12, 20 and 24 also behave. So k = 4 appears to be the only exception, but only k = 4 and the odd moduli are proved here.
+*Numerics (check7c.py, n ≤ 400).* Modulo 2^e for e = 3,…,8 the period is 4, 4, 8, 16, 32, 64, which divides φ(2^e). Moduli 12, 20 and 24 also behave. So k = 4 appears to be the only exception, but only k = 4 and the odd moduli are proved here.
 
 ## Prior work and what is not new
 
@@ -121,5 +125,5 @@ where σ₁(n) = (−1)^⌊n/2⌋ and σ₃(n) = σ₁(n+1). The right side depe
   - A080253: e^x/(2 − e^{2x}).
   - A006531, A052895, A354242, A354253, A320352.
 
-  They are listed in `attempted/` and not counted here.
+  They are listed in attempted/ and not counted here.
 - **This batch.** None of the e.g.f.s above is of that form. No proof of any of these conjectures was found in the OEIS, on arXiv, or in trureturing (searched 14 Dec 2026). The odd-prime parts of §1 are close to classical Kummer congruences for Dirichlet L-values. A126156 (a related Bala conjecture) was refuted on trureturing at modulus 4, which is the same phenomenon as §5.

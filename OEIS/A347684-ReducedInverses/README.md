@@ -1,5 +1,9 @@
 # Block differences of reduced modular inverses
 
+*Noah Puckett · December 2026 · on OEIS A347684 and A347687 (already proved elsewhere)*
+
+**In one sentence.** Consecutive blocks satisfy F(n, jn+i) = F(n,i) + 2nj·D(n,i), as conjectured in A347687; this was proved by others before us.
+
 Let $d(u,v)$ be the least absolute value of an inverse of $u$ modulo $v$, with $d(u,1)=0$. For coprime positive integers set
 $$F(n,k)=n\,d(n,k)+k\,d(k,n),$$
 and otherwise set $F(n,k)=0$. This is [A347684](https://oeis.org/A347684). Its first block in each row is [A347683](https://oeis.org/A347683).

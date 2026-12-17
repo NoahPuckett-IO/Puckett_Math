@@ -1,5 +1,9 @@
 # Minimum permanent of a Hessenberg–Toeplitz matrix
 
+*Noah Puckett · December 2026 · a conjecture by Fatih Sik in OEIS A403329*
+
+**In one sentence.** The minimum permanent occurs at b = 1 and x_j = j + 1, and the minima satisfy a_n = 4a_{n−1} − 2a_{n−2}.
+
 [Fatih Sik's conjecture, A403329](https://oeis.org/A403329/internal), concerns an $n$ by $n$ matrix with constant subdiagonal $b$, first row $(x_1,\ldots,x_n)$, constant diagonals and zeros below the subdiagonal. The $n+1$ labels permute $1,\ldots,n+1$.
 
 **Theorem.** For every $n\ge2$ the minimum permanent occurs at $b=1$ and $x_j=j+1$. The minima satisfy

@@ -1,4 +1,8 @@
-# Cram session (2026-12-07): recent arXiv conjectures, attacked by math
+# Status of the five arXiv conjectures from 7 December
+
+*Noah Puckett · 7 December 2026 · session log*
+
+**In one sentence.** Where each of the five conjectures stands after one day of work.
 
 | # | Problem | Status |
 |---|---|---|

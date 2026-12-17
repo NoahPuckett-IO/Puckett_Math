@@ -1,4 +1,8 @@
-# Lonely Runner: independent re-verification of 14/15 runners, and the 16-runner frontier
+# Lonely Runner: notes from re-verifying 14 and 15 runners
+
+*Noah Puckett · 30 November 2026 · working notes*
+
+**In one sentence.** A log of an independent re-verification of the computer proofs, and of the 16-runner frontier.
 
 Started 2026-11-30, about 07:30.
 
@@ -31,17 +35,17 @@ Started 2026-11-30, about 07:30.
 - I re-read the proofs of Lemmas 3.1, 3.3, 3.5 and 3.10 and Proposition 3.4. I found no gap.
 
 ## Code (my own; written from the papers, not from their C++)
-- `lrc.py`:
+- lrc.py:
   - Cover enumeration: DFS over the rarest uncovered time, excluding earlier siblings, with an irredundance
     (private time) check and a top-r gain bound.
   - Lifting L → cL: exact clause model; for c=2 a digit DFS, otherwise DPLL with clause branching.
-- `gate.py`: parallel driver. It runs the binary cascade to level 32 and reports persistent orbits.
-- `final.py`: terminal levels.
+- gate.py: parallel driver. It runs the binary cascade to level 32 and reports persistent orbits.
+- final.py: terminal levels.
   - k=13: 1 → 2 → 14.
   - k=14: 1 → 3 → 15, plus the few-exception shift lemma.
 - Tests against brute force:
-  - `tests/t1.py`: level-one families for 15 (k,p) cases, all equal to brute force.
-  - `tests/t2.py`: 150 rows lifted with c ∈ {2,3,5,7}, and 1→2→4 vs 1→4, all equal to brute force.
+  - tests/t1.py: level-one families for 15 (k,p) cases, all equal to brute force.
+  - tests/t2.py: 150 rows lifted with c ∈ {2,3,5,7}, and 1→2→4 vs 1→4, all equal to brute force.
 
 ## Progress, about 08:40–09:30
 - Speedups:
@@ -61,7 +65,7 @@ Started 2026-11-30, about 07:30.
 - More speed, all exact. Every change was re-verified against brute force and the reference enumeration (identical
   covers and node counts):
   - Exact last-slot and two-slot finishing.
-  - Bitset search state (`cover2.py`, hardware popcount/cttz intrinsics). About 4M nodes/s per thread, 2.3× faster.
+  - Bitset search state (cover2.py, hardware popcount/cttz intrinsics). About 4M nodes/s per thread, 2.3× faster.
 - Closed k=13 gates so far: 199, 211 (PC and Mac identical), 223, 227 (two code versions identical), 229, 233.
 - Cost per gate near p=230: about 1.5–2 PC CPU-h. Generation dominates and grows roughly like p^6, so primes near
   500 will cost about 100× more. Plan: also try primes below 199 (cheap search, more rows).
@@ -85,7 +89,7 @@ Started 2026-11-30, about 07:30.
 
 ## Math pass (user asked: math over compute), about 14:00–15:00
 - **Scheduling.** Cheapest primes go first on both machines: the PC climbs from 317, the Mac descends from 397.
-  `sync.sh` syncs finished JSONs both ways so neither machine repeats the other's primes. The expensive top end goes
+  sync.sh syncs finished JSONs both ways so neither machine repeats the other's primes. The expensive top end goes
   last, so any threshold reduction saves exactly those primes.
 - **Leverage.** Scaling every B_r by λ lowers the k=13 threshold by n·d/2·log λ = 78·log λ: λ=1.1 gives −7.4, λ=2
   gives −54.

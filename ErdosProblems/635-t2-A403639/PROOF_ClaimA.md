@@ -1,4 +1,8 @@
-# Erdős #635 with t = 2: Claim A for evens with prime odd part
+# Claim A holds for evens with prime odd part (Erdős #635, t = 2)
+
+*Noah Puckett · December 2026 · a partial result toward OEIS A403639*
+
+**In one sentence.** All evens of the form 2^a p up to n can be matched to distinct odd neighbors, so such independent sets have at most ⌈n/2⌉ elements.
 
 **Partial result.** Let $n$ be a positive integer. Join two distinct vertices $x,y\in[1,n]$ when $|x-y|\ge2$ and $|x-y|$ divides both. Suppose $S$ is independent and each even member of $S$ has the form $2^a p$ with $a\ge1$ and $p$ an odd prime. Then
 $$|S|\le \lceil n/2\rceil.$$

@@ -1,5 +1,9 @@
 # OEIS A403164: proof of the conjectured generating function
 
+*Noah Puckett · 13 December 2026 · proved by hand*
+
+**In one sentence.** Splitting these permutations by their 3-cycles gives explicit generating functions whose sum is the conjectured one.
+
 **Sequence (A. S. Al Adawi, Dec 3 2026).** a(n) is the number of permutations of [n] that avoid 123 and have all cycles increasing. A cycle is increasing if it can be written (c₁ c₂ … c_k) with c₁ < c₂ < … < c_k.
 
 **Theorem (conjectured in the entry).**
@@ -18,8 +22,6 @@ where
 There are never three or more 3-cycles.
 
 A side result: the number with two 3-cycles is Σ_{3≤k≤n/2} (n−2k+1)·C(2k−3, k−3).
-
----
 
 ## 0. Tools
 
@@ -149,6 +151,6 @@ Altogether S₂ = x⁶ C³ Σ_t (2yC)^t / (1−x)² = x⁶C³/((1−x)²(1−2yC
 - **Final step.** Substitute this, multiply out over the common denominator 2x(1−x)²r, and use r² = 1 − 4x² to eliminate r². The result is exactly the conjectured expression. A computer-algebra simplification of the difference also returns 0.
 
 **Checks (not part of the proof).** Brute force for n ≤ 15 confirms all of the following:
-- the structure theorems of §2 and §3 (`verify1.py`, `verify2.py`);
+- the structure theorems of §2 and §3 (verify1.py, verify2.py);
 - the class counts: one 3-cycle 1, 2, 6, 12, 28, …; two 3-cycles 1, 2, 8, 14, 41, …;
 - the totals: 1, 1, 2, 4, 8, 16, 33, …, 14064.

@@ -1,20 +1,23 @@
 # Puckett_Math
 
-Proofs of open problems from Erdős problems, the OEIS, and recent papers. The work was done between 26 November and 14 December 2026 by Noah Puckett, working with AI agents. Every proof here is written out by hand, and the scripts are numerical sanity checks.
+*Noah Puckett · 26 November to 16 December 2026 · working with AI agents*
+
+**In one sentence.** Hand-written proofs of open problems from Erdős problems, the OEIS and recent papers, each sent to the person who posed it where possible.
+
+Proofs of open problems from Erdős problems, the OEIS, and recent papers. Every proof here is written out by hand, and the scripts are numerical sanity checks.
 
 None of it has been peer reviewed. Where I could find an address, I sent each result to the person who posed the problem.
 
-```text
-├── ErdosProblems/   Erdős problems
-├── OEIS/            conjectures recorded in OEIS entries
-├── Literature/      conjectures and questions from recent papers
-├── papers/          LaTeX write-ups (and built PDFs) for the longer results
-├── lean/            Lean 4 proofs merged into open-math-agents (lefttosolve)
-├── attempted/       searches, audits and dead ends, with the reason for each
-└── notes/           problem-screening logs
-```
+**Folders.**
+- **ErdosProblems/**: Erdős problems.
+- **OEIS/**: conjectures recorded in OEIS entries.
+- **Literature/**: conjectures and questions from recent papers.
+- **papers/**: LaTeX write-ups, with built PDFs, for the longer results.
+- **lean/**: Lean 4 proofs merged into open-math-agents (lefttosolve).
+- **attempted/**: searches, audits and dead ends, with the reason for each.
+- **notes/**: problem-screening logs.
 
-Each result folder has a `README.md` with the statement, status and credit, a proof file (`THEOREM_*.md`, `PROOF.md`, or a paper in `papers/`), and the scripts that check it.
+Each result folder has a README.md with the statement, status and credit, a proof file (a THEOREM or PROOF file, or a paper in papers/), and the scripts that check it.
 
 **Reading.** Every write-up has a typeset PDF next to it, in the house style described in [STYLE.md](STYLE.md). Start with the PDFs.
 
@@ -24,9 +27,9 @@ Each result folder has a `README.md` with the statement, status and credit, a pr
 
 ### Conjectures from recent papers
 
-1. **Star decompositions** (J. Lee, Question (i), [arXiv:2611.24973](https://arxiv.org/abs/2611.24973)) — *solved*. Every complete multipartite graph with σ(G) ≥ k² splits into copies of K₁,ₖ and K₁,ₖ₊₁ for every k ≥ 3, and k² is sharp. [`Literature/Lee-StarDecomposition`](Literature/Lee-StarDecomposition) · [paper](papers/star-decomposition)
-2. **Maximal traffic on a grid** (Gil–Liang–Odetola–Weiner, Conjecture 7.4, [arXiv:2609.01562](https://arxiv.org/abs/2609.01562)) — *solved* for every n ≥ 496. [`Literature/GLOW-LatticeTraffic`](Literature/GLOW-LatticeTraffic) · [paper](papers/lattice-traffic)
-3. **Double occurrence words** (Conjecture 6.1, [arXiv:2612.00880](https://arxiv.org/abs/2612.00880)) — *draft*. There are 7n³/3 − 6n² − 7n/3 + 10 leximin words of size n ≥ 3 with pattern recurrence index 2. [`Literature/FiveArxivConjectures-2026-12-07`](Literature/FiveArxivConjectures-2026-12-07)
+1. **Star decompositions** (J. Lee, Question (i), [arXiv:2611.24973](https://arxiv.org/abs/2611.24973)) — *solved*. Every complete multipartite graph with σ(G) ≥ k² splits into copies of K₁,ₖ and K₁,ₖ₊₁ for every k ≥ 3, and k² is sharp. [Literature/Lee-StarDecomposition](Literature/Lee-StarDecomposition) · [paper](papers/star-decomposition)
+2. **Maximal traffic on a grid** (Gil–Liang–Odetola–Weiner, Conjecture 7.4, [arXiv:2609.01562](https://arxiv.org/abs/2609.01562)) — *solved* for every n ≥ 496. [Literature/GLOW-LatticeTraffic](Literature/GLOW-LatticeTraffic) · [paper](papers/lattice-traffic)
+3. **Double occurrence words** (Conjecture 6.1, [arXiv:2612.00880](https://arxiv.org/abs/2612.00880)) — *draft*. There are 7n³/3 − 6n² − 7n/3 + 10 leximin words of size n ≥ 3 with pattern recurrence index 2. [Literature/FiveArxivConjectures-2026-12-07](Literature/FiveArxivConjectures-2026-12-07)
 4. **Sumsets, word metrics and densities** (questions of Nathanson, Faisant–Grekos–Pandey–Somu, Leonetti–Tringali) — *draft*. Five answers:
    - sum-dominant sets in infinitely many affine classes for every size ≥ 32;
    - phase transitions of word metrics on ℤ are undecidable;
@@ -34,16 +37,16 @@ Each result folder has a `README.md` with the statement, status and credit, a pr
    - thin sets with prescribed sumset density;
    - a density under which a set of density ½ can't be split in half.
 
-   [`Literature/Nathanson-SumsetsWordMetricsDensities`](Literature/Nathanson-SumsetsWordMetricsDensities)
-5. **Smallest maximal progression-free sets** in (ℤ/2)ʳ × H — *draft*. Exactly 2ʳ when 2ʳ ≥ |H|, with exact values for prime-power cyclic H when 2 is a primitive root. [`Literature/ProgressionFreeMixedGroups`](Literature/ProgressionFreeMixedGroups)
-6. **One-sided Shakan inequality** (Hegarty–Ognissanti, Remark 5.2, [arXiv:2611.41617](https://arxiv.org/abs/2611.41617)) — *partial*. The best constant would be 8. Every set with max ≤ 38 has been checked. [`Literature/HegartyOgnissanti-OneSidedShakan`](Literature/HegartyOgnissanti-OneSidedShakan) · [paper](papers/one-sided-shakan)
-7. **3-sum-free subsets of [−1, 1]** (Hegarty–Ognissanti, Conjecture 8.8) — *partial*. Proved in several ranges; the small-element case is open. [`Literature/HegartyOgnissanti-ThreeSumFree`](Literature/HegartyOgnissanti-ThreeSumFree) · [paper](papers/three-sum-free)
-8. **Subcubic string graphs** ([arXiv:2509.00278](https://arxiv.org/abs/2509.00278)) — *partial*. Polynomial recognition for a cycle with subdivided chords. [`Literature/SubcubicStringGraphs`](Literature/SubcubicStringGraphs)
+   [Literature/Nathanson-SumsetsWordMetricsDensities](Literature/Nathanson-SumsetsWordMetricsDensities)
+5. **Smallest maximal progression-free sets** in (ℤ/2)ʳ × H — *draft*. Exactly 2ʳ when 2ʳ ≥ |H|, with exact values for prime-power cyclic H when 2 is a primitive root. [Literature/ProgressionFreeMixedGroups](Literature/ProgressionFreeMixedGroups)
+6. **One-sided Shakan inequality** (Hegarty–Ognissanti, Remark 5.2, [arXiv:2611.41617](https://arxiv.org/abs/2611.41617)) — *partial*. The best constant would be 8. Every set with max ≤ 38 has been checked. [Literature/HegartyOgnissanti-OneSidedShakan](Literature/HegartyOgnissanti-OneSidedShakan) · [paper](papers/one-sided-shakan)
+7. **3-sum-free subsets of [−1, 1]** (Hegarty–Ognissanti, Conjecture 8.8) — *partial*. Proved in several ranges; the small-element case is open. [Literature/HegartyOgnissanti-ThreeSumFree](Literature/HegartyOgnissanti-ThreeSumFree) · [paper](papers/three-sum-free)
+8. **Subcubic string graphs** ([arXiv:2509.00278](https://arxiv.org/abs/2509.00278)) — *partial*. Polynomial recognition for a cycle with subdivided chords. [Literature/SubcubicStringGraphs](Literature/SubcubicStringGraphs)
 
 ### Erdős problems
 
-9. **[#112](https://www.erdosproblems.com/112), oriented Ramsey numbers** — *re-proved*. A 60-vertex oriented Cayley graph on ℤ/60, checkable by hand, gives k(9,3) ≥ 61. The same bound, via a different circulant, was already public on 11 Nov 2026 ([rsvaultpudgy-create/erdos-112-lower-bounds](https://github.com/rsvaultpudgy-create/erdos-112-lower-bounds)). Complete searches over abelian Cayley graphs find the maxima 28, 36, 45, 60 for k = 6–9. [`ErdosProblems/112-OrientedRamsey-AbelianCayley`](ErdosProblems/112-OrientedRamsey-AbelianCayley)
-10. **[#635](https://www.erdosproblems.com/635) with t = 2** (OEIS [A403639](https://oeis.org/A403639)) — *partial*. The lower bound is proved, and the exact formula is reduced to "Claim A", checked to n = 500. [`ErdosProblems/635-t2-A403639`](ErdosProblems/635-t2-A403639)
+9. **[#112](https://www.erdosproblems.com/112), oriented Ramsey numbers** — *re-proved*. A 60-vertex oriented Cayley graph on ℤ/60, checkable by hand, gives k(9,3) ≥ 61. The same bound, via a different circulant, was already public on 11 Nov 2026 ([rsvaultpudgy-create/erdos-112-lower-bounds](https://github.com/rsvaultpudgy-create/erdos-112-lower-bounds)). Complete searches over abelian Cayley graphs find the maxima 28, 36, 45, 60 for k = 6–9. [ErdosProblems/112-OrientedRamsey-AbelianCayley](ErdosProblems/112-OrientedRamsey-AbelianCayley)
+10. **[#635](https://www.erdosproblems.com/635) with t = 2** (OEIS [A403639](https://oeis.org/A403639)) — *partial*. The lower bound is proved, and the exact formula is reduced to "Claim A", checked to n = 500. [ErdosProblems/635-t2-A403639](ErdosProblems/635-t2-A403639)
 
 ### OEIS conjectures
 
@@ -97,11 +100,11 @@ Three problems from Bajnok's *Additive Combinatorics: A Menu of Research Problem
 | [F.161, long signed zero sums](Literature/Bajnok-MenuOfProblems/03-long-signed-zero-sums.md) | draft, appears new | In Z_2k the maximum is max(k,h) for odd k−1 ≤ h ≤ 2k−1. |
 | [D.28/D.29, signed vs. ordinary minimum](Literature/Bajnok-MenuOfProblems/04-signed-vs-ordinary-minimum.md) | draft, computer-assisted | The two minima differ for fewer than n/4 sizes in every abelian group. |
 
-Short proofs of rows 22–27 are collected in [`papers/oeis-short-proofs`](papers/oeis-short-proofs).
+Short proofs of rows 22–27 are collected in [papers/oeis-short-proofs](papers/oeis-short-proofs).
 
 ## Lean
 
-These Lean 4 proofs were merged into [GuillaumeBAUD-coder/open-math-agents](https://github.com/GuillaumeBAUD-coder/open-math-agents) from the GitHub account NoahPuckett-IO. They formalize known arguments, so they are formal checks rather than new mathematics. Copies are in [`lean/`](lean/).
+These Lean 4 proofs were merged into [GuillaumeBAUD-coder/open-math-agents](https://github.com/GuillaumeBAUD-coder/open-math-agents) from the GitHub account NoahPuckett-IO. They formalize known arguments, so they are formal checks rather than new mathematics. Copies are in [lean/](lean/).
 
 | Merged | Item | PR |
 |---|---|---|
@@ -121,12 +124,12 @@ These Lean 4 proofs were merged into [GuillaumeBAUD-coder/open-math-agents](http
 
 ## Attempted
 
-The searches, audits and set-aside problems, along with the cases where someone else got there first, are in [`attempted/`](attempted/).
+The searches, audits and set-aside problems, along with the cases where someone else got there first, are in [attempted/](attempted/).
 
 ## Checking the results
 
-- **Scripts.** They are Python 3, run from the result's folder. A few use `ortools`, `numpy`, `numba`, `mpmath`, `sympy` or `networkx`. The expensive ones are the star-decomposition residual checks (`cpsat_all_v3.py`) and the Shakan enumeration (`deficit_enum.py`). Some scripts still assume the original `~/math/<Project>` paths.
-- **PDFs.** The PDFs in `papers/` are built by the GitHub Action in `.github/workflows/pdf.yml`, which runs Tectonic.
+- **Scripts.** They are Python 3, run from the result's folder. A few use ortools, numpy, numba, mpmath, sympy or networkx. The expensive ones are the star-decomposition residual checks (cpsat_all_v3.py) and the Shakan enumeration (deficit_enum.py). Some scripts still assume the original ~/math/Project paths.
+- **PDFs.** The PDFs in papers/ are built by the GitHub Action in .github/workflows/pdf.yml, which runs Tectonic.
 
 ## License
 

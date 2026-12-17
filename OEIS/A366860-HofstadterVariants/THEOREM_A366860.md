@@ -1,4 +1,8 @@
-# The Hofstadter-type recurrences a(n) = n − a(⌊a(n−1)/k⌋): proof that a(n) ~ c_k·n
+# The recurrence a(n) = n − a(⌊a(n−1)/k⌋) grows like c_k·n
+
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** The ratio a(n)/n converges to the positive root of x² + kx − k = 0.
 
 **Status:** proved by hand, 14 December 2026. Numerics (a(N)/N at N = 10^5) are only a sanity check.
 

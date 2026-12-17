@@ -1,8 +1,12 @@
-# Bala's congruence conjectures, part II — **solved** (one refuted)
+# Bala's congruence conjectures, part II: solved, one refuted
 
-This continues [`../A000182-BalaTrigCongruences`](../A000182-BalaTrigCongruences). The question is the same: does the sequence mod k eventually repeat with a period dividing φ(k), and do the shifted Gauss congruences hold?
+*Noah Puckett · December 2026 · conjectures by Peter Bala in several OEIS entries*
 
-**Results** ([`THEOREM.md`](THEOREM.md)):
+**In one sentence.** Bala's period and Gauss-congruence conjectures hold for the Kashaev invariants and three more sequences, and fail for A276371 at k = 4.
+
+This continues [../A000182-BalaTrigCongruences](../A000182-BalaTrigCongruences). The question is the same: does the sequence mod k eventually repeat with a period dividing φ(k), and do the shifted Gauss congruences hold?
+
+**Results** ([THEOREM.md](THEOREM.md)):
 
 - **Kashaev invariants of the (2m+1, 2) torus knots** ([A208679](https://oeis.org/A208679), [A208680](https://oeis.org/A208680), [A208681](https://oeis.org/A208681)). Both of Bala's conjectures hold for every m.
 - **[A179929](https://oeis.org/A179929)** (Eulerian polynomials at −1/2), **[A000657](https://oeis.org/A000657)** (median Euler numbers) and **[A012780](https://oeis.org/A012780)** (arcsin(tan x)). The period conjecture holds.
@@ -16,6 +20,6 @@ This continues [`../A000182-BalaTrigCongruences`](../A000182-BalaTrigCongruences
 **Status.** Not yet reviewed by anyone outside this repo. A000657 uses Kruchinin's formula recorded in the entry; I checked it against the data.
 
 **Scripts.**
-- `check7.py`: periods for every modulus up to 130.
-- `check7b.py`: the mod-32 identity behind the A276371 counterexample, and the A012780 data.
-- `check7c.py`: A276371 modulo powers of 2 and other moduli.
+- check7.py: periods for every modulus up to 130.
+- check7b.py: the mod-32 identity behind the A276371 counterexample, and the A012780 data.
+- check7c.py: A276371 modulo powers of 2 and other moduli.

@@ -1,4 +1,8 @@
-# Erdős #635, t = 2 (OEIS A403639): **partial: lower bound and reductions proved; Claim A open (14 Dec 2026)**
+# Erdős #635 with t = 2 (OEIS A403639): lower bound and reductions proved
+
+*Noah Puckett · 14 December 2026 · partial result; Claim A still open in general*
+
+**In one sentence.** The conjectured value ⌈n/2⌉ + ⌈⌊log₂ n⌋/2⌉ is proved to be a lower bound, and the upper bound is reduced to one matching claim.
 
 - **Problem.** A403639 (Manyama, 14 Dec 2026) conjectures that the largest S ⊆ [n] with no x < y in S, y − x ≥ 2, (y − x) | y has size ⌈n/2⌉ + ⌈⌊log₂ n⌋/2⌉. It is checked for n ≤ 10000. An exact answer is beyond the analytic methods (Tao, erdosproblems forum).
 - **Proved.**
@@ -13,5 +17,5 @@
   - Fractional certificates exist up to n = 300.
 - **Not done.** A hand proof of Claim A. Many natural rules fail, with explicit counterexamples.
 - **Files.**
-  - [`NEXT_STEPS.md`](NEXT_STEPS.md) is the self-contained hand-off: proofs, data, failed approaches, and suggested attacks.
-  - `scripts/` holds the CP-SAT and LP checks.
+  - [NEXT_STEPS.md](NEXT_STEPS.md) is the self-contained hand-off: proofs, data, failed approaches, and suggested attacks.
+  - scripts/ holds the CP-SAT and LP checks.

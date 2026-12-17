@@ -5,13 +5,15 @@ arXiv 2611.15110 (proves 45 | Q for odd distinct coverings, least odd modulus �
 least modulus < 14000). Everything below is float arithmetic (exploration, not a certificate). Code is in this folder,
 and every number was recomputed on both machines with identical results.*
 
+**In one sentence.** The Dai–Li–Li–Yi method cannot reach the remaining cases (7 | Q, odd m ≤ 7, squarefree m ≤ 6, 25 | Q); the gaps range from 0.07 to 0.5.
+
 ## 1. Reproductions (engine is correct)
 | Bound in the paper | Paper | Ours |
 |---|---|---|
-| 9 \| Q, Prop 4.1 total | 0.9994428 | 0.9994428 (`../repro_9divQ.py`) |
-| 5 \| Q, sum over 7 ≤ p ≤ 5000 | 0.7713268 | 0.7713268 (`check5.py`) |
-| squarefree, all moduli ≥ 10 (Prop 6.1 + tail) | 0.9991545 | 0.9991545 (`sqf.py`) |
-| odd, moduli ≥ 15 / least 11 / least 13 | 0.9404 / 0.9938 / 0.9616 | 0.9425 / 0.9959 / 0.9637 (`minmod.py`) |
+| 9 \| Q, Prop 4.1 total | 0.9994428 | 0.9994428 (../repro_9divQ.py) |
+| 5 \| Q, sum over 7 ≤ p ≤ 5000 | 0.7713268 | 0.7713268 (check5.py) |
+| squarefree, all moduli ≥ 10 (Prop 6.1 + tail) | 0.9991545 | 0.9991545 (sqf.py) |
+| odd, moduli ≥ 15 / least 11 / least 13 | 0.9404 / 0.9938 / 0.9616 | 0.9425 / 0.9959 / 0.9637 (minmod.py) |
 
 The Section 5 middle range comes out about 0.002 higher than the paper's in all three cases, on the conservative side.
 The initial stages and moments agree to every printed digit.
@@ -25,7 +27,7 @@ A total below 1 would prove the statement. All three come out above 1.
 | **least odd modulus ≤ 7** (exclude m = 9) | class 0 mod 9 removed, ν₃ with η₃ = 9/8 (so γ₃ = 6/5 at δ₃ = 1/16); excluded moduli 3, 5, 7, 9; initial order 3, 5, 11, 7, 13 tuned; Table 2 for the rest | 1.1006 (order 3, 5, 7, 11, 13: 1.1012) | ≈ 0.10 |
 | **least squarefree modulus ≤ 6** (exclude m = 7) | as in §6.2 with the 7-coordinate on the complement of 0 mod 7 (η₇ = 7/6) | 1.0986 scalar; joint-comparison reduction (36) ≈ 0.026, giving ≈ 1.073 | ≈ 0.07 |
 
-| 25 \| Q (so 225 \| Q) | v₅(Q) = 1, branching into the 4 remaining classes mod 5 (Lemma 2.7 with λ* = 1/4), primes 3, 7, 11, … with Table 2 | ≈ 1.54 (`q25.py`) | ≈ 0.5 |
+| 25 \| Q (so 225 \| Q) | v₅(Q) = 1, branching into the 4 remaining classes mod 5 (Lemma 2.7 with λ* = 1/4), primes 3, 7, 11, … with Table 2 | ≈ 1.54 (q25.py) | ≈ 0.5 |
 
 What was tried on top of the paper's tools:
 - **Parameter tuning.** Coordinate descent on all δ_p (PC 16 cores, Mac 6). Squarefree: re-optimizing the integer
@@ -47,5 +49,5 @@ ingredient, not more compute: for example a comparison that exploits CRT indepen
 of the first distortion stages.
 
 ## Files
-`engine.py`, `check5.py` (5|Q), `seven.py`, `tune7.py`, `ideal7.py` (7|Q), `minmod.py`, `minmod2.py`, `nine.py`,
-`nine2.py`, `tune9.py`, `tune9all.py` (odd least modulus), `sqf.py`, `sqfjoint.py`, `tunesqf.py`, `jopt.py` (squarefree).
+engine.py, check5.py (5|Q), seven.py, tune7.py, ideal7.py (7|Q), minmod.py, minmod2.py, nine.py,
+nine2.py, tune9.py, tune9all.py (odd least modulus), sqf.py, sqfjoint.py, tunesqf.py, jopt.py (squarefree).

@@ -1,4 +1,8 @@
-# Next steps: Erdős #635 with t = 2 (OEIS A403639)
+# Next steps for Erdős #635 with t = 2 (OEIS A403639)
+
+*Noah Puckett · December 2026 · plan of attack*
+
+**In one sentence.** What is proved, what is still open, and the most promising routes toward a full hand proof of the exact formula.
 
 **Goal.** Give a complete proof, written by hand and checkable by a human, of the exact formula below for every n. Computation is welcome for finding a construction or a rule, but the final argument must be a proof, not a search. A partial result is also useful if it is stated precisely, for example a proof for all n in some residue class.
 
@@ -57,31 +61,31 @@ To see this, an independent S with no power of 2 is E ∪ O′, where O′ is a 
 **Main formula and Claim A.**
 
 - CP-SAT confirms α(G_n) equals the formula for all n ≤ 80.
-- With P and 1 removed, α = ⌈n/2⌉ − 1, which is consistent with Claim A. (`scripts/ep635_sat.py`)
+- With P and 1 removed, α = ⌈n/2⌉ − 1, which is consistent with Claim A. (scripts/ep635_sat.py)
 
 **Private-neighbour lemma (B′).**
 
-- CP-SAT finds no counterexample to B′ for n = 60, 100, 200, 300, 500. (`ep635_private.py`)
+- CP-SAT finds no counterexample to B′ for n = 60, 100, 200, 300, 500. (ep635_private.py)
 
 **Pair cover.**
 
-- A cover in which each fibre has one or two evens (two adjacent evens with a common odd neighbour) exists for every even n from 6 to 160 and for n = 200 and 300. (`ep635_cover.py`)
+- A cover in which each fibre has one or two evens (two adjacent evens with a common odd neighbour) exists for every even n from 6 to 160 and for n = 200 and 300. (ep635_cover.py)
 - At n = 20 it needs the pair {18, 20} → 15, which is not a symmetric triangle.
 
 **Symmetric-triangle-only cover.**
 
 - Here each odd o picks at most one d and covers {o − d, o + d}, or a single neighbour.
-- This is infeasible at n = 20 and feasible at n = 40, 60, 100, 200, 300, 500. (`ep635_tri.py`)
+- This is infeasible at n = 20 and feasible at n = 40, 60, 100, 200, 300, 500. (ep635_tri.py)
 - Triangles needed: n = 20 → 1, 40 → 0, 60 → 3, 100 → 5, 150 → 8, 200 → 15, 300 → 20.
 
 **Fractional Hall certificate.**
 
 - This means weights w(x, o) ≥ 0 with Σ_o w(x, o) = 1, such that each odd o receives load at most 1 from every independent subset of its neighbourhood.
-- An LP (highspy) finds such weights for n = 30, 60, 100, 150, 200, 300. (`ep635_frac.py`)
+- An LP (highspy) finds such weights for n = 30, 60, 100, 150, 200, 300. (ep635_frac.py)
 
 **Structure of tight Hall sets.**
 
-- Tight sets are unions of pendant evens: 2p with 3p > n, and 4p with 5p > n. (`ep635_tight.py`)
+- Tight sets are unions of pendant evens: 2p with 3p > n, and 4p with 5p > n. (ep635_tight.py)
 
 ## 4. Approaches that FAIL (do not repeat)
 
@@ -89,35 +93,35 @@ To see this, an independent S with no power of 2 is E ∪ O′, where O′ is a 
 
 - If each even may use only L(x) and U(x), Hall fails.
 - Minimum surplus −1 at n = 60, with E = {14, 24, 42, 50, 54, 58}.
-- Also −1 at n = 100 and −2 at n = 300. (`ep635_LUhall.py`)
+- Also −1 at n = 100 and −2 at n = 300. (ep635_LUhall.py)
 
 **Lower-then-upper injection.** The rule "smallest a in each L-class goes to L, the rest go to U" is not injective:
 
 - n = 60: 24 → 27 via U and 54 → 27 via L;
-- also (40, 90 → 45) and (56, 126 → 63). (`ep635_rule.py`)
+- also (40, 90 → 45) and (56, 126 → 63). (ep635_rule.py)
 
-**½–½ weights on L and U.** These overload 21, 25, 27 and 45. (`ep635_pattern.py`)
+**½–½ weights on L and U.** These overload 21, 25, 27 and 45. (ep635_pattern.py)
 
-**Uniform discharging.** The rule w(x, o) = 1/α(G[N(o)]) gives total < 1 at x = 12, 24, 28, 40, 48, … (`ep635_alpha.py`)
+**Uniform discharging.** The rule w(x, o) = 1/α(G[N(o)]) gives total < 1 at x = 12, 24, 28, 40, 48, … (ep635_alpha.py)
 
 **Selection keys for B′.** No single key always picks an element with a private neighbour.
 
 - At n = 120 the keys x, odd part, −odd part, lower, upper, ±v₂ and −x all fail. Example counterexamples: key x fails on F = {30, 34, 48}; key "odd part" fails on F = {30, 44, 50, 80}.
-- Also failing: the largest or smallest neighbour, with either tie-break, and "reach − x" (n = 100). (`ep635_rulekey.py`, `ep635_rulekey4.py`)
+- Also failing: the largest or smallest neighbour, with either tie-break, and "reach − x" (n = 100). (ep635_rulekey.py, ep635_rulekey4.py)
 
 **Extremal odd is private.**
 
 - The largest odd in N(F) need not be private (n = 60, odd 51, F = {34, 48}).
-- Neither need the smallest (odd 21, F = {24, 42}). (`ep635_extremal.py`)
+- Neither need the smallest (odd 21, F = {24, 42}). (ep635_extremal.py)
 
 **Surplus ≥ 1 for non-pendant sets.** This is FALSE.
 
 - n = 150, F = {96, 124, 136} has surplus 0.
-- n = 255 or 256, F = {224, 248}. (`ep635_S1.py`)
+- n = 255 or 256, F = {224, 248}. (ep635_S1.py)
 
-**Divisor rules for the triangle cover.** "Largest proper divisor" and "smallest prime" both need about 18–20 exceptions at n = 200. (`ep635_tri2.py`)
+**Divisor rules for the triangle cover.** "Largest proper divisor" and "smallest prime" both need about 18–20 exceptions at n = 200. (ep635_tri2.py)
 
-**Bounded ratio sets.** Using only adjacencies of ratio (k+1)/k for k ≤ 5 does not force the bound; α stays larger. (`ep635_sub.py`)
+**Bounded ratio sets.** Using only adjacencies of ratio (k+1)/k for k ≤ 5 does not force the bound; α stays larger. (ep635_sub.py)
 
 ## 5. Suggested lines of attack
 
@@ -125,18 +129,18 @@ To see this, an independent S with no power of 2 is E ∪ O′, where O′ is a 
    - Design φ by cases on x = 2^a m.
    - Use the L-line by default, and move collisions onto triangles T(o, d), or onto pairs {y, y′} of adjacent evens with a common odd neighbour.
    - The counting in (P9) says exactly how many 2-fibres are needed: one for each prime in (n/2, n], plus the other "dead" odds.
-   - `ep635_lineassign.py` shows that at n = 100 an integral clique-fibred assignment needs only the L/U line neighbours, plus the single exception 90 → 75.
+   - ep635_lineassign.py shows that at n = 100 an integral clique-fibred assignment needs only the L/U line neighbours, plus the single exception 90 → 75.
 2. **Structured LP dual.** Find a closed-form fractional certificate. Weights depending only on (a, m, o) along the odd-part line, with corrections at the pendant evens, may work.
 3. **Induction n → n + 2 by exchange.** Adding n + 1 (odd) and n + 2 can only hurt when n + 2 is in a maximum independent set together with n + 1. Use the scaling structure (P6) to swap.
 4. **Scaling decomposition.** Split numbers by their largest odd divisor m (chains m, 2m, 4m, …). Consider the bipartite "chain graph", where chain m meets chain 3m via {2c, 3c, 4c}, chain m meets chain m(2^a ± 1), and so on. Then do the accounting chain by chain.
 
 ## 6. Files
 
-All of these are in `scripts/` next to this brief.
+All of these are in scripts/ next to this brief.
 
-- **Python 3** with `ortools` (CP-SAT) and `highspy` + `numpy` for the LP scripts.
-- Run as `python ep635_X.py n1 n2 …`. `ep635_sat.py` takes a range: `lo hi`.
-- Keep runs at normal priority and at most 8 workers. The scripts set `num_workers = 8`.
+- **Python 3** with ortools (CP-SAT) and highspy + numpy for the LP scripts.
+- Run as python ep635_X.py n1 n2 …. ep635_sat.py takes a range: lo hi.
+- Keep runs at normal priority and at most 8 workers. The scripts set num_workers = 8.
 
 ## 7. Prior work to check before claiming novelty
 

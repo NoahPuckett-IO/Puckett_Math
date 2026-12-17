@@ -1,5 +1,9 @@
 # OEIS A403338: every a(n) with n ≥ 1 is divisible by 144
 
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** Every a(n) with n ≥ 1 is divisible by 144 because (6k+1)^{12} ≡ 1 modulo 144 for every k.
+
 **Status:** proved by hand, 14 December 2026. A short computer check (below) is only a sanity check.
 
 ## The conjecture
@@ -47,7 +51,7 @@ Fix an integer M ≥ 1. Since (q;q)_∞ has constant term 1, it is invertible in
 
 ## Sanity check (not part of the proof)
 
-`tmoment.py` computes a_r(n) for n ≤ 400 and r = 1..8 from the pentagonal recurrence. Its output:
+tmoment.py computes a_r(n) for n ≤ 400 and r = 1..8 from the pentagonal recurrence. Its output:
 
 - The values a_6(1..4) = −244140624, −14085427824, −14329568448, −28414996272 agree with the OEIS data.
 - The gcd over 1 ≤ n ≤ 400 equals 24·2^{v_2(r)}·3^{v_3(r)} for every r = 1..8, namely 24, 48, 72, 96, 24, 144, 24, 192.

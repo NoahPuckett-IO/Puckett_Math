@@ -1,4 +1,8 @@
-# Next-problem hunt — log (started 2026-11-30 evening)
+# Next-problem hunt: log
+
+*Noah Puckett · from 30 November 2026 · working log*
+
+**In one sentence.** A running log of the problems screened and why each was taken up or dropped.
 
 User direction: math-heavy, no eons of compute; research first, then math, compute only as an oracle. No papers.
 Credit route: lefttosolve needs a Lean proof (formalized items), or formalize first. Erdős forum gives recognition.
@@ -91,7 +95,7 @@ Credit route: lefttosolve needs a Lean proof (formalized items), or formalize fi
   This is equivalent to exact maximization of additive energy at every size.
 - Coordinate-split induction: Q(A) ≤ Q(A₀) + Q(A₁) + Σ_x p₀(x)p₁(x), where pairs with a fixed XOR form a matching.
   - Size-only cross bounds (½ℓ₀C(ℓ₁,2), or the min with floors) are too weak: the recursion exceeds the
-    initial-segment count from ℓ = 5 and ℓ = 10 on (~/math/Quads/quads*.py).
+    initial-segment count from ℓ = 5 and ℓ = 10 on (~/math/Quads/quads\*.py).
   - It needs profile-aware bounds, i.e. Q(A_i) and p_i coupled.
 - Literature search found no exact result for non-powers of 2 (Kane–Tao |A|^{log₂6}; flats are extremal at 2^k).
 - Parked: a real research problem.
@@ -194,7 +198,7 @@ Three regimes, with the tool and the barrier in each:
 - 2026-12-01 04:05: StarDecomp residual switched to parallel driver par_residual.py (per (k,d1,n1) task, Pool).
   Runs: par_base_4_8.json (k4-8, d1 in [k+2,4k)), par_base_9_10.json (k9,10), par_ext_8_11.json (k8-11, d1 in [4k,4k+3]).
   Serial residual.py killed at k=9 (k4-8 done: 30 unresolved, list lost -> recomputed by par_base_4_8). residual2 k4-7: 0 unresolved.
-  Next: finish_cpsat.py on each par_*.json.
+  Next: finish_cpsat.py on each par_\*.json.
 - 2026-12-01 ~07:00: **STAR DECOMPOSITION (Lee Q(i), arXiv 2611.24973) FULLY SOLVED — YES for all k>=3.**
   Key new step: Case B v3 (caseB3.py): targets only need C_w = n1-eta+D_w/2 >= k (not n1-eta>=2k), and Lemma 2 applied
   inside R gives beta = max(0,k+1-(d1-n2)/4) in place of k+1. Makes k>=9 fully analytic/parameter-checked.

@@ -1,5 +1,9 @@
 # A finite covering formula for an odd prime
 
+*Noah Puckett · December 2026 · supplement to PROOFS.md*
+
+**In one sentence.** For an odd prime p, the smallest maximal progression-free set reduces to a finite clique-covering problem.
+
 Use the notation and singleton lemma of [PROOFS.md](PROOFS.md). Suppose $(p-1)/2\le m<p$ and $H=C_p$. Consider proper subsets $U$ containing zero with $2U=U$ and $U+U=H$. Form a graph on the nonzero points of $U$ by joining distinct points whose sum is outside $U$.
 
 A maximal clique $C$ costs $|C|-1$ and covers its vertices and all sums of pairs of distinct members. Let $\delta(p)$ be the least cost of covering every nonzero residue with such cliques for one fixed admissible support, minimizing over supports. Use infinity if no support works. Then

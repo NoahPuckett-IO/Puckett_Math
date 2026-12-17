@@ -1,4 +1,9 @@
-# Conjecture 8.8 (Hegarty–Ognissanti, arXiv 2611.41617v1, 30 Nov 2026)
+# Working notes on 3-sum-free subsets of [−1, 1]
+
+*Noah Puckett · December 2026 · on Conjecture 8.8 of Hegarty and Ognissanti (arXiv:2611.41617)*
+
+**In one sentence.** The outer blocks of an extremal set must be full; the bound 7/9 itself is not yet proved.
+
 Measurable A ⊆ [−1,1] with no solution to 3x = y + z (x,y,z ∈ A, not all equal) ⇒ μ(A) ≤ 7/9.
 Equality iff A = B1 or B2 up to null sets:
 - B1 = ±(2/3,1) ∪ ±(1/4,11/36)

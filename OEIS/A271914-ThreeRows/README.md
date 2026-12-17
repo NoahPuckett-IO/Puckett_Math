@@ -1,5 +1,9 @@
 # Avoiding isosceles triangles in a three-row grid
 
+*Noah Puckett · December 2026 · the three-row conjecture of Chai Wah Wu in OEIS A271914*
+
+**In one sentence.** A three-row grid with n ≥ 5 columns holds at most n+1 (n odd) or n+2 (n even) points with no isosceles triangle.
+
 **Theorem.** For $n\ge5$ the largest subset of a three-row, $n$-column rectangular grid containing no noncollinear isosceles triple has size $n+1$ for odd $n$ and $n+2$ for even $n$.
 
 This is the three-row conjecture of [Chai Wah Wu, A271914](https://oeis.org/A271914/internal), dated 30 November 2016. It is a separate assertion from the general rectangular bound. The [earlier formal refutation](https://lefttosolve.com/p/oeis-a271914) concerns a conjunction containing a false diagonal assertion. We use a [small finite check](check_prefix.py) for short prefixes.
@@ -41,6 +45,6 @@ This rules out the excess of two on odd boards.
 
 ## Finite check
 
-Run `python check_prefix.py` with assertions enabled. Starting from $XB$, it appends each of the six possible columns (three singles, two doubles, empty). It rejects a new point exactly when it completes a noncollinear triangle with two equal squared distances. Once both neighbors of an interior column are known, it enforces the necessary empty-neighbor rules above. At lengths 5, 7, 9, 11 and 13 it checks every possible right endpoint for equality. At length 14 it checks that every surviving prefix begins $XBBBBBB$, without imposing any right boundary condition there. The check passed.
+Run python check_prefix.py with assertions enabled. Starting from $XB$, it appends each of the six possible columns (three singles, two doubles, empty). It rejects a new point exactly when it completes a noncollinear triangle with two equal squared distances. Once both neighbors of an interior column are known, it enforces the necessary empty-neighbor rules above. At lengths 5, 7, 9, 11 and 13 it checks every possible right endpoint for equality. At length 14 it checks that every surviving prefix begins $XBBBBBB$, without imposing any right boundary condition there. The check passed.
 
 The literature search covered the entry, its formalization history and the three-row question under isosceles-free grid terminology. This is a research draft without a priority claim. The unrestricted grid question remains outside its scope.

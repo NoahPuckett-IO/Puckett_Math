@@ -1,4 +1,8 @@
-# One-sided Shakan inequality for 4A − A (open; Hegarty–Ognissanti, arXiv 2611.41617, Remark 5.2)
+# Working notes on a one-sided Shakan inequality for 4A − A
+
+*Noah Puckett · December 2026 · on Remark 5.2 of Hegarty and Ognissanti (arXiv:2611.41617)*
+
+**In one sentence.** If an absolute constant exists, the best one is 8, attained only by dilates of {0,1,4,5}; the existence question is still open.
 
 ## Problem
 For a finite A ⊆ ℤ≥0 with 0 ∈ A, let P(A) = #{w ∈ 4A − A : w > 0} and d(A) = 4|A| − P(A).

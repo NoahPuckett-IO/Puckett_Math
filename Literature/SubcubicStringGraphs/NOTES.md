@@ -1,5 +1,8 @@
-# Subcubic string graph recognition (open: Chudnovsky–Eppstein–Fischer GD 2025, arXiv 2509.00278;
-# Mustață–Pergel 2201.08498; = Problem 6.1 (k=2) of arXiv 2612.15782). Started 2026-12-13.
+# Working notes on recognizing subcubic string graphs
+
+*Noah Puckett · started 13 December 2026 · on an open question of Chudnovsky–Eppstein–Fischer (arXiv:2509.00278) and Mustață–Pergel (arXiv:2201.08498)*
+
+**In one sentence.** Notes toward the complexity of recognizing string graphs of maximum degree 3, which is still open.
 
 CEF Thm 7: G subcubic is a string graph <=> G has a matching M with G/M planar ("planarizing matching").
 Known: NP-hard at degree 5 for planarizing matching (Eppstein blog sketch, NCL); string recognition NP-hard at degree 4 (per CEF).
@@ -79,7 +82,7 @@ Also related: bipartizing matching / (2,1)-colouring is NP-complete (Lima–Raut
    non-cycle edges subdivided) is a string graph iff H = crossing graph minus adjacent crossing pairs is bipartite.
    Machine-checked with full matching enumeration (hamthm.py, hamthm2.py, hamthm3.py). Next frontier: unsubdivided
    chords (pinch and flip), e.g. cubic Moebius ladders r=5,6 are string but subdivided ones are not.
-10. CUBIC CASE (chords = single edges), 2026-12-13 night. Files: pinch*.py, pinchgad*.py, verify_nae.py, pinchlook.py.
+10. CUBIC CASE (chords = single edges), 2026-12-13 night. Files: pinch\*.py, pinchgad\*.py, verify_nae.py, pinchlook.py.
    - Cubic Moebius ladders r=5,6 are planarized by ONE chord contraction (a "pinch").
    - PINCH = FLIP (hand derivation, single pinch e=uv): C/e is a figure-8. Chords crossing e (S_e) must lie in the
      shared face O, where one lobe can be mirrored. This toggles cross/non-cross for exactly the pairs inside S_e.
@@ -118,7 +121,7 @@ Also related: bipartizing matching / (2,1)-colouring is NP-complete (Lima–Raut
      gadget state relations. With negation + constants + EQ3, Schaefer says: hardness via this route <=> some gadget
      relation is NOT majority-closed (OR2-type relations exist, so one non-bijunctive relation would suffice).
    - deg2gadgets.py / checkpaper.py: the state computation exactly reproduces the paper's EQ {000,111} and OR3 (7 states).
-   - Degree-2 gadget menus (deg2menu*.py, all 3-port gadgets with h hyperedges, minimal supports = path per hyperedge):
+   - Degree-2 gadget menus (deg2menu\*.py, all 3-port gadgets with h hyperedges, minimal supports = path per hyperedge):
        h<=5: 33 relations, ALL are products of unary/binary constraints (2SAT and affine); no non-delta-matroid.
        h=6: 61 relations, all majority-closed (new: OR2 x free, size 6). The HEXAGON (6-cycle of hyperedges, one
             terminal each, ports = antipodal pairs) realizes EQ3 = {010,101}: the terminals pair up at shared vertices

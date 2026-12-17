@@ -1,4 +1,8 @@
-# Proof of Conjecture 6.1 of arXiv:2612.00880 (pattern recurrence index two)
+# Leximin double occurrence words with pattern recurrence index 2 number (7/3)n³ − 6n² − (7/3)n + 10
+
+*Noah Puckett · 7 December 2026 · a proof of Conjecture 6.1 of arXiv:2612.00880*
+
+**In one sentence.** A canonical decomposition into at most four maximal chains makes the count a cubic in n, which four exact values then pin down.
 
 **Claim.** For every n ≥ 3, the number of leximin double occurrence words (DOWs) of size n with pattern recurrence
 index PI = 2 is
@@ -74,12 +78,12 @@ over finitely many triples with s ∈ {2, 3, 4}.
 
 ## 4. Determining the cubic
 - A cubic is fixed by four values.
-- The exact counts from the characterization in §1 (exhaustive generation of all insertions, `dow.py`) are
+- The exact counts from the characterization in §1 (exhaustive generation of all insertions, dow.py) are
   a(9..12) = 1204, 1720, 2364, 3150.
 - These equal (7/3)n³ − 6n² − (7/3)n + 10 at n = 9, 10, 11, 12. So the formula holds for all n ≥ 9.
 - For 3 ≤ n ≤ 8, the paper's exhaustive Table 1 gives 12, 54, 140, 284, 500, 802, which equal the formula, and
-  `dow.py` reproduces them independently.
-- `dow.py` also agrees with the formula for every n ≤ 16. □
+  dow.py reproduces them independently.
+- dow.py also agrees with the formula for every n ≤ 16. □
 
 ## Remarks
 - The proof explains the cubic. Words with PI = 2 have at most four maximal chains, and four chains contribute

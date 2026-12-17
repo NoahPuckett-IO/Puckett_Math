@@ -1,4 +1,8 @@
-# Draft: σ(G) ≥ k² suffices for {K_{1,k}, K_{1,k+1}}-decomposition of complete multipartite graphs (Lee, Q(i))
+# Draft: σ(G) ≥ k² suffices for star decompositions
+
+*Noah Puckett · December 2026 · earlier draft of the proof of Lee's Question (i)*
+
+**In one sentence.** The first version of the argument, kept for the record; the finished proof is in PROOF.md.
 
 ## Notation
 - G = K_{n_1,…,n_r} with n_1 ≥ … ≥ n_r and N = Σ n_i. Degrees d_i = N − n_i, so d_1 ≤ d_2 ≤ ….

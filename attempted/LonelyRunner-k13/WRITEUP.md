@@ -2,6 +2,8 @@
 
 *30 November 2026. Ran on two machines: a PC (16 threads) and a Mac (6 cores).*
 
+**In one sentence.** An independent re-run of the 2026 computer proofs of the Lonely Runner Conjecture, stopped before it finished.
+
 ## Background
 - The Lonely Runner Conjecture LRC(k) (k speeds, k+1 runners) was proved in 2026 by computer for k ≤ 14:
   - k ≤ 12: Rosenfeld; Trakulthongchai; Sungkawichai–Trakulthongchai, arXiv 2604.23906.
@@ -11,7 +13,7 @@
 
 ## What I did
 1. **Re-derived the framework from the papers only.** I did not read or run the authors' C++. My implementation is
-   `lrc.py`, `cover2.py`, `gate.py`, `final.py` and `campaign.py`.
+   lrc.py, cover2.py, gate.py, final.py and campaign.py.
    - Level one: exhaustive enumeration of minimal covers. Each unit orbit is visited once, using a new symmetry cut:
      a lexmin representative has every pairwise ratio ≥ its second element.
    - Lifting: exact binary lifts to level 32. A DPLL lifter handles odd multipliers.
@@ -36,7 +38,7 @@ Cross-checks:
 - p = 211 was run on both machines and with two code versions: identical counts (6,008,718 orbits; deaths by level
   6,877,824 / 79,833 / 58 / 1).
 
-Progress: see `tally.py`. As of the evening of 30 Nov, 33 gates are closed and Σ log p = 184.4 of the 328.2 needed. The closed
+Progress: see tally.py. As of the evening of 30 Nov, 33 gates are closed and Σ log p = 184.4 of the 328.2 needed. The closed
 primes are 139, 167, 181, 191, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293,
 307 and 311.
 
@@ -75,11 +77,11 @@ Campaign:
   already halved the MSS bound), or a cheaper certificate for large primes.
 
 ## Rigor audit (audit/)
-- `constants.py` recomputes K_13, K_14, A_n, the ratio hypothesis of Lemma 3.6 and both shape-lemma inequalities in
+- constants.py recomputes K_13, K_14, A_n, the ratio hypothesis of Lemma 3.6 and both shape-lemma inequalities in
   exact rational arithmetic. All pass.
 - k=13 target: 341.031990695 − log 360360 = **328.237131885**.
-- `geom_extremal.py` measures the ellipsoid-vs-zonotope geometry at the extremal shape.
-- `NOTES_FROM_PC.md` has a written proof of the symmetry cut (canonical c2 split and forbidden partners), including
+- geom_extremal.py measures the ellipsoid-vs-zonotope geometry at the extremal shape.
+- NOTES_FROM_PC.md has a written proof of the symmetry cut (canonical c2 split and forbidden partners), including
   the exhaustiveness argument.
 
 ## Stopped 2026-12-01 (user decision)

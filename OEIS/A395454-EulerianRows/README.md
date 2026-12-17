@@ -1,5 +1,9 @@
 # Row numbering in the second-order Eulerian transform
 
+*Noah Puckett · December 2026 · on Per Alexandersson's recurrence in OEIS A395454 (already proved elsewhere)*
+
+**In one sentence.** The recurrence holds once the rows are numbered from 1; we give it in both numbering conventions.
+
 [Per Alexandersson's recurrence in A395454](https://oeis.org/A395454/internal) works if the first row is numbered 1. The displayed examples number it 0. We prove the intended recurrence and give the formula in both conventions.
 
 Let $P_n(t)$ be the polynomial in the row labeled $[n]$ in the examples, so $P_0=1$, $P_1=0$, $P_2=2t$. Then

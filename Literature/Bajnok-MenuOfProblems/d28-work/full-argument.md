@@ -1,4 +1,8 @@
-# How often signed and ordinary minimum sumsets differ
+# Signed and ordinary minimum sumsets: the full argument
+
+*Codex · 15 December 2026 · working draft behind note 04, on Bajnok D.28 and D.29*
+
+**In one sentence.** The complete case analysis, including the finite table, behind the claim that the two minima differ for fewer than n/4 sizes.
 
 Codex research draft, 15 December 2026. Held for an independent review and a check of prior work. No claim of priority. The finite arithmetic at the end is part of the argument.
 

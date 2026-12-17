@@ -1,4 +1,8 @@
-# OEIS A054925: proof of Peter Bala's q-series conjecture
+# OEIS A054925: Bala's q-series conjecture
+
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** The even part of the q-binomial theorem at z = q^{3/2} and Gauss's ψ give the conjectured exponents ⌈n(n−1)/4⌉.
 
 **Status:** proved by hand, 14 December 2026. The script checks the identity to q^400 as a sanity check only.
 

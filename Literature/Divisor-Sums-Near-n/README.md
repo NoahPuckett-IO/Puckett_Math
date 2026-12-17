@@ -1,4 +1,8 @@
-# The density of integers for which n − 1 is a sum of distinct divisors
+# Almost no n have a sum of distinct divisors just below n
+
+*Noah Puckett · December 2026 · a uniform version of a remark by Benkoski and Erdős (1974)*
+
+**In one sentence.** For any offset h(n) = o(n), the integers n with a sum of distinct divisors in [n − h(n), n) have density zero.
 
 **Known for fixed offsets.** In the last paragraph of [On Weird and Pseudoperfect Numbers, p. 622](https://www.renyi.hu/~p_erdos/1974-24.pdf#page=6), S. J. Benkoski and P. Erdős (1974) state without proof that for each fixed integer $t>0$, the integers $n$ for which $n-t$ is a sum of distinct divisors of $n$ have density zero. Taking $t=1$ answers [Melfi's question](https://mathoverflow.net/questions/519616) about [A125225](https://oeis.org/A125225).
 

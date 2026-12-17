@@ -3,6 +3,8 @@
 *Noah Puckett (with Claude), 2026-12-13. Context: the complexity of recognizing subcubic string graphs is open
 (Chudnovsky–Eppstein–Fischer, arXiv 2509.00278; Mustață–Pergel, arXiv 2201.08498, Table 1, "string, degree 3: ?").*
 
+**In one sentence.** A cycle with long chords is a string graph exactly when the crossing graph of its chords, with adjacent pairs removed, is bipartite, so such graphs are recognized in polynomial time.
+
 ## Setting
 
 Let $C$ be a cycle. Let $P_1,\dots,P_m$ be paths ("chords"), each of length at least 2. Each chord has its two ends on $C$,
@@ -111,7 +113,7 @@ lowers $\mu$ by 2, a contradiction. The case $y = p-2$ is symmetric (recolour $Y
 2. **Example.** Take the Möbius ladder with $r$ rungs, each rung subdivided once. All rungs pairwise cross, and the
    adjacent pairs are rungs $i, i+1$. So $H$ is the complement of $C_r$. Therefore this graph is a string graph iff
    $r \le 4$, while the unsubdivided ladders with $r = 5, 6$ are string graphs.
-3. **Machine check.** `hamthm*.py` enumerates *all* matchings (chord edges included) and tests planarity of $G/M$ with
+3. **Machine check.** hamthm\*.py enumerates *all* matchings (chord edges included) and tests planarity of $G/M$ with
    networkx:
    - 100 random instances agree with the criterion (all planarizable);
    - 10 random instances where $H$ is not bipartite are confirmed non-planarizable ($n = 12, 13$, six chords);

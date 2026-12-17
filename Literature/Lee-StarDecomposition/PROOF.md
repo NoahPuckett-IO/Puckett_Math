@@ -1,4 +1,8 @@
-# Answer to Question (i) of J. Lee, "Star decomposition of complete multipartite graphs" (arXiv 2611.24973)
+# σ(G) ≥ k² is enough for a {K₁,ₖ, K₁,ₖ₊₁}-decomposition of a complete multipartite graph
+
+*Noah Puckett · December 2026 · an answer to Question (i) of J. Lee, arXiv:2611.24973*
+
+**In one sentence.** Every complete multipartite graph with σ(G) ≥ k² splits into stars with k and k+1 edges, and k² cannot be lowered.
 
 **Theorem.** Let k ≥ 3, and let G be a complete multipartite graph with σ(G) = min_{uv∈E}(d(u)+d(v)) ≥ k².
 Then G has a {K_{1,k}, K_{1,k+1}}-decomposition. The bound is sharp: K_{k²−k−1, k−2, 1} has σ = k²−1 and no
@@ -123,7 +127,7 @@ T_w ∈ {ℓ_w, ℓ_w+1, h_w, h_w+1} around C_w = n_1 − η + D_w/2 with ℓ_w 
     Σ_{X_R} dev ≥ −(k+1)·min(x, d_1−x). With **β := max(0, k+1 − (d_1−n_2)/4)**, both hold when
     **η ≥ β and μ − η ≥ β**.
 - **Conditions (v3)**, for each (k, d_1, n_1, n_2): some α ∈ S ∩ [k, d_1) and integer 0 ≤ μ ≤ n_1 with η ≥ β,
-  μ − η ≥ β and n_1 − η + (d_1 − n_2)/2 ≥ k (μ = 0 allowed iff β = 0). Code: caseB3.py `ok3`.
+  μ − η ≥ β and n_1 − η + (d_1 − n_2)/2 ≥ k (μ = 0 allowed iff β = 0). Code: caseB3.py ok3.
 - **Result** (caseB3.py): over k+2 ≤ d_1 ≤ 4k+3, every admissible (n_1, n_2) satisfies v3 for **all 9 ≤ k ≤ 12**
   (and §6 covers k ≥ 12). For k = 4..8 the failing quadruples with 1 ≤ n_2 ≤ min(n_1, d_1, n_1 + 2d_1 − k²) number 285, 320, 262, 93, 11 (an earlier count without the cap n_2 ≤ d_1 gave 296, 321, 262, 93, 11; the extra tuples are not graphs). Corrections from J. Lee, 3 Dec 2026.
 - Sanity check: validate_v3.py builds these exact targets for random graphs and verifies realizability by max-flow

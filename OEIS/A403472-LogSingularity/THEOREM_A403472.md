@@ -1,5 +1,9 @@
 # Kotesovec's asymptotic for A403472 is true
 
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** The series has a logarithmic singularity at 16/729 with coefficient 3/(4π), and singularity analysis gives the asymptotic.
+
 **Sequence.** A403472 (Seiichi Manyama, Dec 09 2026) is the expansion of
 f(x)^{1/3}, where
 
@@ -16,8 +20,6 @@ More generally, write c = 3/(4π). For every real β ≠ 0,
   [x^n] f(x)^β ~ β · c^β · (729/16)^n · (log n)^{β−1} / n.
 
 At β = 1/3, the constant is (1/3)·(3/(4π))^{1/3} = 3^{−2/3} 2^{−2/3} π^{−1/3}. Also (729/16)^n = 3^{6n}/2^{4n}. Together these give exactly Kotesovec's formula.
-
----
 
 ## 1. The singularity
 

@@ -7,7 +7,7 @@ Every write-up in this repository follows the same rules, so that a reader who i
 - **One typeface:** Newsreader, in black on white.
 - **Three kinds of emphasis only:** size for headings, *italics* for names of steps and asides, and **bold** for the key statements.
 - No colors, boxes, rules or code fonts. Math is typeset with KaTeX.
-- To build the PDF of any write-up, run `python tools/render.py path/to/FILE.md`, which writes `FILE.pdf` next to it. `python tools/render.py --all` rebuilds everything. It needs Edge or Chrome.
+- To build the PDF of any write-up, run python tools/render.py path/to/FILE.md, which writes FILE.pdf next to it. python tools/render.py --all rebuilds everything. It needs Edge or Chrome.
 
 ## Writing
 

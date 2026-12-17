@@ -1,4 +1,8 @@
-# Unit-circle zeros of the odd-number self-fusion triangle
+# Every zero of the odd-number self-fusion polynomials lies on the unit circle
+
+*Noah Puckett · December 2026 · a conjecture by Peter Bala in OEIS A202674*
+
+**In one sentence.** The substitution x = w² turns each row polynomial into Chebyshev polynomials in (w + 1/w)/2, which forces every zero onto |x| = 1.
 
 [Peter Bala's conjecture in A202674](https://oeis.org/A202674/internal) says that every zero of every row polynomial lies on the unit circle. Number the rows from zero and write $P_n(x)$ for the polynomial in row $n$. The entry gives
 $$\sum_{n\ge0}P_n(x)t^n=\frac{(1+xt)(1+t)}{(1-xt^2)(1-xt)^2(1-t)^2}.$$

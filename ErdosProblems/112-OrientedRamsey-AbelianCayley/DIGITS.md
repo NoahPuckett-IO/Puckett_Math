@@ -1,4 +1,8 @@
-# Digit conjectures | December 2026
+# Arguments for some digit conjectures in the OEIS
+
+*Noah Puckett · December 2026 · digit conjectures from linked OEIS entries*
+
+**In one sentence.** Short independent arguments for several digit statements in the OEIS, with a script that checks them.
 
 These are independent arguments for statements in the linked OEIS entries.
 The labels describe mathematical coverage. Priority and Lean verification

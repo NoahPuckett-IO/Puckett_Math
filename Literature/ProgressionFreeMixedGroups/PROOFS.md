@@ -1,5 +1,9 @@
 # Small maximal progression-free sets in mixed groups
 
+*Noah Puckett · December 2026 · draft for review, no computer search*
+
+**In one sentence.** Hand proofs of structure and counting results for the smallest maximal progression-free sets in (ℤ/2)ʳ × H.
+
 Draft for review. The arguments in this file require no computer search. We use three **distinct** terms throughout. Write $s(E,H)$ for the least size of an inclusion-maximal progression-free subset of $E\times H$, where $E=C_2^r$ has size $m$ and $H$ is abelian of odd order $h>1$.
 
 ## Batch A. Structure and counting

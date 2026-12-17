@@ -1,5 +1,9 @@
 # Ten sequence proofs for review
 
+*Noah Puckett · 14 December 2026 · review notes*
+
+**In one sentence.** Ten drafts from the second agent, with what to challenge in each and which turned out to be already proved.
+
 These are ten writeups. The number of independently confirmed new closures in this batch starts at zero. Check the original statements, especially their indexing and quantifiers, before deciding whether any item qualifies. Each proof includes the source and the scope of its claim. The checks below supplement the arguments.
 
 | Source | Draft | Point to challenge | Check performed |

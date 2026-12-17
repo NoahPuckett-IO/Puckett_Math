@@ -1,5 +1,9 @@
 # A zero-density summand that forbids every intermediate density
 
+*Noah Puckett · December 2026 · on §5, Questions 3 and 6 of Faisant, Grekos, Pandey and Somu (arXiv:1809.07584)*
+
+**In one sentence.** A zero-density summand can forbid every intermediate density, but Leonetti had already shown this, so the note is kept only for its estimates.
+
 **Prior result.** [Paolo Leonetti, On the density of A+B when B has few elements, Theorem 1.10](https://arxiv.org/abs/2609.29660) already gives a zero-density counterexample to the universal existence question. This note is retained for the arguments and estimates. No closure or priority claim is attached to it.
 
 [Faisant, Grekos, Pandey and Somu, §5, Q3 and Q6](https://arxiv.org/pdf/1809.07584#page=11) ask whether zero asymptotic density of a prescribed summand suffices. The answer is negative even with an arbitrarily slowly growing factor above logarithmic size.

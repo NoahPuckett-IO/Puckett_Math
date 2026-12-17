@@ -1,6 +1,10 @@
-# OEIS A143062: proof of Bala's two conjectural g.f.s for the pentagonal false theta series
+# OEIS A143062: Bala's two generating functions for the pentagonal false theta series
 
-**Status:** proved by hand, 14 December 2026. `checks5.py` is only a sanity check (to x^69).
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** Fine's refinement of Euler's theorem gives the first formula, and telescoping gives the second.
+
+**Status:** proved by hand, 14 December 2026. checks5.py is only a sanity check (to x^69).
 
 ## Statement
 
@@ -20,7 +24,7 @@ As printed, the sum starts at n = 0. That n = 0 term is the stray monomial x^{�
 
 - **(F1) Fine's theorem.** a(m) = D_e(m) − D_o(m), where D_e(m) and D_o(m) count partitions of m into distinct parts with even and odd largest part respectively. The empty partition has largest part 0, which is even.
 - **(F2) Fine's false theta g.f.** F(x) = T(x) := Σ_{n≥0} (−x)ⁿ / Π_{k=1}^{n} (1 + x^{2k}). The entry lists it as 1 − x/(1+x²) + x²/((1+x²)(1+x⁴)) − ….
-- **(F3) Fine's refinement of Euler's theorem.** Fix m and k. The number of partitions of m into distinct parts with largest part k equals the number of partitions of m into odd parts λ with L(λ) + 2ℓ(λ) = 2k + 1. Here L is the largest part and ℓ is the number of parts. See N. J. Fine, *Basic Hypergeometric Series and Applications* (AMS 1988), and I. Pak, "Partition bijections, a survey", Ramanujan J. 12 (2006). `checks5.py` re-verifies this for m ≤ 25.
+- **(F3) Fine's refinement of Euler's theorem.** Fix m and k. The number of partitions of m into distinct parts with largest part k equals the number of partitions of m into odd parts λ with L(λ) + 2ℓ(λ) = 2k + 1. Here L is the largest part and ℓ is the number of parts. See N. J. Fine, *Basic Hypergeometric Series and Applications* (AMS 1988), and I. Pak, "Partition bijections, a survey", Ramanujan J. 12 (2006). checks5.py re-verifies this for m ≤ 25.
 
 ## Proof of Conjecture 1
 

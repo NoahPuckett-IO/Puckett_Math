@@ -1,4 +1,8 @@
-# Abelian Cayley extremizers for the oriented Ramsey problem of Erdős and Rado
+# The largest abelian Cayley graphs avoiding a transitive triangle and a k-independent set
+
+*Noah Puckett · 13 December 2026 · on the oriented Ramsey problem of Erdős and Rado (Erdős Problem #112)*
+
+**In one sentence.** For k = 6, 7, 8, 9 the largest oriented abelian Cayley graphs with no transitive triangle and no independent k-set have 28, 36, 45 and 60 vertices; these are computer-assisted and not yet independently checked.
 
 **Draft, 13 December 2026.** These are computer-assisted results that have not been independently checked or peer reviewed, and I have not confirmed they are new.
 

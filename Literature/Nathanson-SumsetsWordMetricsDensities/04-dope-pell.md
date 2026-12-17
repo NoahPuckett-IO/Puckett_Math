@@ -1,5 +1,9 @@
 # A Pell witness for the positive-rational square-root case
 
+*Noah Puckett · December 2026 · on Conjecture 17 of Alon, Kravitz and O'Bryant (arXiv:2205.09302)*
+
+**In one sentence.** In the positive-rational square-root case, a Pell equation shows that equivalent triples must have the same square.
+
 **Partial only.** [Alon, Kravitz and O'Bryant, Conjecture 17](https://arxiv.org/pdf/2205.09302#page=13) concerns equality of the sets of all derivative vanishing patterns at ordered triples for every exact degree. The paragraph after the conjecture singles out square roots of positive rationals.
 
 Suppose $\lambda^2=p/q$ with $p,q$ coprime positive integers and $p/q$ nonsquare. Then equivalence of $(0,1,\lambda)$ and $(0,1,\mu)$ forces $\mu^2=p/q$.

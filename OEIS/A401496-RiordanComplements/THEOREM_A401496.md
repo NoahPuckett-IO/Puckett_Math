@@ -1,6 +1,10 @@
 # OEIS A401496: labeled Riordan graphs whose complement is also Riordan
 
-**Status:** all five conjectures in the entry are proved by hand, 14 December 2026. **Not a first proof:** they were already proved, with a Lean formalization, in the-omega-institute/trureturing PR #29031 (merged 17 Nov 2026), which I found afterwards. Brute force for n ≤ 9 is only a sanity check (`riordan.py`).
+*Noah Puckett · 14 December 2026 · not a first proof*
+
+**In one sentence.** A characteristic-2 identity gives an exact criterion, and all five conjectured formulas follow.
+
+**Status:** all five conjectures in the entry are proved by hand, 14 December 2026. **Not a first proof:** they were already proved, with a Lean formalization, in the-omega-institute/trureturing PR #29031 (merged 17 Nov 2026), which I found afterwards. Brute force for n ≤ 9 is only a sanity check (riordan.py).
 
 ## Setup
 
@@ -93,4 +97,4 @@ matrices.
 
 **Total.** a(n) = 2N₀ = 2 + Σ_{j=1}^{m−1} 2^⌊3j/2⌋. Reindexing with k = j + 1 gives the second form. ∎
 
-Sanity check: `riordan.py` reproduces 2, 4, 12, 28, 92, 220, 732, 1756 for n = 2..9. It also confirms the valuation criterion a + 2b ≥ m class by class.
+Sanity check: riordan.py reproduces 2, 4, 12, 28, 92, 220, 732, 1756 for n = 2..9. It also confirms the valuation criterion a + 2b ≥ m class by class.

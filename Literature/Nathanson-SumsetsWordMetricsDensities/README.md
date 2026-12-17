@@ -1,4 +1,8 @@
-# Sumsets, word metrics, complex forests and densities — **drafts, not yet reviewed (14 Dec 2026)**
+# Sumsets, word metrics, complex forests and densities
+
+*Noah Puckett · 14 December 2026 · drafts, not yet reviewed*
+
+**In one sentence.** Answers to questions of Nathanson, of Faisant–Grekos–Pandey–Somu and of Leonetti–Tringali: five full answers, one already known, two partial.
 
 These notes answer questions posed by M. Nathanson, by Faisant, Grekos, Pandey and Somu, and by Leonetti and Tringali. Five notes give full arguments, one turned out to be known already, and two are partial. Each note starts by linking the exact question it answers. Prior work may overlap, and none of this has been reviewed outside this repo.
 
@@ -35,4 +39,4 @@ The answers were emailed to Nathanson (notes 01–03, 05), Leonetti and Tringali
 - The binary carry bound in note 06.
 - The modular lifting step in note 08.
 
-`check.ps1` (optional, PowerShell) checks 24 small cases from note 01.
+check.ps1 (optional, PowerShell) checks 24 small cases from note 01.

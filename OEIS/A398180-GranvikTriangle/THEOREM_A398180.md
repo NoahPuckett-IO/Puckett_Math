@@ -1,6 +1,10 @@
-# OEIS A398180: proof of all five conjectures
+# OEIS A398180: all five conjectures
 
-**Status:** proved by hand, 14 December 2026. `checks4.py` is only a sanity check (n ≤ 14).
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** All five of Granvik's identifications, for the diagonal, the columns, the subdiagonal and the row sums, are proved.
+
+**Status:** proved by hand, 14 December 2026. checks4.py is only a sanity check (n ≤ 14).
 
 ## The triangle
 

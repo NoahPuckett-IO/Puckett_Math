@@ -1,6 +1,10 @@
-# OEIS A128103: proof of Bala's double-sum formula
+# OEIS A128103: Bala's double-sum formula
 
-**Status:** proved by hand, 14 December 2026. `checks5.py` is only a sanity check (brute force over S_n, n ≤ 8).
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** Filtering the Eulerian generating function by the parity of rises gives Bala's double sum.
+
+**Status:** proved by hand, 14 December 2026. checks5.py is only a sanity check (brute force over S_n, n ≤ 8).
 
 ## Statement
 

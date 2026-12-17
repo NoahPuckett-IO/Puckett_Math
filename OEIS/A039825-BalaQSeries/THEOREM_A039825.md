@@ -1,5 +1,9 @@
 # Bala's q-series conjecture in A039825 is true
 
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** Euler's identity at z = q^{3/2}, keeping only the odd part, turns Bala's series into a sum over ⌊(m²+m+8)/4⌋.
+
 **Sequence.** A039825: a(m) = floor((m² + m + 8)/4).
 
 **Conjecture (Peter Bala, Apr 13 2025).** Apart from the first term, the terms of A039825 are the exponents in

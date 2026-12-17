@@ -1,5 +1,9 @@
 # OEIS A403235: the prime-power conjecture is equivalent to "there are no Wall–Sun–Sun primes"
 
+*Noah Puckett · 13 December 2026 · proved by hand*
+
+**In one sentence.** For an odd prime p ≠ 5, the square p² lies in A403235 exactly when p is a Wall–Sun–Sun prime, so Zizka's conjecture is equivalent to there being no such primes.
+
 **Sequence (C. O. Zizka, Dec 5 2026).** A403235 lists the k ≥ 1 for which some k consecutive Fibonacci numbers have a sum of squares divisible by k. Write
 
   S(i, k) = F_i² + F_{i+1}² + … + F_{i+k−1}²  (i ≥ 1).
@@ -25,8 +29,6 @@ S(i, k) mod k is periodic in i, so restricting i to one Pisano period, as the en
 What is unconditional:
 - The conjecture holds for every p < 9.7·10^14.
 - If it ever fails, its smallest failure is p² for a WSS prime p.
-
----
 
 ## Notation
 
@@ -120,4 +122,4 @@ Let p ≠ 5 be an odd prime, k = p^n, and j = 2i + k − 1. Then j is even, and 
 - **p = 5.** Here p = 5 ramifies in R, so the reducedness step in part 4 fails. This matches the entry's comment that every power of 5 is a term.
 - **Primes.** Every prime is a term, also consistent with (†): for k = p, L_p ≡ 1 (mod p), so take j ≡ 0 modulo the Pisano period with the right sign.
 - **Cubes and higher powers of a WSS prime.** Whether p^n ∈ A403235 for n ≥ 3 would need the finer behaviour of L_{p^n} mod p^n. The corollary does not depend on it.
-- **Sanity check (not part of the proof).** `fibsq.py` checks the identities of parts 1 and 2 for k, i < 60. A direct membership test reproduces the OEIS data up to 137 exactly, and it finds no p² in the sequence for odd primes p < 400, p ≠ 5.
+- **Sanity check (not part of the proof).** fibsq.py checks the identities of parts 1 and 2 for k, i < 60. A direct membership test reproduces the OEIS data up to 137 exactly, and it finds no p² in the sequence for odd primes p < 400, p ≠ 5.

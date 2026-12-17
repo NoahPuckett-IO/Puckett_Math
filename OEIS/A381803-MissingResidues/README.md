@@ -1,5 +1,9 @@
 # Missing residues of integers supported on the primes of n
 
+*Noah Puckett · December 2026 · a conjecture of Michael De Vlieger in OEIS A381803*
+
+**In one sentence.** Some nonunit residue is always missing when n is neither squarefree nor a prime power.
+
 [Michael De Vlieger's conjecture](https://oeis.org/A381803/internal) asks whether $a(n)>0$ whenever $n$ is neither squarefree nor a prime power. Here $a(n)$ counts the nonunits modulo $n$ missing from [A381801](https://oeis.org/A381801), the residues of positive integers whose prime factors all divide $n$.
 
 **Theorem.** For every $n>1$,

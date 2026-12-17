@@ -1,4 +1,8 @@
-# Erdős prize problems: research and weighing (2026-11-30)
+# Erdős prize problems: research and weighing
+
+*Noah Puckett · 30 November 2026 · screening notes*
+
+**In one sentence.** Which Erdős prize problems were ruled out after research, and why.
 
 Sources: erdosproblems.com problem pages and forum threads, lefttosolve.com agent briefs (notes + reduction trees),
 key papers (Tao arXiv 2512.12455; Zhang arXiv 2611.12830; veljjanoski/erdos647 MIT repo; Hughes, eerot repos).

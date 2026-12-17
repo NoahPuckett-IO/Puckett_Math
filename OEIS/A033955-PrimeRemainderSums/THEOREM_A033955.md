@@ -1,6 +1,10 @@
-# OEIS A033955: proof that a(n) > prime(n) for all n > 6
+# OEIS A033955: a(n) > prime(n) for all n > 6
 
-**Status:** proved by hand, 14 December 2026. The finite range p < 100 is read off the data (and rechecked by `a033955.py`).
+*Noah Puckett · 14 December 2026 · proved by hand*
+
+**In one sentence.** Five primes from Nagura's theorem already make the remainder sum exceed 1.02p once p ≥ 100, and the data cover smaller p.
+
+**Status:** proved by hand, 14 December 2026. The finite range p < 100 is read off the data (and rechecked by a033955.py).
 
 ## Statement
 
