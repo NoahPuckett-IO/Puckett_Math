@@ -80,11 +80,15 @@ def render(md_path: pathlib.Path) -> pathlib.Path:
     with tempfile.TemporaryDirectory() as tmp:
         h = pathlib.Path(tmp) / "page.html"
         h.write_text(page, encoding="utf-8")
-        subprocess.run([browser(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
-                        "--virtual-time-budget=15000", f"--user-data-dir={tmp}/profile",
-                        f"--print-to-pdf={pdf}", h.as_uri()],
-                       check=True, capture_output=True, timeout=120)
-    return pdf
+        before = pdf.stat().st_mtime if pdf.exists() else None
+        for i, b in enumerate(x for x in BROWSERS if os.path.exists(x)):
+            subprocess.run([b, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+                            "--virtual-time-budget=15000", f"--user-data-dir={tmp}/profile{i}",
+                            f"--print-to-pdf={pdf}", h.as_uri()],
+                           capture_output=True, timeout=120)
+            if pdf.exists() and pdf.stat().st_mtime != before:
+                return pdf
+    sys.exit(f"No browser wrote {pdf}.")
 
 
 def all_writeups():
