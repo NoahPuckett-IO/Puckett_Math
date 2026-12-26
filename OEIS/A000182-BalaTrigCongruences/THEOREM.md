@@ -70,7 +70,7 @@ Bala conjectured: (1) the period divides $\varphi(k)$; (2) the Gauss congruences
 - (a) Every shift $a_i$ with $i\ge0$ satisfies the Gauss congruences.
 - (b) $a(n)\bmod k$ has period dividing $\varphi(k)$ from $n\ge\max_p\lceil(e_p-1)/2\rceil$, the maximum over odd $p^{e_p}\,\|\,k$. Modulo powers of 2 it is periodic from $n=0$.
 - (c) So pure periodicity from $n=1$ holds whenever no odd $p^4$ divides $k$.
-- (d) **It fails for $k=81$.** Here $\varphi(81)=54$ and $a(1)=11$, but $a(1+54j)\equiv65\pmod{81}$ for every $j\ge1$. It also fails for $k=625$.
+- (d) **It fails for $k=81$.** Here $\varphi(81)=54$ and $a(1)=11$, but $a(1+54j)\equiv65\pmod{81}$ for every $j\ge1$. (The residue 11 does occur again, for example at $n=19$. What fails is $a(n+54)\equiv a(n)$ at $n=1$.) It also fails for $k=625$.
 
 *Odd $p$.* $\sinh x/\cosh 2x=e^x(e^{2x}-1)/(e^{4x}+1)$, and $1/(e^{4x}+1)=\sum_k(-1)^k2^{-k-1}(e^{4x}-1)^k$, so the Proposition applies with $\delta=1$.
 
@@ -98,7 +98,7 @@ and Lemma 1 gives $(2n)![x^{2n}]u^k\in2^k\,k!\,\mathbb Z$. At odd $p$ the Coroll
 
 ## Prior work and checks
 
-- **Kallat** (arXiv:2609.07238) proves these statements for every e.g.f. $G(e^t-1)$ with $G\in\mathbb Z[[y]]$, and trureturing PR #6811 formalizes that theorem in Lean. The six functions here have coefficients in $\mathbb Z[\tfrac12]$, not $\mathbb Z$, which is why the prime 2 needs the separate argument above.
+- **Kallat** (arXiv:2609.07238) proves these statements for every e.g.f. $G(e^t-1)$ with $G\in\mathbb Z[[y]]$, and trureturing PR #6811 formalizes that theorem in Lean. His theorem already covers A000436: with $y=e^{2x}-1$, $1/(2\cosh2x-1)=(1+y)/(1+y+y^2)$ has integer coefficients in $y$. In the same way it covers $2\cdot$A002114, and so A002114 at odd primes. Section 4 is therefore a second proof of those cases. The expansions of $\tan x$, A000464 and A002439 have coefficients in $\mathbb Z[\tfrac12]$, not $\mathbb Z$, which is where the separate argument at the prime 2 is needed. (Kallat pointed this out by email, 26 December 2026.)
 - At odd primes not dividing the conductor, part of this is close to the classical Kummer congruences for Dirichlet $L$-values. The cases $p=2,3$, composite moduli, the shifted congruences, the exact exception set and the counterexample are not off-the-shelf.
 - **Numerical checks:** all six sequences computed exactly to $n\approx260$. Periods divide $\varphi(m)$ for all $m\le200$ that the search could reach. The Gauss congruences hold for $p\le13$ and shifts $0$–$5$, failing only at Bala's two stated exceptions.
 
