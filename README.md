@@ -1,6 +1,6 @@
 # Puckett_Math
 
-*Noah Puckett · 26 November to 16 December 2026 · working with AI agents*
+*Noah Puckett · 26 November to 26 December 2026 · working with AI agents*
 
 **In one sentence.** Hand-written proofs of open problems from Erdős problems, the OEIS and recent papers, each sent to the person who posed it where possible.
 
@@ -27,7 +27,7 @@ Each result folder has a README.md with the statement, status and credit, a proo
 
 ### Conjectures from recent papers
 
-1. **Star decompositions** (J. Lee, Question (i), [arXiv:2611.24973](https://arxiv.org/abs/2611.24973)) — *solved*. Every complete multipartite graph with σ(G) ≥ k² splits into copies of K₁,ₖ and K₁,ₖ₊₁ for every k ≥ 3, and k² is sharp. [Literature/Lee-StarDecomposition](Literature/Lee-StarDecomposition) · [paper](papers/star-decomposition)
+1. **Star decompositions** (J. Lee, Question (i), [arXiv:2611.24973](https://arxiv.org/abs/2611.24973)) — *solved*. Every complete multipartite graph with σ(G) ≥ k² splits into copies of K₁,ₖ and K₁,ₖ₊₁ for every k ≥ 3, and k² is sharp. Lee, and separately Ma and Zhang, also proved this independently. [Literature/Lee-StarDecomposition](Literature/Lee-StarDecomposition) · [paper](papers/star-decomposition)
 2. **Maximal traffic on a grid** (Gil–Liang–Odetola–Weiner, Conjecture 7.4, [arXiv:2609.01562](https://arxiv.org/abs/2609.01562)) — *solved* for every n ≥ 496. [Literature/GLOW-LatticeTraffic](Literature/GLOW-LatticeTraffic) · [paper](papers/lattice-traffic)
 3. **Double occurrence words** (Conjecture 6.1, [arXiv:2612.00880](https://arxiv.org/abs/2612.00880)) — *draft*. There are 7n³/3 − 6n² − 7n/3 + 10 leximin words of size n ≥ 3 with pattern recurrence index 2. [Literature/FiveArxivConjectures-2026-12-07](Literature/FiveArxivConjectures-2026-12-07)
 4. **Sumsets, word metrics and densities** (questions of Nathanson, Faisant–Grekos–Pandey–Somu, Leonetti–Tringali) — *draft*. Five answers:
@@ -42,6 +42,8 @@ Each result folder has a README.md with the statement, status and credit, a proo
 6. **One-sided Shakan inequality** (Hegarty–Ognissanti, Remark 5.2, [arXiv:2611.41617](https://arxiv.org/abs/2611.41617)) — *partial*. The best constant would be 8. Every set with max ≤ 38 has been checked. [Literature/HegartyOgnissanti-OneSidedShakan](Literature/HegartyOgnissanti-OneSidedShakan) · [paper](papers/one-sided-shakan)
 7. **3-sum-free subsets of [−1, 1]** (Hegarty–Ognissanti, Conjecture 8.8) — *partial*. Proved in several ranges; the small-element case is open. [Literature/HegartyOgnissanti-ThreeSumFree](Literature/HegartyOgnissanti-ThreeSumFree) · [paper](papers/three-sum-free)
 8. **Subcubic string graphs** ([arXiv:2509.00278](https://arxiv.org/abs/2509.00278)) — *partial*. Polynomial recognition for a cycle with subdivided chords. [Literature/SubcubicStringGraphs](Literature/SubcubicStringGraphs)
+
+**Added 26 December: periodic continued fractions of √m** (Yoshizaki, Question 4.1, [arXiv:2612.09467](https://arxiv.org/abs/2612.09467)) — *solved*. Every period length that √m allows can be reached with no zero in the period. J. Nadeau found a different proof independently. [Literature/Yoshizaki-PeriodicContinuedFractions](Literature/Yoshizaki-PeriodicContinuedFractions)
 
 ### Erdős problems
 
@@ -91,7 +93,7 @@ These came from the second agent. I checked prior art for each, and I spot-check
 
 ### Bajnok's problem menu, found by the second agent (15 Dec)
 
-Three problems from Bajnok's *Additive Combinatorics: A Menu of Research Problems*. The second agent found them. I checked every step by hand and ran small cases. See [Literature/Bajnok-MenuOfProblems](Literature/Bajnok-MenuOfProblems).
+Four problems from Bajnok's *Additive Combinatorics: A Menu of Research Problems*. The second agent found them. I checked every step of the first three by hand and ran small cases. The fourth is computer-assisted, and its boundary and uniform-estimate lemmas are not hand-checked. See [Literature/Bajnok-MenuOfProblems](Literature/Bajnok-MenuOfProblems).
 
 | Problem | Status | Result |
 |---|---|---|
